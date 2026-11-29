@@ -311,6 +311,11 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 .cvc.si .cvb .s{background:#22c55e;color:#fff;opacity:1;box-shadow:0 4px 14px #22c55e66}
 .cvc.no .cvb .n{background:#ef4444;color:#fff;opacity:1;box-shadow:0 4px 14px #ef444466}
 .cvb button:active{transform:scale(.96)}
+.cvt{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.cvt button{min-height:38px;padding:0;border-radius:10px;border:2px solid #2f7bff;background:#fff;color:#1d4ed8;font:800 .95rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;opacity:.55}
+.cvt button[aria-pressed="true"]{background:#2f7bff;color:#fff;opacity:1}
+.cvt .u[aria-pressed="true"]{background:#64748b;border-color:#64748b}
+.cvs.t{background:#2f7bff;color:#fff}
 
 /* ===== Pestaña Jugadores: cabeceras, etiqueta y modo solo lectura ===== */
 .cvhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
@@ -1224,7 +1229,9 @@ const ORDC=c=>c.coach?COACHES.indexOf(c.file):(c.pos==="portero"?0:1);
 const CROMOS=CROMOS_FILES.map(f=>{const k=f.replace(/\.png$/i,""),p=k.split("_"),co=COACHES.includes(f)||p[p.length-1]==="entrenador";return{file:f,key:k,name:p[0].replace(/\d+$/,""),num:co?"":p[1],pos:co?"entrenador":p[2],coach:co}}).sort((a,b)=>ORDC(a)-ORDC(b)||(+a.num||0)-(+b.num||0));
 const cSrc=c=>c.src||CROMOS_DIR+encodeURIComponent(c.file);
 const cEst=c=>(S.estado&&S.estado[c.key])||"convocado";
-function setCon(k,v){if(!E())return;S.estado=S.estado||{};S.estado[k]=v;save()}
+function setCon(k,v){if(!E())return;S.estado=S.estado||{};S.estado[k]=v;if(v!=="convocado"&&S.titular)delete S.titular[k];save()}
+const cTit=c=>cEst(c)==="convocado"&&!!(S.titular&&S.titular[c.key]);
+function setTit(k,v){if(!E())return;S.titular=S.titular||{};if(v)S.titular[k]=1;else delete S.titular[k];save()}
 function renderJug(){
  const ed=E(),jug=jugList(),tec=CROMOS.filter(c=>c.coach),nx=nextM(),nm_=nx?M(nx.r.n,nx.h):{};
  const tit=nx?`Jugadores convocados para ${lab(nx.r)}`:"Jugadores convocados",
@@ -1234,8 +1241,8 @@ function renderJug(){
   sw=ed?`<div class="cvb"><button class="s" aria-pressed="${st}" aria-label="${esc(c.name)} convocado" data-k="${k}" onclick="setCon(this.dataset.k,'convocado')">SÍ</button><button class="n" aria-pressed="${!st}" aria-label="${esc(c.name)} no convocado" data-k="${k}" onclick="setCon(this.dataset.k,'descartado')">NO</button></div>`
    :`<div class="cvst ${st?"s":"n"}" role="img" aria-label="${esc(c.name)}: ${st?"convocado":"no convocado"}">${st?"SÍ CONVOCADO":"NO CONVOCADO"}</div>`,
   im=c.extra?`<div class="cvph" aria-hidden="true">${shirt(c.num,"#2f7bff")}</div>`:`<img src="${cSrc(c)}" alt="Cromo de ${esc(c.name)}" loading="lazy" onclick="openCromo('${esc(c.file)}')">`;
-  return`<div class="cvc ${st?"si":"no"}">${im}<div class="cvname"><b>${esc(c.name)}</b><span class="gap">${lab}</span></div>${ed?`<div class="cvl">CONVOCADO</div>`:""}${sw}</div>`};
- const sec=(t,l)=>{const n=l.filter(c=>cEst(c)==="convocado").length;return`<div class="cvhd"><h2>${t}</h2><span class="cvs">✓ ${n}</span><span class="cvs x">✕ ${l.length-n}</span></div><div class="cvg">${l.map(tile).join("")}</div>`};
+  return`<div class="cvc ${st?"si":"no"}">${im}<div class="cvname"><b>${esc(c.name)}</b><span class="gap">${lab}</span></div>${ed?`<div class="cvl">CONVOCADO</div>`:""}${sw}${ed&&st?`<div class="cvt"><button class="t" aria-pressed="${cTit(c)}" data-k="${k}" onclick="setTit(this.dataset.k,1)">TITULAR</button><button class="u" aria-pressed="${!cTit(c)}" data-k="${k}" onclick="setTit(this.dataset.k,0)">SUPLENTE</button></div>`:""}</div>`};
+ const sec=(t,l)=>{const n=l.filter(c=>cEst(c)==="convocado").length;return`<div class="cvhd"><h2>${t}</h2><span class="cvs">✓ ${n}</span><span class="cvs x">✕ ${l.length-n}</span>${ed&&l.some(c=>!c.coach)?`<span class="cvs t">★ ${l.filter(cTit).length} titulares</span>`:""}</div><div class="cvg">${l.map(tile).join("")}</div>`};
  return`<div class="card"><h2 style="font-size:1.6rem;color:#0f2a6b;line-height:1.1">${tit}</h2><div class="cvsub">${sub}</div>${ed?'<small class="gap">Pulsa SÍ o NO en cada persona para cambiar la convocatoria.</small>':""}</div>`
   +sec("Jugadores",jug)+sec("Cuerpo técnico",tec)}
 function openCromo(f){

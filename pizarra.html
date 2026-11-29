@@ -629,6 +629,12 @@ window.PZ={
   getSession:()=>({v:1,name:sname,frames:clone(frames)}),
   loadSession:d=>{if(play)stop();load(d);sname=d.name||""},
   get steps(){return frames.length},
+  poster(){
+    if(play)return "";
+    const sv={cur,sel};cur=0;sel=null;draw();
+    let u="";
+    try{const w=480,h=Math.round(w*cv.height/cv.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(cv,0,0,w,h);u=c.toDataURL("image/jpeg",.72)}catch(e){}
+    cur=sv.cur;sel=sv.sel;draw();return u},
   set3D:(b)=>set3(!!b,true),
   get is3D(){return on3}
 };

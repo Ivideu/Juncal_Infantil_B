@@ -484,7 +484,9 @@ header.site-banner .dl {
 @media(max-width:600px){.pjg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pjg .card{padding:6px}.pj h3{font-size:.9rem}.pjv{font-size:2rem}.pj .ctl button{padding:6px 8px;font-size:.8rem}}
 .pj video,.pjv,.pjn{width:100%;aspect-ratio:43.2/23.2;border-radius:10px;display:block}
 .pj video{background:#000}
-.pjv{border:0;color:#fff;font-size:3rem;cursor:pointer;background:linear-gradient(160deg,#1d3a8a,#0a1a4d)}
+.pjv{border:0;color:#fff;font-size:3rem;cursor:pointer;background:linear-gradient(160deg,#1d3a8a,#0a1a4d);position:relative;overflow:hidden;padding:0}
+.pjv img,.pjv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pjv .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2.3em;height:2.3em;border-radius:50%;background:rgba(7,26,69,.72);border:2px solid #fff;display:grid;place-items:center;font-size:.55em;line-height:1;padding-left:.12em;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .pjn{display:grid;place-items:center;background:#0a1a4d;color:#fff;padding:10px;text-align:center;font-size:.85rem}
 .pj h3{margin:8px 0 2px;font-size:1.05rem;line-height:1.2}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#0b2a6f;padding:9px 16px;border-radius:999px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10001;max-width:92vw;text-align:center}
@@ -1416,7 +1418,7 @@ async function loadPlays(){
   const ids=new Set(arch.map(j=>j.id));
   // Si la jugada tiene una versión recién publicada en Firebase (nueva o editada), esa manda hasta que se archive
   arch.filter(j=>!bo[j.id]&&!me[j.id]).forEach(j=>out.push({id:j.id,c:k,t:j.titulo,d:j.fecha,a:j.autor||"",f:j}));
-  Object.keys(me).filter(x=>!bo[x]).forEach(x=>out.push({id:x,c:k,t:me[x].titulo,d:me[x].ts,a:me[x].autor||"",p:1}))}));
+  Object.keys(me).filter(x=>!bo[x]).forEach(x=>out.push({id:x,c:k,t:me[x].titulo,d:me[x].ts,a:me[x].autor||"",p:1,i:me[x].img||""}))}));
  out.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
  PL=out;PLloading=false;
  if(tab=="jug")render()}
@@ -1426,8 +1428,13 @@ const JPAG=12;
 function jfList(){
  const q=JF.q.trim().toLowerCase();
  return PL.map((j,i)=>({j,i})).filter(({j})=>(!JF.c||j.c===JF.c)&&(!JF.a||(JF.a==="__none"?!j.a:j.a===JF.a))&&(!q||(j.t||"").toLowerCase().includes(q)))}
+function jfThumb(j){
+ if(j.f&&j.f.img)return`<img src="${BASE}Pizarra/${j.c}/${esc(j.f.img)}" alt="" loading="lazy">`;
+ if(j.f)return`<video muted playsinline preload="metadata" tabindex="-1" src="${BASE}Pizarra/${j.c}/${esc(j.f.video)}#t=0.9"></video>`;
+ if(j.i&&/^[A-Za-z0-9+/=]+$/.test(j.i))return`<img src="data:image/jpeg;base64,${j.i}" alt="">`;
+ return""}
 function jfCard({j,i},ed){
- return`<div class="card pj">${j.f?`<button class="pjv" data-pa="${i}" aria-label="Reproducir ${esc(j.t)}">▶</button>`:`<button class="pjv" data-pv="${i}" aria-label="Ver ${esc(j.t)}">▶</button>`}<h3>${esc(j.t)}</h3><small class="gap">${esc(fch(j.d))}${j.a?` · <span class="au">${esc(j.a)}</span>`:""} · ${esc(catN(j.c))}</small>${ed?`<div class="ctl" style="justify-content:flex-start"><button data-pe="${i}">✎ Editar</button>${puedeBorrar(j)?`<button data-pb="${i}">🗑 Borrar</button>`:""}</div>`:""}</div>`}
+ return`<div class="card pj">${j.f?`<button class="pjv" data-pa="${i}" aria-label="Reproducir ${esc(j.t)}">${jfThumb(j)}<span class="pl">▶</span></button>`:`<button class="pjv" data-pv="${i}" aria-label="Ver ${esc(j.t)}">${jfThumb(j)}<span class="pl">▶</span></button>`}<h3>${esc(j.t)}</h3><small class="gap">${esc(fch(j.d))}${j.a?` · <span class="au">${esc(j.a)}</span>`:""} · ${esc(catN(j.c))}</small>${ed?`<div class="ctl" style="justify-content:flex-start"><button data-pe="${i}">✎ Editar</button>${puedeBorrar(j)?`<button data-pb="${i}">🗑 Borrar</button>`:""}</div>`:""}</div>`}
 function pjDraw(){
  const box=document.getElementById("pjList");if(!box||!PL)return;
  const L=jfList(),ed=E(),sh=L.slice(0,JF.n);
@@ -1460,6 +1467,7 @@ $q("#app").addEventListener("click",e=>{
 /* Si un vídeo archivado no carga, se avisa en vez de dejar un recuadro negro */
 $q("#app").addEventListener("error",e=>{
  const v=e.target;if(!v||v.tagName!=="VIDEO")return;
+ if(v.closest(".pjv")){v.remove();return}
  const d=document.createElement("div");d.className="pjn";d.textContent="Vídeo no disponible todavía. Puede estar archivándose; prueba en unos minutos.";v.replaceWith(d)},true);
 
 /* Visor (jugadas recién publicadas, que aún están en Firebase) */
@@ -1572,7 +1580,8 @@ $q("#pbtn").onclick=async()=>{
  try{
   const r=await pz.recordBlob();
   if(r.blob.size<2000)throw new Error("El vídeo salió vacío. Inténtalo de nuevo con la pestaña a la vista.");
-  rec={...r,titulo,autor:$q("#paut").value};
+  let img="";try{const u=pz.poster?pz.poster():"";img=u.startsWith("data:image/jpeg;base64,")?u.split(",")[1]:""}catch(e){}
+  rec={...r,titulo,autor:$q("#paut").value,img};
   $q("#mT").textContent=titulo+" · "+rec.autor;
   $q("#mI").textContent=CAT_NAME+" · "+(r.blob.size/1048576).toFixed(1)+" MB · "+r.ext.toUpperCase();
   const v=$q("#mV");if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(r.blob);
@@ -1590,8 +1599,8 @@ $q("#mPub").onclick=async()=>{
   const d=new Date(),ed=EDITJ,cat=ed?ed.c:CATK,id=ed?ed.id:d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+"-"+slug(rec.titulo);
   const sesion=JSON.stringify(PZ().getSession());
   setPSt("Enviando…");
-  await fbApi("pizarra_cola/"+cat+"/"+id,"PUT",{id,titulo:rec.titulo,autor:rec.autor,fecha:ed&&!isNaN(Date.parse(ed.d))?new Date(ed.d).toISOString():d.toISOString(),ext:rec.ext,mime:rec.mime,video:data,sesion});
-  await fbApi("pizarra_meta/"+cat+"/"+id,"PUT",{titulo:rec.titulo,autor:rec.autor,ts:ed&&!isNaN(Date.parse(ed.d))?new Date(ed.d).toISOString():d.toISOString(),ext:rec.ext,mime:rec.mime});
+  await fbApi("pizarra_cola/"+cat+"/"+id,"PUT",{id,titulo:rec.titulo,autor:rec.autor,fecha:ed&&!isNaN(Date.parse(ed.d))?new Date(ed.d).toISOString():d.toISOString(),ext:rec.ext,mime:rec.mime,video:data,sesion,...(rec.img?{img:rec.img}:{})});
+  await fbApi("pizarra_meta/"+cat+"/"+id,"PUT",{titulo:rec.titulo,autor:rec.autor,ts:ed&&!isNaN(Date.parse(ed.d))?new Date(ed.d).toISOString():d.toISOString(),ext:rec.ext,mime:rec.mime,...(rec.img?{img:rec.img}:{})});
   $q("#mPrev").hidden=true;$q("#mV").pause();rec=null;EDITJ=null;$q("#ptit").value="";PL=null;
   setPSt(ed?"✔ Jugada actualizada. El cambio se verá en la pestaña Jugadas en unos minutos (hasta entonces puede verse la versión anterior).":"✔ Publicada. Los jugadores ya la ven en la pestaña Jugadas; se archiva en el repositorio en unos minutos.");
   toast(ed?"Jugada actualizada":"Jugada publicada en "+CAT_NAME)

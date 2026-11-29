@@ -80,6 +80,12 @@ async function publicar() {
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, `${key}.${ext}`), buf);
         if (sesion) fs.writeFileSync(path.join(dir, `${key}.json`), sesion);
+        let img = "";
+        try {
+          const ib = Buffer.from(String(it.img || ""), "base64");
+          if (ib.length > 500 && ib.length < 400000 && ib[0] === 0xff && ib[1] === 0xd8) { fs.writeFileSync(path.join(dir, `${key}.jpg`), ib); img = `${key}.jpg`; }
+        } catch {}
+        if (!img) fs.rmSync(path.join(dir, `${key}.jpg`), { force: true });
         const idx = leerIndex(cat).filter((j) => j.id !== key);
         idx.push({
           id: key,
@@ -88,6 +94,7 @@ async function publicar() {
           fecha: isNaN(Date.parse(it.fecha)) ? new Date().toISOString() : new Date(it.fecha).toISOString(),
           video: `${key}.${ext}`,
           sesion: sesion ? `${key}.json` : "",
+          ...(img ? { img } : {}),
         });
         guardarIndex(cat, idx);
         cambiados.add(cat);
@@ -104,7 +111,7 @@ async function publicar() {
   for (const cat of Object.keys(borrar)) {
     for (const id of Object.keys(borrar[cat] || {})) {
       if (ID_RE.test(id)) {
-        for (const ext of ["webm", "mp4", "json"]) fs.rmSync(path.join(OUT, cat, `${id}.${ext}`), { force: true });
+        for (const ext of ["webm", "mp4", "json", "jpg"]) fs.rmSync(path.join(OUT, cat, `${id}.${ext}`), { force: true });
         guardarIndex(cat, leerIndex(cat).filter((j) => j.id !== id));
         cambiados.add(cat);
         hecho.del.push([cat, id]);

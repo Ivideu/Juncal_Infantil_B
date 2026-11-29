@@ -9,9 +9,9 @@ const items=new Map(),tcache={},mcache={};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const CAMS={
-  aerea:{label:"Aérea",pos:[20,31,17.2],look:[20,0,10.2],fov:38,up:[0,0,-1]},
-  perspectiva:{label:"Perspectiva (tras la portería)",pos:[-9,6.5,10],look:[15,0,10],fov:54,up:[0,1,0]},
-  lateral:{label:"Lateral (banda)",pos:[20,16.5,36],look:[20,0,10],fov:46,up:[0,1,0]}
+  aerea:{label:"Aérea",pos:[20,30,16],look:[20,0,10.2],fov:38,up:[0,0,-1]},
+  perspectiva:{label:"Perspectiva (tras la portería)",pos:[-10,7,10],look:[14,0,10],fov:52,up:[0,1,0]},
+  lateral:{label:"Lateral (banda)",pos:[20,14,38],look:[20,0,9.5],fov:42,up:[0,1,0]}
 };
 
 const mat=(c,o={})=>{const k=c+"|"+(o.r??.8)+"|"+(o.e??0);return mcache[k]||(mcache[k]=new T.MeshStandardMaterial({color:c,roughness:o.r??.8,metalness:0,emissive:o.e??0}))};
@@ -134,8 +134,8 @@ function makePlayer(t,seed){
     const ft=new T.Mesh(new T.BoxGeometry(.1,.07,.23),shoe);ft.position.set(0,-.42,.05);ft.castShadow=true;kn.add(ft);
     U[d<0?"legL":"legR"]=leg;U[d<0?"knL":"knR"]=kn;
   });
-  const tag=new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false}));tag.scale.set(.62,.31,1);tag.position.y=1.95;root.add(tag);U.tag=tag;
-  root.scale.setScalar(1.3);
+  const tag=new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false}));tag.scale.set(.62,.31,1);tag.position.y=1.7;root.add(tag);U.tag=tag;
+  root.scale.setScalar(1.85);
   root.userData=U;return root;
 }
 function makeBall(){
@@ -246,7 +246,7 @@ function render(v,w,h,animate){
     seen.add(it.id);const st=stateFor(it),dx=it.x-st.x,dz=it.y-st.y,dist=Math.hypot(dx,dz);
     const moving=animate&&dist<8;const speed=moving?dist/dt:0;
     const o=st.obj;o.position.x=it.x;o.position.z=it.y;
-    const sc=clamp(it.a??1,.001,1);o.scale.setScalar(it.t==="goal"||it.t==="cone"?sc:sc*(TEAM[it.t]?1.3:1));
+    const sc=clamp(it.a??1,.001,1);o.scale.setScalar(it.t==="goal"||it.t==="cone"?sc:sc*(TEAM[it.t]?1.85:1));
     if(it.t==="ball"){
       if(moving&&dist>1e-4)o.userData.ball.rotateOnWorldAxis(new T.Vector3(dz,0,-dx).normalize(),dist/.14);
       st.bsp=speed;bsp=speed;

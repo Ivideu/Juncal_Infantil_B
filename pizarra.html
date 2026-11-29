@@ -113,6 +113,14 @@ details.ia a{color:var(--ye)}
       </select>
       <label class="chk"><input type="checkbox" id="loop"> Bucle</label>
     </div>
+    <div class="grp"><b>Vista</b>
+      <button id="v3" aria-pressed="false" title="Ver la jugada en 3D, con jugadores que corren">🎥 3D</button>
+      <select id="cam" aria-label="Cámara 3D" hidden>
+        <option value="aerea">Aérea</option>
+        <option value="perspectiva">Perspectiva</option>
+        <option value="lateral">Lateral</option>
+      </select>
+    </div>
   </div>
 
 
@@ -146,7 +154,7 @@ details.ia a{color:var(--ye)}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const W=40,H=20,M=1.6,VW=W+2*M,VH=H+2*M;
 const cv=$("#cv"),cx=cv.getContext("2d");
-let S=1,K=1;
+let S=1,K=1,on3=false;
 
 /* ---------- estado ---------- */
 let frames=[{items:[],lines:[]}],cur=0,sel=null,nextId=1,tool="move",play=null,drag=null,drawing=null,sname="";
@@ -272,15 +280,21 @@ function view(){
 }
 function draw(){
   cx.setTransform(1,0,0,1,0,0);
-  court();
   const v=view();
+  let c3=null;
+  if(on3&&window.Pz3D&&Pz3D.ready){try{c3=Pz3D.render(v,cv.width,cv.height,!!(play&&play.seg!=null))}catch(e){c3=null;on3=false;sync3()}}
+  if(c3){cx.drawImage(c3,0,0,cv.width,cv.height);cx.shadowColor="rgba(0,0,0,.9)";cx.shadowBlur=S*.15}
+  else{
+  court();
   v.lines.forEach(line);
   v.items.map((it,k)=>[it,k]).sort((a,b)=>Z(a[0].t)-Z(b[0].t)||a[1]-b[1]).forEach(([it])=>item(it,it.x,it.y,it.a));
   if(!play){const s=F().items.find(i=>i.id===sel);if(s)ring(s)}
-  const fs=M*S*.5;cx.fillStyle="rgba(255,255,255,.75)";cx.font=`600 ${fs}px system-ui,sans-serif`;cx.textBaseline="middle";
+  }
+  const fs=M*S*.5;cx.fillStyle=c3?"#fff":"rgba(255,255,255,.75)";cx.font=`600 ${fs}px system-ui,sans-serif`;cx.textBaseline="middle";
   const idx=play&&play.seg!=null?Math.min(play.seg+(play.t>.5?1:0),frames.length-1):cur;
   cx.textAlign="left";cx.fillText(`Paso ${idx+1} / ${frames.length}`,px(0),M*S*.5);
   cx.textAlign="right";cx.fillText("Escuela Torrejón Juncal",px(W),M*S*.5);
+  cx.shadowBlur=0;cx.shadowColor="transparent";
 }
 
 /* ---------- ajuste de tamaño ---------- */
@@ -309,6 +323,7 @@ function hit(p){
 }
 cv.addEventListener("pointerdown",e=>{
   if(play)return;
+  if(on3){toast("Para mover jugadores o dibujar, vuelve a la vista 2D");return}
   const p=pos(e);cv.setPointerCapture(e.pointerId);
   if(tool==="move"){
     const it=hit(p);
@@ -575,10 +590,37 @@ async function iaGo(){
 }
 $("#iaGo").onclick=iaGo;
 
+/* ---------- vista 3D (Three.js, se descarga solo al activarla) ---------- */
+const THREE_URL="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js";
+function loadJs(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>ko(new Error("No se pudo cargar "+src));document.head.appendChild(s)})}
+let l3=null;
+function ensure3(){
+  if(window.Pz3D&&Pz3D.ready)return Promise.resolve();
+  return l3||(l3=(async()=>{
+    if(!window.THREE)await loadJs(window.PZ_THREE_URL||THREE_URL);
+    if(!window.Pz3D)await loadJs("scripts/pizarra3d.js");
+    Pz3D.init();Pz3D.setCam($("#cam").value);
+  })().catch(e=>{l3=null;throw e}));
+}
+function sync3(){
+  $("#v3").classList.toggle("on",on3);$("#v3").setAttribute("aria-pressed",on3);$("#v3").textContent=on3?"🎥 Volver a 2D":"🎥 3D";
+  $("#cam").hidden=!on3;ST.set("pz_3d",on3?"1":"");
+  draw();
+}
+async function set3(on,quiet){
+  if(play)stop();
+  if(!on){on3=false;sync3();return}
+  try{toast("Cargando vista 3D…");await ensure3();on3=true;sync3();if(!quiet)toast("Vista 3D: pulsa ▶ Reproducir")}
+  catch(e){on3=false;sync3();toast("Tu dispositivo o conexión no permite la vista 3D")}
+}
+$("#v3").onclick=()=>set3(!on3);
+$("#cam").onchange=()=>{if(window.Pz3D&&Pz3D.ready){Pz3D.setCam($("#cam").value);draw()}};
+
 /* ---------- inicio ---------- */
 add("ball",20,10);
 $("#form").value="121";place("j");$("#form").value="22";place("r");$("#form").value="121";
 ui();fit();
+if(ST.get("pz_3d")==="1")set3(true,true);
 /* API para incrustar la pizarra (la usa entrenadores.html, mismo origen) */
 window.PZ={
   recordBlob,
@@ -586,7 +628,9 @@ window.PZ={
   stop:()=>{if(play)stop()},
   getSession:()=>({v:1,name:sname,frames:clone(frames)}),
   loadSession:d=>{if(play)stop();load(d);sname=d.name||""},
-  get steps(){return frames.length}
+  get steps(){return frames.length},
+  set3D:(b)=>set3(!!b,true),
+  get is3D(){return on3}
 };
 window.__pz={get frames(){return frames},get cur(){return cur},get play(){return play}};
 })();

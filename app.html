@@ -43,6 +43,7 @@ main{max-width:720px;margin:auto;padding:14px 16px}
 .last{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;gap:8px;align-items:center;font-size:.92rem}
 .last .r{flex:1;min-width:0}
 .pill{flex:none;border-radius:999px;padding:1px 9px;font-weight:700;font-size:.8rem;color:#fff}
+.mid.sc{color:var(--nv)}
 .pill.w{background:var(--ok)}.pill.l{background:var(--ko)}.pill.d{background:var(--dr)}
 .row{display:flex;gap:8px;margin-top:12px}
 .row a{flex:1;text-align:center;text-decoration:none;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:8px;font-weight:600}
@@ -170,6 +171,9 @@ function jornadasL(cat){
     if((p.ga==null&&p.gb==null)||p.ini){const r=m[j.n+"_"+nrm(p.local)+"_"+nrm(p.visitante)];if(r&&Number.isInteger(r.ga)&&Number.isInteger(r.gb))return {...p,ga:r.ga,gb:r.gb,man:1}}
     return p})}));
 }
+// Marcador en el centro (partido ya jugado) + etiqueta de resultado
+const midR=(gl,gv)=>`<div class="mid sc">${gl} - ${gv}</div>`;
+const pillR=(mio,rv)=>{const k=mio>rv?"w":mio<rv?"l":"d";return `<div class="when"><span class="pill ${k}" style="font-size:.95rem;padding:3px 14px">${k==="w"?"Victoria":k==="l"?"Derrota":"Empate"} · Finalizado</span></div>`};
 function cardL(c){
   const [id,nombre,cat,eq]=c,on=av.includes(id),js=jornadasL(cat),EQ=n=>n===eq;
   let body="";
@@ -178,20 +182,17 @@ function cardL(c){
     const hoy=hoyISO();
     // partidos del Juncal con fecha; el siguiente = primero cuya fecha es hoy o futura y aún sin resultado; el último = último con resultado
     const mios=[];js.forEach(j=>(j.partidos||[]).forEach(p=>{if(EQ(p.local)||EQ(p.visitante))mios.push({...p,n:j.n})}));
-    const jug=mios.filter(p=>p.ga!=null),prox=mios.filter(p=>p.ga==null&&p.fecha&&p.fecha>=hoy).sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")))[0];
+    const jug=mios.filter(p=>p.ga!=null),prox=mios.filter(p=>p.fecha&&p.fecha>=hoy).sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")))[0];
     const desc=js.find(j=>EQ(j.descansa)&&(j.partidos||[]).some(p=>p.fecha>=hoy)&&(!prox||j.partidos.find(p=>p.fecha).fecha<=prox.fecha));
     if(desc&&(!prox||desc.partidos.find(p=>p.fecha).fecha<prox.fecha))
       body=`<div class="rest2"><span>😴</span>${esc(eq)} descansa en la jornada ${desc.n}<div class="loc">${esc(fecha(desc.partidos.find(p=>p.fecha).fecha,""))}</div></div>`;
     else if(prox){
-      const lleno=prox.hora&&prox.campo;
-      body=`<div class="vs"><div>${escL(prox.local)}<div class="cn">${esc(prox.local)}</div></div><div class="mid">VS</div><div>${escL(prox.visitante)}<div class="cn">${esc(prox.visitante)}</div></div></div>
-      <div class="when"><span>${esc(fecha(prox.fecha,prox.hora))}</span></div>
+      const lleno=prox.hora&&prox.campo,fin=prox.ga!=null&&prox.gb!=null;
+      body=`<div class="vs"><div>${escL(prox.local)}<div class="cn">${esc(prox.local)}</div></div>${fin?midR(prox.ga,prox.gb):'<div class="mid">VS</div>'}<div>${escL(prox.visitante)}<div class="cn">${esc(prox.visitante)}</div></div></div>
+      ${fin?pillR(EQ(prox.local)?prox.ga:prox.gb,EQ(prox.local)?prox.gb:prox.ga):""}<div class="when"><span>${esc(fecha(prox.fecha,prox.hora))}</span></div>
       <div class="loc">Jornada ${prox.n}${prox.campo?` · <a href="${campoUrl(prox.campo)}" target="_blank" rel="noopener">📍 ${esc(campoTxt(prox.campo))}</a>`:""}</div>`
-      +(lleno?"":`<div class="pend">⏳ Pendiente de ${!prox.hora&&!prox.campo?"hora y pabellón":!prox.hora?"hora":"pabellón"}<small>Te avisaremos en cuanto el Ayuntamiento lo publique</small></div>`);
+      +(lleno||fin?"":`<div class="pend">⏳ Pendiente de ${!prox.hora&&!prox.campo?"hora y pabellón":!prox.hora?"hora":"pabellón"}<small>Te avisaremos en cuanto el Ayuntamiento lo publique</small></div>`);
     }else body=`<p class="empty">Sin próximos partidos por ahora</p>`;
-    const u=jug.sort((a,b)=>b.n-a.n)[0];
-    if(u){const juncalL=EQ(u.local),mio=juncalL?u.ga:u.gb,rv=juncalL?u.gb:u.ga,k=mio>rv?"w":mio<rv?"l":"d";
-      body+=`<div class="last"><span class="pill ${k}">${k==="w"?"Victoria":k==="l"?"Derrota":"Empate"}</span><span class="r">J${u.n}: ${esc(u.local)} <b>${u.ga} - ${u.gb}</b> ${esc(u.visitante)}${u.man?' <small>(anotado por el club)</small>':""}</span></div>`}
   }
   return `<section class="card loc2"><div class="ch"><h2>${esc(nombre)}<small>${esc(eq)} · Competición local</small></h2>
    <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)} local, ${esc(eq)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${body}
@@ -203,14 +204,9 @@ function card(c){
   if(!p)body=`<p class="empty">Sin próximos partidos por ahora</p>`;
   else{
     const own=p.casa?"L":"V";
-    body=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div><div class="mid">VS</div><div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>
-    <div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
+    body=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div>${p.resultado?midR(p.resultado.gl,p.resultado.gv):'<div class="mid">VS</div>'}<div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>
+    ${p.resultado?pillR(p.casa?p.resultado.gl:p.resultado.gv,p.casa?p.resultado.gv:p.resultado.gl):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
     <div class="loc">Jornada ${p.jornada} · ${p.casa?"Juegas en casa":"Juegas fuera"}${p.campo?` · <a href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(p.campo)}</a>`:""}</div>`;
-    const u=p.ultimo;
-    if(u){
-      const mio=u.casa?u.gl:u.gv,rv=u.casa?u.gv:u.gl,k=mio>rv?"w":mio<rv?"l":"d";
-      body+=`<div class="last"><span class="pill ${k}">${k==="w"?"Victoria":k==="l"?"Derrota":"Empate"}</span><span class="r">J${u.jornada}: ${esc(u.local)} <b>${u.gl} - ${u.gv}</b> ${esc(u.visitante)}</span></div>`;
-    }
   }
   return `<section class="card"><div class="ch"><h2>${esc(nombre)}<small>${p?esc(p.liga||""):"Escuela Torrejón Juncal"}</small></h2>
    <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${body}

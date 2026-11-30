@@ -3,4 +3,10 @@ Allow: /
 Disallow: /Backup/
 Disallow: /acceso.html
 Disallow: /entrenadores.html
+Disallow: /index_old.html
+Disallow: /Categorias/prueba.html
+Disallow: /Categorias/InfantilB_old.html
+Disallow: /pizarra.html
+Disallow: /app.html
+Disallow: /anillo.html
 Sitemap: https://torrejonjuncal.es/sitemap.xml

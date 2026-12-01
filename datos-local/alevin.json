@@ -1,13 +1,13 @@
 {
  "id": "alevin",
  "nombre": "Alevín",
- "actualizado": "2026-11-24T13:45:51Z",
+ "actualizado": "2026-12-01T17:01:24Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20FASE%20DE%20CAMPE%C3%93N%20ALEVIN%20.2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20ALEVIN%2028%20%20DE%20NOVIEMBRE.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20ALEVIN%2012%20DE%20DICIEMBRE.pdf"
   ]
  },
  "jornadas": [
@@ -214,40 +214,40 @@
     {
      "local": "Rivillos Limones 5 \"B\"",
      "visitante": "Severo T.Rojo",
-     "campo": "NURIA FDEZ 1",
+     "campo": "",
      "fecha": "2026-11-21",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 1,
      "gb": 3
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
      "visitante": "Severo T.Amarillo",
-     "campo": "NURIA FDEZ 2",
+     "campo": "",
      "fecha": "2026-11-21",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 9,
      "gb": 1
     },
     {
      "local": "Zarzuela T.Juncal",
      "visitante": "Humanitas",
-     "campo": "NURIA FDEZ 3",
+     "campo": "",
      "fecha": "2026-11-21",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 3,
      "gb": 2
     },
     {
      "local": "Ciudad de Torrejon",
      "visitante": "Torrejon Juncal",
-     "campo": "J.GARBAJOSA",
+     "campo": "",
      "fecha": "2026-11-21",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 7,
      "gb": 1
     }
@@ -263,7 +263,9 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "10:00"
+     "hora": "10:00",
+     "ga": 0,
+     "gb": 6
     },
     {
      "local": "Severo T.Amarillo",
@@ -271,7 +273,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "13:00"
+     "hora": "13:00",
+     "ga": 8,
+     "gb": 2
     },
     {
      "local": "Torrejon Sala",
@@ -279,7 +283,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "10:00"
+     "hora": "10:00",
+     "ga": 5,
+     "gb": 4
     },
     {
      "local": "Torrejon Juncal",
@@ -287,7 +293,9 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "11:00"
+     "hora": "11:00",
+     "ga": 0,
+     "gb": 2
     }
    ]
   },
@@ -298,34 +306,34 @@
     {
      "local": "Severo T.Rojo",
      "visitante": "Severo T.Amarillo",
-     "campo": "",
+     "campo": "J.A.PARAISO",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "15:00"
     },
     {
      "local": "Rivillos Limones 5 \"B\"",
      "visitante": "Torrejon Sala",
-     "campo": "",
+     "campo": "NURIA FDEZ 3",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "16:00"
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
      "visitante": "Humanitas",
-     "campo": "",
+     "campo": "J.A.PARAISO",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "16:00"
     },
     {
      "local": "Ciudad de Torrejon",
      "visitante": "Zarzuela T.Juncal",
-     "campo": "",
+     "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "15:00"
     }
    ]
   },
@@ -752,38 +760,38 @@
   {
    "pos": 1,
    "equipo": "Rivillos Limones 5 \"A\"",
-   "pj": 4,
+   "pj": 5,
    "g": 4,
    "e": 0,
-   "p": 0,
-   "gf": 24,
-   "gc": 3,
-   "dg": 21,
+   "p": 1,
+   "gf": 28,
+   "gc": 8,
+   "dg": 20,
    "pts": 12
   },
   {
    "pos": 2,
    "equipo": "Torrejon Sala",
-   "pj": 4,
-   "g": 3,
+   "pj": 5,
+   "g": 4,
    "e": 0,
    "p": 1,
-   "gf": 23,
-   "gc": 13,
-   "dg": 10,
-   "pts": 9
+   "gf": 28,
+   "gc": 17,
+   "dg": 11,
+   "pts": 12
   },
   {
    "pos": 3,
    "equipo": "Ciudad de Torrejon",
-   "pj": 5,
-   "g": 3,
+   "pj": 6,
+   "g": 4,
    "e": 0,
    "p": 2,
-   "gf": 23,
+   "gf": 29,
    "gc": 12,
-   "dg": 11,
-   "pts": 9
+   "dg": 17,
+   "pts": 12
   },
   {
    "pos": 4,
@@ -800,61 +808,61 @@
   {
    "pos": 5,
    "equipo": "Severo T.Rojo",
-   "pj": 4,
+   "pj": 5,
    "g": 3,
    "e": 0,
-   "p": 1,
+   "p": 2,
    "gf": 9,
-   "gc": 5,
-   "dg": 4,
+   "gc": 11,
+   "dg": -2,
    "pts": 9
   },
   {
    "pos": 6,
-   "equipo": "Severo T.Amarillo",
-   "pj": 4,
-   "g": 2,
+   "equipo": "Zarzuela T.Juncal",
+   "pj": 6,
+   "g": 3,
    "e": 0,
-   "p": 2,
-   "gf": 12,
-   "gc": 24,
-   "dg": -12,
-   "pts": 6
+   "p": 3,
+   "gf": 16,
+   "gc": 16,
+   "dg": 0,
+   "pts": 9
   },
   {
    "pos": 7,
-   "equipo": "Zarzuela T.Juncal",
+   "equipo": "Severo T.Amarillo",
    "pj": 5,
-   "g": 2,
+   "g": 3,
    "e": 0,
-   "p": 3,
-   "gf": 14,
-   "gc": 16,
-   "dg": -2,
-   "pts": 6
+   "p": 2,
+   "gf": 20,
+   "gc": 26,
+   "dg": -6,
+   "pts": 9
   },
   {
    "pos": 8,
    "equipo": "Torrejon Juncal",
-   "pj": 5,
+   "pj": 6,
    "g": 0,
    "e": 0,
-   "p": 5,
+   "p": 6,
    "gf": 10,
-   "gc": 27,
-   "dg": -17,
+   "gc": 29,
+   "dg": -19,
    "pts": 0
   },
   {
    "pos": 9,
    "equipo": "Rivillos Limones 5 \"B\"",
-   "pj": 4,
+   "pj": 5,
    "g": 0,
    "e": 0,
-   "p": 4,
-   "gf": 4,
-   "gc": 25,
-   "dg": -21,
+   "p": 5,
+   "gf": 6,
+   "gc": 33,
+   "dg": -27,
    "pts": 0
   }
  ],

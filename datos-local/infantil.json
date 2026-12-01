@@ -1,13 +1,13 @@
 {
  "id": "infantil",
  "nombre": "Infantil",
- "actualizado": "2026-11-24T13:45:51Z",
+ "actualizado": "2026-12-01T17:01:24Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20INFANTI%20LIGA%20DE%20CAMPE%C3%93N%202627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20INFANTIL%2028%20%20DE%20NOVIEMBRE.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20INFANTIL%2012%20DE%20DICIEMBRE.pdf"
   ]
  },
  "jornadas": [
@@ -257,10 +257,10 @@
     {
      "local": "Rivillos Limones 5 \"A\"",
      "visitante": "Rivillos Limones 5 \"B\"",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-11-22",
-     "dia": "D",
-     "hora": "9:00",
+     "campo": "",
+     "fecha": "2026-11-21",
+     "dia": "S",
+     "hora": "",
      "ga": 7,
      "gb": 1
     },
@@ -275,30 +275,30 @@
     {
      "local": "Veredillas",
      "visitante": "Ciud.Torrejon \"A\"",
-     "campo": "JAVI LIMONES",
-     "fecha": "2026-11-22",
-     "dia": "D",
-     "hora": "9:00",
+     "campo": "",
+     "fecha": "2026-11-21",
+     "dia": "S",
+     "hora": "",
      "ga": 5,
      "gb": 1
     },
     {
      "local": "Leon Felipe",
      "visitante": "Torrejon Juncal \"A\"",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-11-22",
-     "dia": "D",
-     "hora": "15:00",
+     "campo": "",
+     "fecha": "2026-11-21",
+     "dia": "S",
+     "hora": "",
      "ga": 7,
      "gb": 2
     },
     {
      "local": "Ciud.Torrejon \"B\"",
      "visitante": "Torrejon Juncal \"B\"",
-     "campo": "J.GARBAJOSA",
-     "fecha": "2026-11-22",
-     "dia": "D",
-     "hora": "9:00",
+     "campo": "",
+     "fecha": "2026-11-21",
+     "dia": "S",
+     "hora": "",
      "ga": 3,
      "gb": 2
     }
@@ -314,7 +314,9 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 0,
+     "gb": 8
     },
     {
      "local": "Severo Torrejon",
@@ -322,7 +324,9 @@
      "campo": "J.GARBAJOSA",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 3,
+     "gb": 0
     },
     {
      "local": "Torrejon Sala",
@@ -330,7 +334,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 2,
+     "gb": 6
     },
     {
      "local": "Torrejon Juncal \"A\"",
@@ -338,7 +344,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "14:00"
+     "hora": "14:00",
+     "ga": 2,
+     "gb": 3
     },
     {
      "local": "Torrejon Juncal \"B\"",
@@ -346,7 +354,9 @@
      "campo": "J.A.PARAISO",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 1,
+     "gb": 3
     }
    ]
   },
@@ -357,42 +367,42 @@
     {
      "local": "Rivillos Limones 5 \"B\"",
      "visitante": "Severo Torrejon",
-     "campo": "",
+     "campo": "NURIA FDEZ 1",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "9:00"
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
      "visitante": "Torrejon Sala",
-     "campo": "",
+     "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "9:00"
     },
     {
      "local": "Torrijas FC",
      "visitante": "Ciud.Torrejon \"A\"",
-     "campo": "",
+     "campo": "NURIA FDEZ 3",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "15:00"
     },
     {
      "local": "Veredillas",
      "visitante": "Torrejon Juncal \"B\"",
-     "campo": "",
+     "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "16:00"
     },
     {
      "local": "Ciud.Torrejon \"B\"",
      "visitante": "Leon Felipe",
-     "campo": "",
+     "campo": "NURIA FDEZ 3",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": ""
+     "hora": "14:00"
     }
    ]
   },
@@ -1091,140 +1101,137 @@
   {
    "pos": 1,
    "equipo": "Veredillas",
-   "pj": 1,
-   "g": 1,
+   "pj": 6,
+   "g": 6,
    "e": 0,
    "p": 0,
-   "gf": 3,
-   "gc": 1,
-   "dg": 2,
-   "pts": 3
+   "gf": 35,
+   "gc": 10,
+   "dg": 25,
+   "pts": 18
   },
   {
    "pos": 2,
-   "equipo": "Torrejon Sala",
-   "pj": 1,
-   "g": 1,
-   "e": 0,
-   "p": 0,
-   "gf": 3,
-   "gc": 1,
-   "dg": 2,
-   "pts": 3
+   "equipo": "Leon Felipe",
+   "pj": 6,
+   "g": 4,
+   "e": 1,
+   "p": 1,
+   "gf": 22,
+   "gc": 10,
+   "dg": 12,
+   "pts": 13
   },
   {
    "pos": 3,
-   "equipo": "Severo Torrejon",
-   "pj": 1,
-   "g": 1,
-   "e": 0,
+   "equipo": "Torrijas FC",
+   "pj": 4,
+   "g": 3,
+   "e": 1,
    "p": 0,
-   "gf": 7,
-   "gc": 2,
-   "dg": 5,
-   "pts": 3
+   "gf": 17,
+   "gc": 6,
+   "dg": 11,
+   "pts": 10
   },
   {
    "pos": 4,
-   "equipo": "Ciud.Torrejon \"A\"",
-   "pj": 1,
-   "g": 1,
-   "e": 0,
-   "p": 0,
-   "gf": 5,
-   "gc": 2,
-   "dg": 3,
-   "pts": 3
+   "equipo": "Ciud.Torrejon \"B\"",
+   "pj": 6,
+   "g": 3,
+   "e": 1,
+   "p": 2,
+   "gf": 20,
+   "gc": 13,
+   "dg": 7,
+   "pts": 10
   },
   {
    "pos": 5,
-   "equipo": "Rivillos Limones",
-   "pj": 1,
-   "g": 0,
-   "e": 1,
-   "p": 0,
-   "gf": 0,
-   "gc": 0,
-   "dg": 0,
-   "pts": 1
+   "equipo": "Severo Torrejon",
+   "pj": 4,
+   "g": 3,
+   "e": 0,
+   "p": 1,
+   "gf": 20,
+   "gc": 12,
+   "dg": 8,
+   "pts": 9
   },
   {
    "pos": 6,
-   "equipo": "Leon Felipe",
-   "pj": 1,
-   "g": 0,
-   "e": 1,
-   "p": 0,
-   "gf": 0,
-   "gc": 0,
-   "dg": 0,
-   "pts": 1
+   "equipo": "Ciud.Torrejon \"A\"",
+   "pj": 5,
+   "g": 3,
+   "e": 0,
+   "p": 2,
+   "gf": 15,
+   "gc": 13,
+   "dg": 2,
+   "pts": 9
   },
   {
    "pos": 7,
-   "equipo": "Ciud.Torrejon \"B\"",
-   "pj": 1,
-   "g": 0,
+   "equipo": "Torrejon Sala",
+   "pj": 5,
+   "g": 2,
    "e": 0,
-   "p": 1,
-   "gf": 2,
-   "gc": 5,
-   "dg": -3,
-   "pts": 0
+   "p": 3,
+   "gf": 10,
+   "gc": 17,
+   "dg": -7,
+   "pts": 6
   },
   {
    "pos": 8,
-   "equipo": "Torrijas FC",
-   "pj": 0,
-   "g": 0,
-   "e": 0,
-   "p": 0,
-   "gf": 0,
-   "gc": 0,
-   "dg": 0,
-   "pts": 0
+   "equipo": "Rivillos Limones 5 \"A\"",
+   "pj": 5,
+   "g": 1,
+   "e": 2,
+   "p": 2,
+   "gf": 11,
+   "gc": 10,
+   "dg": 1,
+   "pts": 5
   },
   {
    "pos": 9,
-   "equipo": "Torrejon Juncal",
-   "pj": 1,
-   "g": 0,
+   "equipo": "Torrejon Juncal \"A\"",
+   "pj": 6,
+   "g": 1,
    "e": 0,
-   "p": 1,
-   "gf": 1,
-   "gc": 3,
-   "dg": -2,
-   "pts": 0
+   "p": 5,
+   "gf": 13,
+   "gc": 26,
+   "dg": -13,
+   "pts": 3
   },
   {
    "pos": 10,
-   "equipo": "Rivillos Limones",
-   "pj": 1,
+   "equipo": "Rivillos Limones 5 \"B\"",
+   "pj": 5,
    "g": 0,
-   "e": 0,
-   "p": 1,
-   "gf": 1,
-   "gc": 3,
-   "dg": -2,
-   "pts": 0
+   "e": 1,
+   "p": 4,
+   "gf": 4,
+   "gc": 37,
+   "dg": -33,
+   "pts": 1
   },
   {
    "pos": 11,
-   "equipo": "Torrejon Juncal",
-   "pj": 1,
+   "equipo": "Torrejon Juncal \"B\"",
+   "pj": 6,
    "g": 0,
    "e": 0,
-   "p": 1,
-   "gf": 2,
-   "gc": 7,
-   "dg": -5,
+   "p": 6,
+   "gf": 13,
+   "gc": 26,
+   "dg": -13,
    "pts": 0
   }
  ],
- "avisos": [
-  "Clasificación: no puedo distinguir entre Rivillos Limones 5 \"A\", Rivillos Limones 5 \"B\" con los resultados conocidos",
-  "Clasificación: no puedo distinguir entre Torrejon Juncal \"A\", Torrejon Juncal \"B\" con los resultados conocidos"
- ],
+ "avisos": [],
  "equipos": [
   "Ciud.Torrejon \"A\"",
   "Ciud.Torrejon \"B\"",

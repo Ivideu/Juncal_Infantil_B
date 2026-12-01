@@ -1,13 +1,13 @@
 {
  "id": "prebenjamin",
  "nombre": "Prebenjamín",
- "actualizado": "2026-11-24T13:45:51Z",
+ "actualizado": "2026-12-01T17:01:24Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20PREBENJAMIN%20%201%C2%AA%20FASE%202627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20PREBENJAMIN%2029%20DE%20NOVIEMBRE.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20PREBENJAMIN%2013%20DICIEMBRE.pdf"
   ]
  },
  "jornadas": [
@@ -208,34 +208,34 @@
     {
      "local": "Torrejon Sala \"A\"",
      "visitante": "Humanitas",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "13:00"
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": ""
     },
     {
      "local": "Torrejon Sala \"B\"",
      "visitante": "Cfs Barrio Del",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "10:00"
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": ""
     },
     {
      "local": "Ciudad de Torrejon",
      "visitante": "Rivillos Limones 5",
-     "campo": "NURIA FDEZ 2",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "13:00"
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": ""
     },
     {
      "local": "Torr.Jucal Zarzuela",
      "visitante": "T.Juncal Jaime Vera",
-     "campo": "NURIA FDEZ 2",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "10:00"
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": ""
     }
    ]
   },
@@ -246,34 +246,34 @@
     {
      "local": "Torrejon Sala \"A\"",
      "visitante": "Torrejon Sala \"B\"",
-     "campo": "",
-     "fecha": "2026-12-12",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 3",
+     "fecha": "2026-12-13",
+     "dia": "D",
+     "hora": "12:00"
     },
     {
      "local": "Cfs Barrio Del",
      "visitante": "Ciudad de Torrejon",
-     "campo": "",
-     "fecha": "2026-12-12",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 3",
+     "fecha": "2026-12-13",
+     "dia": "D",
+     "hora": "10:00"
     },
     {
      "local": "Rivillos Limones 5",
      "visitante": "Torr.Juncal Severo",
-     "campo": "",
-     "fecha": "2026-12-12",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 3",
+     "fecha": "2026-12-13",
+     "dia": "D",
+     "hora": "13:00"
     },
     {
      "local": "Humanitas",
      "visitante": "T.Juncal Jaime Vera",
-     "campo": "",
-     "fecha": "2026-12-12",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 3",
+     "fecha": "2026-12-13",
+     "dia": "D",
+     "hora": "11:00"
     }
    ]
   },

@@ -1,12 +1,12 @@
                                              CAMPEONATO:
                                       FASE LIGA CAMPEÓN BENJAMIN
-                                                   Jornada Nº 5
+                                                   Jornada Nº 6
                   Equipos                          Día/Mes         Campo        Hora                      Árbitros
-                                                       22/11     NURIA FDEZ 1    10:00
-                                                       22/11     NURIA FDEZ 2    11:00
-                                                       22/11     NURIA FDEZ 1    11:00
-                                                       22/11     NURIA FDEZ 2    13:00
-                                                       22/11     NURIA FDEZ 3    14:00
+                                                       29/11     J.A.PARAISO      9:00
+                                                       29/11     NURIA FDEZ 1    14:00
+                                                       29/11     NURIA FDEZ 2    14:00
+                                                       29/11     NURIA FDEZ 2    15:00
+                                                       29/11     NURIA FDEZ 1    15:00
                        CLASIFICACIÓN
 
 
@@ -16,16 +16,16 @@
 
 
   Nombre                  J   G   E    P    GF GC DG
- 1 CIUD.TORREJON "A"     5    5   0   0    44  2 42         15
- 2 ZARZUELA T.JUNCAL     5    5   0   0    42  4 38         15
- 3 TORREJON SALA "A"     5    4   0   1    34 12 22         12
- 4 CIUD.TORREJON "B"     5    3   0   2    33 16 17          9
- 5 TORREJON JUNCAL       5    2   1   2    14 23 -9          7
- 6 RIVILLOS LIMONES      5    2   0   3    14 23 -9          6
- 7 HUMANITAS             5    2   0   3    13 35 -22         6
- 8 RIVILLOS LIMONES      5    1   0   4     5 28 -23         3
- 9 SEVERO TORREJON       5    0   1   4     7 22 -15         1
-10 TORREJON SALA "B"     5    0   0   5     4 45 -41         0
+ 1 CIUD.TORREJON "A"     6    6   0   0    52  3 49         18
+ 2 ZARZUELA T.JUNCAL     6    6   0   0    51  6 45         18
+ 3 TORREJON SALA "A"     6    5   0   1    39 12 27         15
+ 4 CIUD.TORREJON "B"     6    3   0   3    35 25 10          9
+ 5 HUMANITAS             6    3   0   3    19 37 -18         9
+ 6 RIVILLOS LIMONES      6    3   0   3    21 23 -2          9
+ 7 TORREJON JUNCAL       6    2   1   3    16 29 -13         7
+ 8 RIVILLOS LIMONES      6    1   0   5     5 33 -28         3
+ 9 SEVERO TORREJON       6    0   1   5     8 30 -22         1
+10 TORREJON SALA "B"     6    0   0   6     4 52 -48         0
 
 
 
@@ -34,10 +34,10 @@
 
 
 
-                                       Enfrentamientos de la jornada 6
-                                                       29/11 D   J.A.PARAISO      9:00
-                                                       29/11 D   NURIA FDEZ 1    14:00
-                                                       29/11 D   NURIA FDEZ 2    14:00
-                                                       29/11 D   NURIA FDEZ 2    15:00
-                                                       29/11 D   NURIA FDEZ 1    15:00
+                                       Enfrentamientos de la jornada 7
+                                                       12/12 S   J.GARBAJOSA      9:00
+                                                       12/12 S   NURIA FDEZ 1    10:00
+                                                       12/12 S   NURIA FDEZ 2    13:00
+                                                       12/12 S   NURIA FDEZ 2    14:00
+                                                       12/12 S   NURIA FDEZ 1    14:00
 

@@ -1,12 +1,12 @@
                                              CAMPEONATO:
                                           FASE CAMPEÓN ALEVIN
-                                                Jornada Nº 5
+                                                Jornada Nº 6
                  Equipos                        Día/Mes         Campo        Hora                      Árbitros
-                                                    21/11
-                                                    21/11     NURIA FDEZ 1     9:00
-                                                    21/11     NURIA FDEZ 2     9:00
-                                                    21/11     NURIA FDEZ 3     9:00
-                                                    21/11     J.GARBAJOSA      9:00
+                                                    28/11          ...
+                                                    28/11     NURIA FDEZ 1    10:00
+                                                    28/11     NURIA FDEZ 2    10:00
+                                                    28/11     NURIA FDEZ 1    11:00
+                                                    28/11     NURIA FDEZ 2    13:00
                   CLASIFICACIÓN
 
 
@@ -16,15 +16,15 @@
 
 
  Nombre                J   G   E    P    GF GC DG
-1 RIVILLOS LIMONES    4    4   0   0    24  3 21         12
-2 TORREJON SALA       4    3   0   1    23 13 10          9
-3 CIUDAD DE           5    3   0   2    23 12 11          9
+1 RIVILLOS LIMONES    5    4   0   1    28  8 20         12
+2 TORREJON SALA       5    4   0   1    28 17 11         12
+3 CIUDAD DE           6    4   0   2    29 12 17         12
 4 HUMANITAS           5    3   0   2    22 16   6         9
-5 SEVERO T.ROJO       4    3   0   1     9  5   4         9
-6 SEVERO T.AMARILLO   4    2   0   2    12 24 -12         6
-7 ZARZUELA T.JUNCAL   5    2   0   3    14 16 -2          6
-8 TORREJON JUNCAL     5    0   0   5    10 27 -17         0
-9 RIVILLOS LIMONES    4    0   0   4     4 25 -21         0
+5 SEVERO T.ROJO       5    3   0   2     9 11 -2          9
+6 ZARZUELA T.JUNCAL   6    3   0   3    16 16   0         9
+7 SEVERO T.AMARILLO   5    3   0   2    20 26 -6          9
+8 TORREJON JUNCAL     6    0   0   6    10 29 -19         0
+9 RIVILLOS LIMONES    5    0   0   5     6 33 -27         0
 
 
 
@@ -34,10 +34,10 @@
 
 
 
-                                    Enfrentamientos de la jornada 6
-                                                    28/11 S            ...
-                                                    28/11 S   NURIA FDEZ 1    10:00
-                                                    28/11 S   NURIA FDEZ 2    10:00
-                                                    28/11 S   NURIA FDEZ 1    11:00
-                                                    28/11 S   NURIA FDEZ 2    13:00
+                                    Enfrentamientos de la jornada 7
+                                                    12/12 S
+                                                    12/12 S   J.A.PARAISO     15:00
+                                                    12/12 S   NURIA FDEZ 2    15:00
+                                                    12/12 S   NURIA FDEZ 3    16:00
+                                                    12/12 S   J.A.PARAISO     16:00
 

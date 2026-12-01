@@ -3,12 +3,12 @@ Deporte: Futbol Sala
 Categoría: PREBENJAMIN
 Competición: 1ª FASE PREBENJAMIN
 
-       Jornada Nº6                                       Campo        Fecha        Hora
- 1     TORREJON SALA "A"         HUMANITAS             NURIA FDEZ 1   29-11-26 D 13:00
- 1     TORREJON SALA "B"         CFS BARRIO DEL        NURIA FDEZ 1   29-11-26 D 10:00
- 1   CIUDAD DE TORREJON          RIVILLOS LIMONES 5    NURIA FDEZ 2   29-11-26 D 13:00
- 1   TORR.JUNCAL SEVERO          DESCANSA                             29-11-26 D
- 1   TORR.JUCAL ZARZUELA         T.JUNCAL JAIME VERA   NURIA FDEZ 2   29-11-26 D 10:00
+      Jornada Nº7                                        Campo        Fecha        Hora
+ 1    TORREJON SALA "A"          TORREJON SALA "B"     NURIA FDEZ 3   13-12-26 D 12:00
+ 1       CFS BARRIO DEL          CIUDAD DE TORREJON    NURIA FDEZ 3   13-12-26 D 10:00
+ 1    RIVILLOS LIMONES 5         TORR.JUNCAL SEVERO    NURIA FDEZ 3   13-12-26 D 13:00
+ 1            DESCANSA           TORR.JUCAL ZARZUELA                  13-12-26 D
+ 1           HUMANITAS           T.JUNCAL JAIME VERA   NURIA FDEZ 3   13-12-26 D 11:00
 
 
 

@@ -88,7 +88,7 @@ async function rffm(grupo, n) {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
           Accept: "application/json, text/plain, */*", "Accept-Language": "es-ES,es;q=0.9",
           Referer: `https://www.rffm.es/competicion/resultados-y-jornadas?grupo=${grupo}&jornada=${n}` },
-        signal: AbortSignal.timeout(15000) });
+        signal: AbortSignal.timeout(30000) });
       if (r.ok) { const d = await r.json(); if (d && Array.isArray(d.partidos)) return d; }
       else console.warn(`[${grupo}] jornada`, n, "HTTP", r.status);
     } catch (e) { console.warn(`[${grupo}] jornada`, n, String(e)); }
@@ -135,6 +135,11 @@ async function leerRFFM(cat, prev) {
       }
       await sleep(1500);
     }
+  }
+  if (!out.length && !full) {
+    // La RFFM no respondió (suele ser algo puntual de su servidor): se conserva lo que hay y no se marca el workflow como fallido
+    console.warn(`::warning::[${cat.id}] la RFFM no respondió; se conserva lo anterior y se reintenta en la siguiente ejecución`);
+    return { rondas: [], full: false, vacio: true };
   }
   if (!out.length) throw new Error("No se pudo leer ninguna jornada de la RFFM (¿grupo incorrecto o cambió la API?)");
   console.log(`[${cat.id}] jornadas leídas: ${out.length} · modo: ${full ? "completo" : "reciente"}`);
@@ -328,6 +333,7 @@ for (const cat of cats) {
   try {
     const { S: previo } = await leerFB(tok, node);
     const lectura = await leerRFFM(cat, previo);
+    if (lectura.vacio) continue;
     for (let intento = 0; intento < 4; intento++) {
       const { etag, S: leido } = await leerFB(tok, node);
       const S = leido || { u: 0, m: {}, cfg: { T: {}, COD: {}, R: [] } };

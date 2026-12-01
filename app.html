@@ -4,7 +4,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="light">
+<meta name="theme-color" content="#0f2a6b">
+<link rel="manifest" href="app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Juncal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="Images/apple-touch-icon.png">
 <title>Torrejón Juncal · App</title>
 <link rel="icon" href="Images/icon-192.png">
 <link rel="stylesheet" href="css/patrocinadores.css">
@@ -282,6 +288,8 @@ async function cargaLocal(){
 (async()=>{const f=FM();if(!f||!av.length)return;try{const p=await f.checkPermissions();if(p.receive==="granted")for(const id of av)await f.subscribeToTopic({topic:"juncal-"+id})}catch(e){}})();
 carga();cargaLocal();
 setInterval(carga,5*60*1000);setInterval(cargaLocal,10*60*1000);
+/* PWA: instalable desde el navegador (en la app nativa de Capacitor no se registra) */
+if("serviceWorker"in navigator&&!window.Capacitor&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw-app.js").catch(()=>{})}
 </script>
 <script src="scripts/patrocinadores.js"></script>
 </body>

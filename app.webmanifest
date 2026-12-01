@@ -1,0 +1,19 @@
+{
+  "id": "/app.html",
+  "name": "Torrejón Juncal · App",
+  "short_name": "Juncal",
+  "description": "Partidos, resultados y avisos de la Escuela Torrejón Juncal de fútbol sala.",
+  "lang": "es",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2a6b",
+  "theme_color": "#0f2a6b",
+  "categories": ["sports"],
+  "icons": [
+    { "src": "./Images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./Images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./Images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

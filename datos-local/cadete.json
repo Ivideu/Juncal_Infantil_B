@@ -1,13 +1,13 @@
 {
  "id": "cadete",
  "nombre": "Cadete",
- "actualizado": "2026-11-24T13:45:51Z",
+ "actualizado": "2026-12-01T16:02:03Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20CADETE%20CAMPEON%20DE%20INVIERNO%20.2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20CADETE%2029%20DE%20NOVIEMBRE.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20CADETE%20%2013%20DICIEMBRE.pdf"
   ]
  },
  "jornadas": [
@@ -171,30 +171,30 @@
     {
      "local": "Rivillos Limones 5 \"B\"",
      "visitante": "Severo Torrejon",
-     "campo": "NURIA FDEZ 2",
-     "fecha": "2026-11-22",
-     "dia": "D",
-     "hora": "14:00",
+     "campo": "",
+     "fecha": "2026-11-21",
+     "dia": "S",
+     "hora": "",
      "ga": 2,
      "gb": 3
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
      "visitante": "Ciud.Torrejon \"A\"",
-     "campo": "NURIA FDEZ 2",
-     "fecha": "2026-11-22",
-     "dia": "D",
-     "hora": "10:00",
+     "campo": "",
+     "fecha": "2026-11-21",
+     "dia": "S",
+     "hora": "",
      "ga": 0,
      "gb": 1
     },
     {
      "local": "Ciud.Torrejon \"B\"",
      "visitante": "Leon Felipe",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-11-22",
-     "dia": "D",
-     "hora": "14:00",
+     "campo": "",
+     "fecha": "2026-11-21",
+     "dia": "S",
+     "hora": "",
      "ga": 2,
      "gb": 1
     }
@@ -210,7 +210,9 @@
      "campo": "JAVI LIMONES",
      "fecha": "2026-11-29",
      "dia": "D",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 3,
+     "gb": 3
     },
     {
      "local": "Ciud.Torrejon \"A\"",
@@ -218,7 +220,9 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-11-29",
      "dia": "D",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 3,
+     "gb": 1
     },
     {
      "local": "Torrejon Juncal",
@@ -226,7 +230,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-11-29",
      "dia": "D",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 1,
+     "gb": 2
     }
    ]
   },
@@ -237,26 +243,26 @@
     {
      "local": "Severo Torrejon",
      "visitante": "Ciud.Torrejon \"A\"",
-     "campo": "",
-     "fecha": "2026-12-12",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 1",
+     "fecha": "2026-12-13",
+     "dia": "D",
+     "hora": "11:00"
     },
     {
      "local": "Rivillos Limones 5 \"B\"",
      "visitante": "Torrejon Juncal",
-     "campo": "",
-     "fecha": "2026-12-12",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 1",
+     "fecha": "2026-12-13",
+     "dia": "D",
+     "hora": "10:00"
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
      "visitante": "Leon Felipe",
-     "campo": "",
-     "fecha": "2026-12-12",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 2",
+     "fecha": "2026-12-13",
+     "dia": "D",
+     "hora": "10:00"
     }
    ]
   }
@@ -265,14 +271,14 @@
   {
    "pos": 1,
    "equipo": "Ciud.Torrejon \"B\"",
-   "pj": 5,
+   "pj": 6,
    "g": 4,
-   "e": 1,
+   "e": 2,
    "p": 0,
-   "gf": 18,
-   "gc": 6,
+   "gf": 21,
+   "gc": 9,
    "dg": 12,
-   "pts": 13
+   "pts": 14
   },
   {
    "pos": 2,
@@ -289,61 +295,61 @@
   {
    "pos": 3,
    "equipo": "Severo Torrejon",
-   "pj": 4,
+   "pj": 5,
    "g": 3,
-   "e": 0,
+   "e": 1,
    "p": 1,
-   "gf": 13,
-   "gc": 9,
+   "gf": 16,
+   "gc": 12,
    "dg": 4,
-   "pts": 9
+   "pts": 10
   },
   {
    "pos": 4,
    "equipo": "Ciud.Torrejon \"A\"",
-   "pj": 4,
-   "g": 2,
+   "pj": 5,
+   "g": 3,
    "e": 0,
    "p": 2,
-   "gf": 9,
-   "gc": 9,
-   "dg": 0,
-   "pts": 6
+   "gf": 12,
+   "gc": 10,
+   "dg": 2,
+   "pts": 9
   },
   {
    "pos": 5,
    "equipo": "Rivillos Limones 5 \"A\"",
-   "pj": 4,
-   "g": 1,
+   "pj": 5,
+   "g": 2,
    "e": 1,
    "p": 2,
-   "gf": 9,
-   "gc": 4,
-   "dg": 5,
-   "pts": 4
+   "gf": 11,
+   "gc": 5,
+   "dg": 6,
+   "pts": 7
   },
   {
    "pos": 6,
    "equipo": "Torrejon Juncal",
-   "pj": 4,
+   "pj": 5,
    "g": 0,
    "e": 0,
-   "p": 4,
-   "gf": 6,
-   "gc": 23,
-   "dg": -17,
+   "p": 5,
+   "gf": 7,
+   "gc": 25,
+   "dg": -18,
    "pts": 0
   },
   {
    "pos": 7,
    "equipo": "Rivillos Limones 5 \"B\"",
-   "pj": 4,
+   "pj": 5,
    "g": 0,
    "e": 0,
-   "p": 4,
-   "gf": 2,
-   "gc": 25,
-   "dg": -23,
+   "p": 5,
+   "gf": 3,
+   "gc": 28,
+   "dg": -25,
    "pts": 0
   }
  ],

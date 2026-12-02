@@ -46,26 +46,25 @@ const BPOR={img:null};
 (function(){const r=[RAIZ+"Images/cromo-portero.jpg?v=1",RAIZ+"Images/portero-trasera.jpg"];let n=0;const i=new Image();
  i.onload=()=>{BPOR.img=i;refresca()};i.onerror=()=>{if(++n<r.length)i.src=r[n]};i.src=r[0]})();
 /* Tipografías (Google Fonts): nombre = Knewave (pincel deportivo), dorsal = Russo One. Se re-dibuja cuando terminan de cargar */
-(function(){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Knewave&family=Russo+One&family=Fredoka:wght@700&family=Montserrat:wght@800&display=swap";
- l.onload=()=>Promise.all([document.fonts.load('60px "Knewave"',"ABCÑÓ"),document.fonts.load('700 360px "Fredoka"',"0123456789"),document.fonts.load('800 100px "Montserrat"',"ABCÑÓ0123456789")]).then(refresca).catch(()=>{});
+(function(){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Knewave&family=Russo+One&family=Fredoka:wght@700&family=Montserrat:wght@800&family=Saira+Condensed:wght@800&display=swap";
+ l.onload=()=>Promise.all([document.fonts.load('60px "Knewave"',"ABCÑÓ"),document.fonts.load('700 360px "Fredoka"',"0123456789"),document.fonts.load('800 100px "Montserrat"',"ABCÑÓ0123456789"),document.fonts.load('800 100px "Saira Condensed"',"ABCÑÓ0123456789")]).then(refresca).catch(()=>{});
  document.head.appendChild(l)})();
 /* Texto distinto del nombre en la camiseta (opcional): CAM_TXT["Ivan"]="I.BLASCO" */
 const CAM_TXT=window.CAM_TXT||(window.CAM_TXT={});
 /* Posiciones sobre la imagen escalada a 992 px de ancho (en la camiseta de campo, 992x1072).
    col = color del nombre; fill = relleno del dorsal; edge = línea exterior del dorsal; navy = sombra y línea interior del dorsal */
 const CAM={out:640,
- nom:{font:'"Montserrat","Poppins","Arial Black",sans-serif',fw:"800",ls:.05,cx:518,base:318,cap:40,maxW:470,sx:1,skew:0,col:"#fff"},
- num:{font:'800 {s}px "Montserrat","Poppins","Arial Black",sans-serif',plain:1,cx:518,base:582,size:311,maxW:440,skew:0,fill:"#fff"}};
-/* Portero: AJUSTA AQUÍ las posiciones y colores para portero-trasera.jpg (se escala a 992 px de ancho; el alto sale de sus proporciones).
-   Ahora son una copia de los de la camiseta de campo: cx/base = centro y línea base del texto; cap/size = tamaño del nombre/dorsal. */
+ nom:{font:'"Saira Condensed","Barlow Condensed","Arial Narrow",sans-serif',fw:"800",ls:.04,cx:519,base:318,cap:42,maxW:470,sx:1,skew:0,col:"#fff"},
+ num:{font:'800 {s}px "Saira Condensed","Barlow Condensed","Arial Narrow",sans-serif',cx:519,base:582,size:285,maxW:440,skew:0,fill:"#fff",edge:"#fff",gap:"#005fa7",sh:"rgba(5,15,60,.3)"}};
+/* Portero: camiseta blanca, texto morado */
 const CAMP={out:640,
- nom:{font:'"Montserrat","Poppins","Arial Black",sans-serif',fw:"800",ls:.05,cx:488,base:300,cap:40,maxW:400,sx:1,skew:0,col:"#502674",sh:"rgba(255,255,255,.0)"},
- num:{font:'800 {s}px "Montserrat","Poppins","Arial Black",sans-serif',plain:1,cx:488,base:548,size:311,maxW:360,skew:0,fill:"#502674",sh:"rgba(60,20,110,.18)"}};
+ nom:{font:'"Saira Condensed","Barlow Condensed","Arial Narrow",sans-serif',fw:"800",ls:.04,cx:519,base:300,cap:42,maxW:400,sx:1,skew:0,col:"#502674",sh:"rgba(255,255,255,0)"},
+ num:{font:'800 {s}px "Saira Condensed","Barlow Condensed","Arial Narrow",sans-serif',cx:519,base:548,size:285,maxW:360,skew:0,fill:"#502674",edge:"#502674",gap:"#fff",sh:"rgba(60,20,110,.15)"}};
 function cromoImg(c){
  const por=!c.coach&&c.pos==="portero"&&!!BPOR.img,img=por?BPOR.img:BASE.img;
  if(!img)return BLANK;
  const Z=por?CAMP:CAM,W=992,H=Math.round(992*img.naturalHeight/img.naturalWidth);
- const key=JSON.stringify([c.id,c.name,c.num,c.coach,CAM_TXT[c.name]||"",por?"P2":"J4"]);
+ const key=JSON.stringify([c.id,c.name,c.num,c.coach,CAM_TXT[c.name]||"",por?"P3":"J5"]);
  if(memo[key])return memo[key];
  const k=Z.out/W,cv=document.createElement("canvas");cv.width=Z.out;cv.height=Math.round(H*k);
  const g=cv.getContext("2d");g.scale(k,k);g.drawImage(img,0,0,W,H);
@@ -75,15 +74,13 @@ function cromoImg(c){
  if(t){const n=Z.nom,fw=n.fw?n.fw+" ":"",ls=n.ls||0;let s=n.cap/(n.fw?.7:.74);g.font=fw+s+"px "+n.font;if("letterSpacing"in g)g.letterSpacing=(ls*s)+"px";const w=g.measureText(t).width*n.sx;if(w>n.maxW){s*=n.maxW/w;g.font=fw+s+"px "+n.font;if("letterSpacing"in g)g.letterSpacing=(ls*s)+"px"}
   g.save();g.translate(n.cx,n.base);g.transform(n.sx,0,n.skew*n.sx,1,0,0);
   g.fillStyle=n.col||"#fff";g.shadowColor=n.sh||"rgba(8,20,70,.6)";g.shadowBlur=5;g.shadowOffsetY=3;g.fillText(t,0,0);g.restore();if("letterSpacing"in g)g.letterSpacing="0px"}
- /* Dorsal: sombra, línea exterior, línea interior y relleno (doble línea como la camiseta) */
+ /* Dorsal: contorno exterior + hueco + relleno (como la camiseta), centrado por la tinta real */
  const d=c.coach?"":String(c.num||"").trim();
- if(d){const n=Z.num;let s=n.size;g.font=n.font.replace("{s}",s);const w=g.measureText(d).width;if(w>n.maxW){s*=n.maxW/w;g.font=n.font.replace("{s}",s)}
-  g.save();g.translate(n.cx,n.base);g.transform(1,0,n.skew,1,0,0);g.lineJoin="round";
-  if(n.plain){g.fillStyle=n.fill||"#fff";g.shadowColor=n.sh||"rgba(5,15,60,.35)";g.shadowBlur=8;g.shadowOffsetY=4;g.fillText(d,0,0);g.restore();return memo[key]=cv.toDataURL("image/jpeg",.9)}
-  g.fillStyle=n.navy;g.strokeStyle=n.navy;g.lineWidth=s*.06;g.fillText(d,14,14);g.strokeText(d,14,14);   // sombra
-  g.strokeStyle=n.edge||"#fff";g.lineWidth=s*.075;g.strokeText(d,0,0);                                  // línea exterior
-  g.strokeStyle=n.navy;g.lineWidth=s*.04;g.strokeText(d,0,0);                                            // línea interior
-  g.fillStyle=n.fill||"#fff";g.fillText(d,0,0);g.restore()}
+ if(d){const n=Z.num;let s=n.size;g.textAlign="left";g.font=n.font.replace("{s}",s);let m=g.measureText(d),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;if(w>n.maxW){s*=n.maxW/w;g.font=n.font.replace("{s}",s);m=g.measureText(d);w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight}
+  g.save();g.textAlign="left";g.lineJoin="miter";g.miterLimit=3;const x=n.cx-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,y=n.base;
+  g.shadowColor=n.sh||"rgba(0,0,0,.3)";g.shadowBlur=8;g.shadowOffsetY=4;g.strokeStyle=n.edge;g.lineWidth=s*.13;g.strokeText(d,x,y);
+  g.shadowColor="transparent";g.strokeStyle=n.gap;g.lineWidth=s*.07;g.strokeText(d,x,y);
+  g.fillStyle=n.fill;g.fillText(d,x,y);g.restore()}
  return memo[key]=cv.toDataURL("image/jpeg",.9)}
 
 /* Entrenador con imagen propia (c.img) -> se muestra tal cual; el resto se dibuja sobre la camiseta (portero: sobre portero-trasera.jpg) */

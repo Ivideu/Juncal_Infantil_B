@@ -39,7 +39,7 @@ const rutaImg=p=>RAIZ+p.split("/").map(encodeURIComponent).join("/"); // "Images
 /* ===== Cromo = camiseta trasera 20 aniversario (jugadores de campo) ===== */
 const BASE={img:null};let memo={};
 const refresca=()=>{memo={};render()};
-(function(){const r=[RAIZ+"Images/cromo-camiseta.jpg",RAIZ+"Cromos/camiseta-base.jpg",RAIZ+"Images/camiseta-base.jpg"];let n=0;const i=new Image();
+(function(){const r=[RAIZ+"Images/cromo-camiseta.jpg?v=2",RAIZ+"Cromos/camiseta-base.jpg",RAIZ+"Images/camiseta-base.jpg"];let n=0;const i=new Image();
  i.onload=()=>{BASE.img=i;refresca()};i.onerror=()=>{if(++n<r.length)i.src=r[n]};i.src=r[0]})();
 /* ===== Cromo de portero = Images/portero-trasera.jpg (si no carga, se usa la camiseta de campo) ===== */
 const BPOR={img:null};

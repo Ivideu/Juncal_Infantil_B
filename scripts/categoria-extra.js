@@ -39,7 +39,7 @@ const rutaImg=p=>RAIZ+p.split("/").map(encodeURIComponent).join("/"); // "Images
 /* ===== Cromo = camiseta trasera 20 aniversario (jugadores de campo) ===== */
 const BASE={img:null};let memo={};
 const refresca=()=>{memo={};render()};
-(function(){const r=[RAIZ+"Images/cromo-camiseta.jpg?v=2",RAIZ+"Cromos/camiseta-base.jpg",RAIZ+"Images/camiseta-base.jpg"];let n=0;const i=new Image();
+(function(){const r=[RAIZ+"Images/cromo-camiseta.jpg?v=3",RAIZ+"Cromos/camiseta-base.jpg",RAIZ+"Images/camiseta-base.jpg"];let n=0;const i=new Image();
  i.onload=()=>{BASE.img=i;refresca()};i.onerror=()=>{if(++n<r.length)i.src=r[n]};i.src=r[0]})();
 /* ===== Cromo de portero = Images/portero-trasera.jpg (si no carga, se usa la camiseta de campo) ===== */
 const BPOR={img:null};
@@ -54,8 +54,8 @@ const CAM_TXT=window.CAM_TXT||(window.CAM_TXT={});
 /* Posiciones sobre la imagen escalada a 992 px de ancho (en la camiseta de campo, 992x1072).
    col = color del nombre; fill = relleno del dorsal; edge = línea exterior del dorsal; navy = sombra y línea interior del dorsal */
 const CAM={out:640,
- nom:{font:'"Montserrat","Poppins","Arial Black",sans-serif',fw:"800",ls:.05,cx:490,base:603,cap:50,maxW:540,sx:1,skew:0,col:"#fff"},
- num:{font:'800 {s}px "Montserrat","Poppins","Arial Black",sans-serif',plain:1,cx:490,base:932,size:387,maxW:520,skew:0,fill:"#fff"}};
+ nom:{font:'"Montserrat","Poppins","Arial Black",sans-serif',fw:"800",ls:.05,cx:518,base:318,cap:40,maxW:470,sx:1,skew:0,col:"#fff"},
+ num:{font:'800 {s}px "Montserrat","Poppins","Arial Black",sans-serif',plain:1,cx:518,base:582,size:311,maxW:440,skew:0,fill:"#fff"}};
 /* Portero: AJUSTA AQUÍ las posiciones y colores para portero-trasera.jpg (se escala a 992 px de ancho; el alto sale de sus proporciones).
    Ahora son una copia de los de la camiseta de campo: cx/base = centro y línea base del texto; cap/size = tamaño del nombre/dorsal. */
 const CAMP={out:640,
@@ -65,7 +65,7 @@ function cromoImg(c){
  const por=!c.coach&&c.pos==="portero"&&!!BPOR.img,img=por?BPOR.img:BASE.img;
  if(!img)return BLANK;
  const Z=por?CAMP:CAM,W=992,H=Math.round(992*img.naturalHeight/img.naturalWidth);
- const key=JSON.stringify([c.id,c.name,c.num,c.coach,CAM_TXT[c.name]||"",por?"P":"J2"]);
+ const key=JSON.stringify([c.id,c.name,c.num,c.coach,CAM_TXT[c.name]||"",por?"P":"J3"]);
  if(memo[key])return memo[key];
  const k=Z.out/W,cv=document.createElement("canvas");cv.width=Z.out;cv.height=Math.round(H*k);
  const g=cv.getContext("2d");g.scale(k,k);g.drawImage(img,0,0,W,H);

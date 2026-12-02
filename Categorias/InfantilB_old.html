@@ -328,7 +328,7 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 .cvb.ro span{display:grid;place-items:center;min-height:44px;border-radius:12px;border-width:2px;border-style:solid;background:#fff;font:800 1.2rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;opacity:.45;user-select:none;-webkit-user-select:none}
 
 /* Todos los cromos con el mismo tamaño */
-.cvc img{width:100%;max-width:130px;height:auto;aspect-ratio:11/20;object-fit:contain}
+.cvc img{width:100%;max-width:170px;height:auto;object-fit:contain}
 
 /* Vista pública: un único botón de estado a todo el ancho */
 .cvst{width:100%;min-height:46px;display:grid;place-items:center;padding:0 6px;border-radius:12px;color:#fff;white-space:nowrap;font:800 clamp(.95rem,4vw,1.15rem) 'Barlow Condensed',sans-serif;letter-spacing:.06em;user-select:none;-webkit-user-select:none}
@@ -344,12 +344,12 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 .cvph svg{width:72%;height:auto}
 .cvc.no .cvph{opacity:.55;filter:grayscale(.7)}
 /* Cromo por defecto (jugadores sin cromo): camiseta del club con su nombre y número */
-.cdef{position:relative;container-type:inline-size;width:100%;max-width:130px;aspect-ratio:600/1164;background:#0a1a4d url(../Images/cromo-camiseta.jpg?v=2) center/100% 100% no-repeat;border-radius:10px;overflow:hidden;color:#fff;font-family:Montserrat,"Barlow",system-ui,sans-serif;font-weight:800;transition:opacity .2s,filter .2s}
-.cdef .cdn{position:absolute;left:49.4%;top:30%;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.05em;line-height:1;text-transform:uppercase}
-.cdef .cdnum{position:absolute;left:49.4%;top:41.4%;transform:translate(-50%,-50%);font-size:37.6cqw;line-height:1;letter-spacing:-.02em}
+.cdef{position:relative;container-type:inline-size;width:100%;max-width:170px;aspect-ratio:600/650;background:#0a1a4d url(../Images/cromo-camiseta.jpg?v=3) center/100% 100% no-repeat;border-radius:10px;overflow:hidden;color:#fff;font-family:Montserrat,"Barlow",system-ui,sans-serif;font-weight:800;transition:opacity .2s,filter .2s}
+.cdef .cdn{position:absolute;left:52.23%;top:27.68%;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.cdef .cdnum{position:absolute;left:52.23%;top:44.02%;transform:translate(-50%,-50%);font-size:31.3cqw;line-height:1;letter-spacing:-.02em}
 .cvc.no .cdef{opacity:.55;filter:grayscale(.7)}
-.cdef.mini{width:32px;max-width:none;border-radius:5px}.cdef.mini .cdn{display:none}
-.gmini.no.cdm{display:block;width:32px;height:auto;box-shadow:none}
+.cdef.mini{width:34px;max-width:none;border-radius:5px}.cdef.mini .cdn{display:none}
+.gmini.no.cdm{display:block;width:34px;height:auto;box-shadow:none}
 #golOv .go-c .cdef{width:auto;height:52vh;max-width:78vw;max-height:none;border-radius:18px;box-shadow:0 14px 50px #000a;position:relative}
 #pickOv .pkd{padding:0;border:0;background:none}
 #pickOv .pkd .cdef{max-width:none;width:100%;height:100%;aspect-ratio:auto;box-shadow:0 8px 24px #0009;border-radius:14px}
@@ -981,7 +981,7 @@ addEventListener("resize",()=>{fit()});
 const HALF=25*60000;
 function evs(m){const g=m.g||{},gm=m.gm||{},a=[];Object.keys(g).forEach(n=>{const t=(gm[n]||[]).slice(0,g[n]);t.forEach(x=>a.push([x,n]));for(let i=t.length;i<g[n];i++)a.push([999,n])});return a.sort((x,y)=>x[0]-y[0]).map(([t,n])=>({t:t<999?t:0,n}))}
 const shirt=(num,c)=>`<svg viewBox="0 0 48 44" width="32" height="29" aria-hidden="true"><path d="M14 3L4 9 1 20l9 3 2-5v23h24V18l2 5 9-3-3-11-10-6c-1 4-5 6-10 6S15 7 14 3z" fill="${c}" stroke="#0a1a4d" stroke-width="1.6" stroke-linejoin="round"/><text x="24" y="32" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif">${esc(num)}</text></svg>`;
-const cdef=(num,name,cl="")=>{const nm=String(name||"").trim(),L=Math.max(4,nm.length),fs=Math.min(7.8,56/(.83*L));return`<div class="cdef ${cl}" role="img" aria-label="${esc(nm)}${num?" "+esc(num):""}"><span class="cdn" style="font-size:${fs.toFixed(2)}cqw">${esc(nm)}</span><span class="cdnum">${esc(num)}</span></div>`};
+const cdef=(num,name,cl="")=>{const nm=String(name||"").trim(),L=Math.max(4,nm.length),fs=Math.min(6.27,47/(.83*L));return`<div class="cdef ${cl}" role="img" aria-label="${esc(nm)}${num?" "+esc(num):""}"><span class="cdn" style="font-size:${fs.toFixed(2)}cqw">${esc(nm)}</span><span class="cdnum">${esc(num)}</span></div>`};
 const pn=n=>{const r=String(n).match(/^#?(\d{1,2})\s*[-–.·]\s*(.+)$/);return r?{num:S.dn[n]||r[1],name:r[2].trim()}:{num:S.dn[n]||"",name:String(n)}};
 const gh=e=>{const o=e.n.startsWith("Propia"),p=pn(e.n);return`<span class="gl2"><b class="mi">${e.t?e.t+"'":"–'"}</b>${shirt(o?"":p.num,o?"#6b7280":"#2f7bff")}<span class="gn">${o?"En propia puerta":esc(p.name)}</span></span>`};
 function curMin(m){const c=m.c;if(!c||(c.ph!=1&&c.ph!=2))return null;return(c.ph==2?25:0)+Math.floor(((c.base||0)+(c.run?Date.now()-c.since:0))/6e4)+1}

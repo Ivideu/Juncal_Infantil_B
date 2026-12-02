@@ -22,7 +22,7 @@
    <link rel="stylesheet" href="../css/bloque.css">
    <link rel="stylesheet" href="../css/efecto3d.css">
  <!--  <script src="efecto3d.js"></script>-->
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef4ff;--bg2:#ffffff;--card:rgba(255,255,255,.86);--line:#d5def5;--tx:#0f1b3d;--mu:#5a6a93;--ac:#2f7bff;--ye:#ffd23f;--ye2:#d97706;--ok:#22c55e;--ko:#ef4444;--dr:#f59e0b}
 *{box-sizing:border-box;margin:0}
@@ -276,6 +276,7 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 #golOv .go-t{font-size:clamp(2.6rem,15vmin,9rem)}
 #golOv .go-c img{max-height:40vmin;max-width:70vmax}
 #golOv .go-c svg{width:28vmin}
+#golOv .go-c .cdef{height:40vmin}
 #golOv .go-n{font-size:clamp(1.3rem,6vmin,3rem)}
 #golOv .go-s{font-size:clamp(.85rem,3.2vmin,1.4rem)}
 
@@ -346,6 +347,16 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 .cvph{width:100%;max-width:130px;aspect-ratio:11/20;display:grid;place-items:center;border-radius:10px;background:linear-gradient(160deg,#1d3a8a,#0a1a4d);border:2px solid #7aa9ff;transition:opacity .2s,filter .2s}
 .cvph svg{width:72%;height:auto}
 .cvc.no .cvph{opacity:.55;filter:grayscale(.7)}
+/* Cromo por defecto (jugadores sin cromo): camiseta del club con su nombre y número */
+.cdef{position:relative;container-type:inline-size;width:100%;max-width:130px;aspect-ratio:600/1164;background:#0a1a4d url(../Images/cromo-camiseta.jpg) center/100% 100% no-repeat;border-radius:10px;overflow:hidden;color:#fff;font-family:Montserrat,"Barlow",system-ui,sans-serif;font-weight:800;transition:opacity .2s,filter .2s}
+.cdef .cdn{position:absolute;left:49.4%;top:30%;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.cdef .cdnum{position:absolute;left:49.4%;top:41.4%;transform:translate(-50%,-50%);font-size:37.6cqw;line-height:1;letter-spacing:-.02em}
+.cvc.no .cdef{opacity:.55;filter:grayscale(.7)}
+.cdef.mini{width:32px;max-width:none;border-radius:5px}.cdef.mini .cdn{display:none}
+.gmini.no.cdm{display:block;width:32px;height:auto;box-shadow:none}
+#golOv .go-c .cdef{width:auto;height:52vh;max-width:78vw;max-height:none;border-radius:18px;box-shadow:0 14px 50px #000a;position:relative}
+#pickOv .pkd{padding:0;border:0;background:none}
+#pickOv .pkd .cdef{max-width:none;width:100%;height:100%;aspect-ratio:auto;box-shadow:0 8px 24px #0009;border-radius:14px}
 #pickOv .pk-o svg{width:46%;height:auto}
 .dl{display:inline-flex;align-items:center;gap:6px;background:#2f7bff;color:#fff;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:12px;box-shadow:0 4px 14px #2f7bff40}
 .dl:hover{background:#1d5fe0}
@@ -987,6 +998,7 @@ addEventListener("resize",()=>{fit()});
 const HALF=25*60000;
 function evs(m){const g=m.g||{},gm=m.gm||{},a=[];Object.keys(g).forEach(n=>{const t=(gm[n]||[]).slice(0,g[n]);t.forEach(x=>a.push([x,n]));for(let i=t.length;i<g[n];i++)a.push([999,n])});return a.sort((x,y)=>x[0]-y[0]).map(([t,n])=>({t:t<999?t:0,n}))}
 const shirt=(num,c)=>`<svg viewBox="0 0 48 44" width="32" height="29" aria-hidden="true"><path d="M14 3L4 9 1 20l9 3 2-5v23h24V18l2 5 9-3-3-11-10-6c-1 4-5 6-10 6S15 7 14 3z" fill="${c}" stroke="#0a1a4d" stroke-width="1.6" stroke-linejoin="round"/><text x="24" y="32" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif">${esc(num)}</text></svg>`;
+const cdef=(num,name,cl="")=>{const nm=String(name||"").trim(),L=Math.max(4,nm.length),fs=Math.min(7.8,56/(.83*L));return`<div class="cdef ${cl}" role="img" aria-label="${esc(nm)}${num?" "+esc(num):""}"><span class="cdn" style="font-size:${fs.toFixed(2)}cqw">${esc(nm)}</span><span class="cdnum">${esc(num)}</span></div>`};
 const pn=n=>{const r=String(n).match(/^#?(\d{1,2})\s*[-–.·]\s*(.+)$/);return r?{num:S.dn[n]||r[1],name:r[2].trim()}:{num:S.dn[n]||"",name:String(n)}};
 const gh=e=>{const o=e.n.startsWith("Propia"),p=pn(e.n);return`<span class="gl2"><b class="mi">${e.t?e.t+"'":"–'"}</b>${shirt(o?"":p.num,o?"#6b7280":"#2f7bff")}<span class="gn">${o?"En propia puerta":esc(p.name)}</span></span>`};
 function curMin(m){const c=m.c;if(!c||(c.ph!=1&&c.ph!=2))return null;return(c.ph==2?25:0)+Math.floor(((c.base||0)+(c.run?Date.now()-c.since:0))/6e4)+1}
@@ -1036,7 +1048,7 @@ function pickGol(j,h){
  const jug=jugList().filter(c=>cEst(c)==="convocado");
  const ov=document.createElement("div");ov.id="pickOv";
  if(FS&&innerHeight>innerWidth)ov.classList.add("rot");
- ov.innerHTML=`<div class="pk-h">¿QUIÉN HA MARCADO?</div><div class="pk-g">${jug.map(c=>c.extra?`<button class="pk-c pk-o" data-p="${esc(c.pl)}" aria-label="${esc(c.name)}">${shirt(c.num,"#2f7bff")}<b>${esc(c.name)}</b></button>`:`<button class="pk-c" data-f="${esc(c.file)}" aria-label="${esc(c.name)}"><img src="${cSrc(c)}" alt="${esc(c.name)}"></button>`).join("")}<button class="pk-c pk-o" data-o="1"><span>⚽</span><b>En propia puerta del rival</b></button></div><button class="pk-x">Cancelar</button>`;
+ ov.innerHTML=`<div class="pk-h">¿QUIÉN HA MARCADO?</div><div class="pk-g">${jug.map(c=>c.extra?`<button class="pk-c pkd" data-p="${esc(c.pl)}" aria-label="${esc(c.name)}">${cdef(c.num,c.name)}</button>`:`<button class="pk-c" data-f="${esc(c.file)}" aria-label="${esc(c.name)}"><img src="${cSrc(c)}" alt="${esc(c.name)}"></button>`).join("")}<button class="pk-c pk-o" data-o="1"><span>⚽</span><b>En propia puerta del rival</b></button></div><button class="pk-x">Cancelar</button>`;
  ov.onclick=e=>{const b=e.target.closest("button");
   if(b&&b.dataset.f)goalBy(j,h,b.dataset.f);
   else if(b&&b.dataset.p!==undefined)goalBy(j,h,"",b.dataset.p);
@@ -1247,7 +1259,7 @@ function renderJug(){
   lab=[c.num?"#"+c.num:"",POSN[c.pos]||c.pos||""].filter(Boolean).map(esc).join(" · "),
   sw=ed?`<div class="cvb"><button class="s" aria-pressed="${st}" aria-label="${esc(c.name)} convocado" data-k="${k}" onclick="setCon(this.dataset.k,'convocado')">SÍ</button><button class="n" aria-pressed="${!st}" aria-label="${esc(c.name)} no convocado" data-k="${k}" onclick="setCon(this.dataset.k,'descartado')">NO</button></div>`
    :`<div class="cvst ${st?"s":"n"}" role="img" aria-label="${esc(c.name)}: ${st?"convocado":"no convocado"}">${st?"SÍ CONVOCADO":"NO CONVOCADO"}</div>`,
-  im=c.extra?`<div class="cvph" aria-hidden="true">${shirt(c.num,"#2f7bff")}</div>`:`<img src="${cSrc(c)}" alt="Cromo de ${esc(c.name)}" loading="lazy" onclick="openCromo('${esc(c.file)}')">`;
+  im=c.extra?cdef(c.num,c.name):`<img src="${cSrc(c)}" alt="Cromo de ${esc(c.name)}" loading="lazy" onclick="openCromo('${esc(c.file)}')">`;
   return`<div class="cvc ${st?"si":"no"}">${im}<div class="cvname"><b>${esc(c.name)}</b><span class="gap">${lab}</span></div>${ed?`<div class="cvl">CONVOCADO</div>`:""}${sw}${ed&&st?`<div class="cvt"><button class="t" aria-pressed="${cTit(c)}" data-k="${k}" onclick="setTit(this.dataset.k,1)">TITULAR</button><button class="u" aria-pressed="${!cTit(c)}" data-k="${k}" onclick="setTit(this.dataset.k,0)">SUPLENTE</button></div>`:""}</div>`};
  const sec=(t,l)=>{const n=l.filter(c=>cEst(c)==="convocado").length;return`<div class="cvhd"><h2>${t}</h2><span class="cvs">✓ ${n}</span><span class="cvs x">✕ ${l.length-n}</span>${ed&&l.some(c=>!c.coach)?`<span class="cvs t">★ ${l.filter(cTit).length} titulares</span>`:""}</div><div class="cvg">${l.map(tile).join("")}</div>`};
  return`<div class="card"><h2 style="font-size:1.6rem;color:#0f2a6b;line-height:1.1">${tit}</h2><div class="cvsub">${sub}</div>${ed?'<small class="gap">Pulsa SÍ o NO en cada persona para cambiar la convocatoria.</small>':""}</div>`
@@ -1273,7 +1285,7 @@ function jugList(){
  ext.sort((a,b)=>(+a.num||999)-(+b.num||999)||a.name.localeCompare(b.name));
  return CROMOS.filter(c=>!c.coach&&!hid.has(c)).concat(ext)}
 function gMini(n){const c=cromoFor(n);
- return c?`<img class="gmini" src="${cSrc(c)}" alt="Cromo de ${esc(c.name)}" loading="lazy" onclick="openCromo('${esc(c.file)}')">`:`<span class="gmini no">${shirt(pn(n).num,"#2f7bff")}</span>`}
+ return c?`<img class="gmini" src="${cSrc(c)}" alt="Cromo de ${esc(c.name)}" loading="lazy" onclick="openCromo('${esc(c.file)}')">`:`<span class="gmini no cdm">${cdef(pn(n).num,pn(n).name,"mini")}</span>`}
 let GW=null;
 function goalWatch(){
  const lv=liveM();if(!lv){GW=null;return}
@@ -1286,7 +1298,7 @@ function celebrate(n,m,lv){
  const own=String(n).startsWith("Propia"),c=cromoFor(n),p=pn(n),mins=(m.gm&&m.gm[n])||[],mi=mins.length?Math.max(...mins):0;
  const ov=document.createElement("div");ov.id="golOv";
  if(FS&&innerHeight>innerWidth)ov.classList.add("rot");
- const face=c?`<img src="${cSrc(c)}" alt="Cromo de ${esc(c.name)}">`:own?`<span style="font-size:20vmin;line-height:1;position:relative">⚽</span>`:shirt(p.num,"#2f7bff");
+ const face=c?`<img src="${cSrc(c)}" alt="Cromo de ${esc(c.name)}">`:own?`<span style="font-size:20vmin;line-height:1;position:relative">⚽</span>`:cdef(p.num,p.name);
  const nom=own?"¡Gol en propia puerta del rival!":esc(p.name)+(p.num?" · "+esc(p.num):"");
  ov.innerHTML=`<div class="go-t">¡GOL!</div><div class="go-c">${face}</div><div class="go-n">${nom}</div><div class="go-s">${mi?"Minuto "+mi+"' · ":""}${esc(nm(lv.h))} ${m.h||0} - ${m.a||0} ${esc(nm(lv.a))}</div>`;
  const E_=["⚽","🎉","⭐","🥅","✨"],cols=["#ffd23f","#2f7bff","#22c55e","#fff","#f472b6"];

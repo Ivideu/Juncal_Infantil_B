@@ -39,23 +39,23 @@ const rutaImg=p=>RAIZ+p.split("/").map(encodeURIComponent).join("/"); // "Images
 /* ===== Cromo = camiseta trasera 20 aniversario (jugadores de campo) ===== */
 const BASE={img:null};let memo={};
 const refresca=()=>{memo={};render()};
-(function(){const r=[RAIZ+"Cromos/camiseta-base.jpg",RAIZ+"Images/camiseta-base.jpg"];let n=0;const i=new Image();
+(function(){const r=[RAIZ+"Images/cromo-camiseta.jpg",RAIZ+"Cromos/camiseta-base.jpg",RAIZ+"Images/camiseta-base.jpg"];let n=0;const i=new Image();
  i.onload=()=>{BASE.img=i;refresca()};i.onerror=()=>{if(++n<r.length)i.src=r[n]};i.src=r[0]})();
 /* ===== Cromo de portero = Images/portero-trasera.jpg (si no carga, se usa la camiseta de campo) ===== */
 const BPOR={img:null};
 (function(){const r=[RAIZ+"Images/portero-trasera.jpg",RAIZ+"images/portero-trasera.jpg"];let n=0;const i=new Image();
  i.onload=()=>{BPOR.img=i;refresca()};i.onerror=()=>{if(++n<r.length)i.src=r[n]};i.src=r[0]})();
 /* Tipografías (Google Fonts): nombre = Knewave (pincel deportivo), dorsal = Russo One. Se re-dibuja cuando terminan de cargar */
-(function(){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Knewave&family=Russo+One&family=Fredoka:wght@700&display=swap";
- l.onload=()=>Promise.all([document.fonts.load('60px "Knewave"',"ABCÑÓ"),document.fonts.load('700 360px "Fredoka"',"0123456789")]).then(refresca).catch(()=>{});
+(function(){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Knewave&family=Russo+One&family=Fredoka:wght@700&family=Montserrat:wght@800&display=swap";
+ l.onload=()=>Promise.all([document.fonts.load('60px "Knewave"',"ABCÑÓ"),document.fonts.load('700 360px "Fredoka"',"0123456789"),document.fonts.load('800 100px "Montserrat"',"ABCÑÓ0123456789")]).then(refresca).catch(()=>{});
  document.head.appendChild(l)})();
 /* Texto distinto del nombre en la camiseta (opcional): CAM_TXT["Ivan"]="I.BLASCO" */
 const CAM_TXT=window.CAM_TXT||(window.CAM_TXT={});
 /* Posiciones sobre la imagen escalada a 992 px de ancho (en la camiseta de campo, 992x1072).
    col = color del nombre; fill = relleno del dorsal; edge = línea exterior del dorsal; navy = sombra y línea interior del dorsal */
 const CAM={out:640,
- nom:{font:'"Knewave","Permanent Marker","Impact",sans-serif',cx:492,base:326,cap:66,maxW:400,sx:.92,skew:0,col:"#fff"},
- num:{font:'700 {s}px "Fredoka","Russo One","Barlow Condensed","Impact",sans-serif',cx:497,base:622,size:360,maxW:340,skew:-.06,navy:"#14308f",fill:"#fff",edge:"#fff"}};
+ nom:{font:'"Montserrat","Poppins","Arial Black",sans-serif',fw:"800",ls:.05,cx:490,base:603,cap:50,maxW:540,sx:1,skew:0,col:"#fff"},
+ num:{font:'800 {s}px "Montserrat","Poppins","Arial Black",sans-serif',plain:1,cx:490,base:932,size:387,maxW:520,skew:0,fill:"#fff"}};
 /* Portero: AJUSTA AQUÍ las posiciones y colores para portero-trasera.jpg (se escala a 992 px de ancho; el alto sale de sus proporciones).
    Ahora son una copia de los de la camiseta de campo: cx/base = centro y línea base del texto; cap/size = tamaño del nombre/dorsal. */
 const CAMP={out:640,
@@ -64,21 +64,22 @@ const CAMP={out:640,
 function cromoImg(c){
  const por=!c.coach&&c.pos==="portero"&&!!BPOR.img,img=por?BPOR.img:BASE.img;
  if(!img)return BLANK;
- const Z=por?CAMP:CAM,W=992,H=por?Math.round(992*img.naturalHeight/img.naturalWidth):1072;
- const key=JSON.stringify([c.id,c.name,c.num,c.coach,CAM_TXT[c.name]||"",por?"P":"J"]);
+ const Z=por?CAMP:CAM,W=992,H=Math.round(992*img.naturalHeight/img.naturalWidth);
+ const key=JSON.stringify([c.id,c.name,c.num,c.coach,CAM_TXT[c.name]||"",por?"P":"J2"]);
  if(memo[key])return memo[key];
  const k=Z.out/W,cv=document.createElement("canvas");cv.width=Z.out;cv.height=Math.round(H*k);
  const g=cv.getContext("2d");g.scale(k,k);g.drawImage(img,0,0,W,H);
  g.textAlign="center";g.textBaseline="alphabetic";g.lineJoin="round";
  /* Nombre: pincel condensado, con sombra suave; se encoge solo si es largo */
  const t=String(CAM_TXT[c.name]||c.name||"").toUpperCase();
- if(t){const n=Z.nom;let s=n.cap/.74;g.font=s+"px "+n.font;const w=g.measureText(t).width*n.sx;if(w>n.maxW){s*=n.maxW/w;g.font=s+"px "+n.font}
+ if(t){const n=Z.nom,fw=n.fw?n.fw+" ":"",ls=n.ls||0;let s=n.cap/(n.fw?.7:.74);g.font=fw+s+"px "+n.font;if("letterSpacing"in g)g.letterSpacing=(ls*s)+"px";const w=g.measureText(t).width*n.sx;if(w>n.maxW){s*=n.maxW/w;g.font=fw+s+"px "+n.font;if("letterSpacing"in g)g.letterSpacing=(ls*s)+"px"}
   g.save();g.translate(n.cx,n.base);g.transform(n.sx,0,n.skew*n.sx,1,0,0);
-  g.fillStyle=n.col||"#fff";g.shadowColor="rgba(8,20,70,.6)";g.shadowBlur=5;g.shadowOffsetY=3;g.fillText(t,0,0);g.restore()}
+  g.fillStyle=n.col||"#fff";g.shadowColor="rgba(8,20,70,.6)";g.shadowBlur=5;g.shadowOffsetY=3;g.fillText(t,0,0);g.restore();if("letterSpacing"in g)g.letterSpacing="0px"}
  /* Dorsal: sombra, línea exterior, línea interior y relleno (doble línea como la camiseta) */
  const d=c.coach?"":String(c.num||"").trim();
  if(d){const n=Z.num;let s=n.size;g.font=n.font.replace("{s}",s);const w=g.measureText(d).width;if(w>n.maxW){s*=n.maxW/w;g.font=n.font.replace("{s}",s)}
   g.save();g.translate(n.cx,n.base);g.transform(1,0,n.skew,1,0,0);g.lineJoin="round";
+  if(n.plain){g.fillStyle=n.fill||"#fff";g.shadowColor="rgba(5,15,60,.35)";g.shadowBlur=8;g.shadowOffsetY=4;g.fillText(d,0,0);g.restore();return memo[key]=cv.toDataURL("image/jpeg",.9)}
   g.fillStyle=n.navy;g.strokeStyle=n.navy;g.lineWidth=s*.06;g.fillText(d,14,14);g.strokeText(d,14,14);   // sombra
   g.strokeStyle=n.edge||"#fff";g.lineWidth=s*.075;g.strokeText(d,0,0);                                  // línea exterior
   g.strokeStyle=n.navy;g.lineWidth=s*.04;g.strokeText(d,0,0);                                            // línea interior

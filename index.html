@@ -229,6 +229,8 @@ button.fch:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
 .cartel .eq1{top:38.2%;left:8.6%}
 .cartel .eq2{top:37.9%;left:67.1%}
 .cartel .eq i{color:#0f2a78;font:italic 800 8cqw/1 "Barlow Condensed",sans-serif;font-style:normal}
+.cartel .eq i.cal{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#fff,#dfe8ff)}
+.cartel .eq i.cal svg{width:84%;height:84%}
 .cartel .eq img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .cartel .nm{top:62%;display:flex;align-items:flex-start;justify-content:center;width:39%;height:7%;overflow:hidden;color:#fff;font-size:min(4cqw,calc(55cqw / var(--k)));white-space:nowrap;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.6);-webkit-text-stroke:.7cqw #0f2a78}
 .cartel .nm.w{height:6.6%;white-space:normal;text-wrap:balance;line-height:.95;text-align:center;font-size:min(3.2cqw,calc(125cqw / var(--k)))}
@@ -786,7 +788,7 @@ function cartel(p) {
     <div class="c-t" style="--n:${Math.max(cat.length, 1)}">${esc(cat)}</div>
     <div class="c-l" style="--m:${Math.max(liga.length, 1)}">${esc(liga)}</div>
     <span class="eq eq1">${escudoEq(loc, p.codLocal, p.mioL ?? p.casa)}</span>
-    <span class="eq eq2">${p.descansa ? "<i>🌙</i>" : escudoEq(vis, p.codVisitante, p.mioV ?? !p.casa)}</span>
+    <span class="eq eq2">${p.descansa ? '<i class="cal"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="24" width="64" height="58" rx="12" fill="#fff" stroke="#0f2a78" stroke-width="5"/><path d="M18 44h64" stroke="#0f2a78" stroke-width="5"/><path d="M34 16v14M66 16v14" stroke="#0f2a78" stroke-width="5" stroke-linecap="round"/><path d="M36 56l28 20M64 56L36 76" stroke="#e5484d" stroke-width="6" stroke-linecap="round"/></svg></i>' : escudoEq(vis, p.codVisitante, p.mioV ?? !p.casa)}</span>
     <div class="nm nm1${loc.length > 18 ? " w" : ""}" style="--k:${Math.max(loc.length, 1)}">${esc(loc)}</div>
     <div class="nm nm2${vis.length > 18 ? " w" : ""}" style="--k:${Math.max(vis.length, 1)}">${esc(vis)}</div>
     ${p.resultado ? `<div class="res" aria-hidden="true"><b>${esc(String(p.resultado.gl))} - ${esc(String(p.resultado.gv))}</b><span>Final</span></div>` : ""}

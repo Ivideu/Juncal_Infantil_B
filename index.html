@@ -772,6 +772,15 @@ const escudoEq = (nom, cod, mio) => {
   return `<i>${esc(iniciales(nom))}</i><img src="${src}" alt="" onerror="this.remove()">`;
 };
 
+// Escudo de "descansa esta jornada": escudo azul con ribete amarillo, símbolo de pausa y balón
+const ESCUDO_DESCANSO = `<svg viewBox="0 0 100 100" role="img" aria-label="Descansa esta jornada" style="position:absolute;inset:0;width:100%;height:100%;background:#fff">
+  <path d="M50 8 84 19v27c0 22-14 38-34 46C30 84 16 68 16 46V19Z" fill="#0f2a78" stroke="#ffd23f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50 14 78 23v23c0 18-11 31-28 38C33 77 22 64 22 46V23Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+  <rect x="35" y="24" width="10" height="28" rx="2.5" fill="#ffd23f"/>
+  <rect x="55" y="24" width="10" height="28" rx="2.5" fill="#ffd23f"/>
+  <text x="50" y="68" text-anchor="middle" textLength="40" lengthAdjust="spacingAndGlyphs" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="10" fill="#fff">DESCANSO</text>
+</svg>`;
+
 function cartel(p) {
   const fObj = new Date(p.fecha + "T12:00");
   const dia = DIAS[fObj.getDay()];
@@ -786,7 +795,7 @@ function cartel(p) {
     <div class="c-t" style="--n:${Math.max(cat.length, 1)}">${esc(cat)}</div>
     <div class="c-l" style="--m:${Math.max(liga.length, 1)}">${esc(liga)}</div>
     <span class="eq eq1">${escudoEq(loc, p.codLocal, p.mioL ?? p.casa)}</span>
-    <span class="eq eq2">${p.descansa ? "<i>🌙</i>" : escudoEq(vis, p.codVisitante, p.mioV ?? !p.casa)}</span>
+    <span class="eq eq2">${p.descansa ? ESCUDO_DESCANSO : escudoEq(vis, p.codVisitante, p.mioV ?? !p.casa)}</span>
     <div class="nm nm1${loc.length > 18 ? " w" : ""}" style="--k:${Math.max(loc.length, 1)}">${esc(loc)}</div>
     <div class="nm nm2${vis.length > 18 ? " w" : ""}" style="--k:${Math.max(vis.length, 1)}">${esc(vis)}</div>
     ${p.resultado ? `<div class="res" aria-hidden="true"><b>${esc(String(p.resultado.gl))} - ${esc(String(p.resultado.gv))}</b><span>Final</span></div>` : ""}

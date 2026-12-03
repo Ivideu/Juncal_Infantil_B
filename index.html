@@ -153,6 +153,25 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .fpm .x{position:absolute;top:-12px;right:-6px;z-index:4;width:42px;height:42px;border:0;border-radius:50%;color:#0a0f1e;background:var(--ye);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 @media(max-width:760px){.fpsh{width:150vw;top:30%;opacity:.65}.fpm{grid-template-columns:1fr;gap:12px;padding:12px}.fpm img.ft{height:24dvh;max-height:none}.fpm .tx{text-align:center}.fpm .vals{justify-content:center}.fpm p{font-size:.84rem;line-height:1.42}}
 @media(prefers-reduced-motion:reduce){#fpOv,#fpOv::before,#fpOv::after,.fpsh{animation:none!important}}
+.pil button.card.pas .cnt{display:flex}
+.psm{position:relative;z-index:1;width:min(1100px,100%);height:calc(100dvh - 28px);max-height:760px;display:flex;flex-direction:column;align-items:center;padding:14px 10px 10px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:rgba(6,18,70,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(0,0,0,.5);color:#fff;text-align:center;transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+#fpOv.on .psm{transform:none}
+.psm h3{margin:2px 0 6px;font:800 clamp(1.5rem,3.6vw,2.4rem)/1.05 "Barlow Condensed",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
+.psm h3 span{color:var(--ye)}
+.psm .st{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.psm .st span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.psm .st b{color:var(--ye);font:800 1.3rem/1 "Barlow Condensed",sans-serif;margin-right:5px}
+.psm .scn{position:relative;flex:1;width:100%;min-height:0;perspective:1300px;perspective-origin:50% 38%;touch-action:none}
+.psm .wd{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d}
+.psm .rg{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.psm .pcr{position:absolute;left:0;top:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.85);background:#0b1f66;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.psm .pcr img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.psm .flr{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d}
+.psm .flr i{position:absolute;border-radius:50%;border:2px solid rgba(255,210,63,.55);box-shadow:0 0 24px rgba(255,210,63,.45),inset 0 0 24px rgba(47,123,255,.45);background:radial-gradient(circle,rgba(47,123,255,.28),transparent 70%)}
+.psm .tg{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.psm .tg b{padding:6px 14px;border-radius:99px;color:#0a0f1e;background:var(--ye);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+.psm .tg b.b{background:#fff}
+.psm .x{position:absolute;top:8px;right:8px;z-index:4;width:40px;height:40px;border:0;border-radius:50%;color:#0a0f1e;background:var(--ye);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .pil .card{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .pil .card:hover{transform:translateX(6px)}
 .cnt{display:flex;gap:6px 26px;margin-top:4px;color:var(--mu);font-size:.82rem}
@@ -409,17 +428,18 @@ footer a{color:var(--ye);font-weight:700}
             <!-- DATOS Y CARACTERÍSTICAS -->
             <div class="pil">
               <!-- PASIÓN POR EL JUEGO -->
-              <div class="card pas">
+              <button type="button" class="card pas" id="pasionBtn" aria-haspopup="dialog" aria-label="Pasión por el juego: ver el equipo humano del club">
                 <i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></i>
-                <div>
+                <span class="tx">
                   <h3>Pasión por el juego</h3>
                   <div class="cnt" id="stats">
                     <span><b data-n="24">0</b> equipos</span>
                     <span><b data-n="350">0</b> jugadores</span>
                     <span><b data-n="20">0</b> entrenadores</span>
                   </div>
-                </div>
-              </div>
+                </span>
+                <em class="mas" aria-hidden="true">Ver más →</em>
+              </button>
 
               <!-- FORMAMOS PERSONAS -->
               <button type="button" class="card" id="formamosBtn" aria-haspopup="dialog" aria-label="Formamos personas: ver más">
@@ -773,6 +793,60 @@ function openStaff(sec, i) {
   ov.querySelector(".x").focus();
 }
 
+/* PASIÓN POR EL JUEGO: capa con composición 3D de directiva y entrenadores */
+let psRaf = 0;
+const cierraPs = () => { cancelAnimationFrame(psRaf); psRaf = 0; };
+document.getElementById("pasionBtn")?.addEventListener("click", () => {
+  closeFp();
+  const dir = CONFIG.DIRECTIVA.filter(p => p.img).map(p => p.img), ent = CONFIG.ENTRENADORES.filter(p => p.img).map(p => p.img);
+  const num = [...document.querySelectorAll("#stats b")].map(b => b.dataset.n);
+  const ov = document.createElement("div");
+  ov.id = "fpOv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Pasión por el juego");
+  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.png" alt="" aria-hidden="true"><div class="psm"><button class="x" type="button" aria-label="Cerrar">×</button>
+    <h3>Pasión por el <span>juego</span></h3>
+    <div class="st"><span><b>${num[0] || 24}</b>equipos</span><span><b>${num[1] || 350}</b>jugadores</span><span><b>${num[2] || 20}</b>entrenadores</span></div>
+    <div class="scn"><div class="flr"></div><div class="wd"></div><div class="tg"><b>Entrenadores</b><b class="b">Directiva</b></div></div></div>`;
+  ov.onclick = e => { if (e.target === ov || e.target.classList.contains("x") || e.target.classList.contains("fpsh")) closeFp(); };
+  document.body.appendChild(ov); document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => ov.classList.add("on")); ov.querySelector(".x").focus();
+  const scn = ov.querySelector(".scn"), wd = ov.querySelector(".wd"), flr = ov.querySelector(".flr");
+  const mk = (imgs, cw, gap) => {
+    const ch = cw * 1.5, n = imgs.length, R = Math.max(cw * 0.9, (cw * gap / 2) / Math.tan(Math.PI / n));
+    const rg = document.createElement("div"); rg.className = "rg";
+    const els = imgs.map((u, i) => { const c = document.createElement("div"); c.className = "pcr"; c.style.cssText = `width:${cw}px;height:${ch}px;margin:${-ch / 2}px 0 0 ${-cw / 2}px;transform:rotateY(${i * 360 / n}deg) translateZ(${R}px)`; c.innerHTML = `<img src="${u}" alt="" draggable="false">`; rg.appendChild(c); return c; });
+    wd.appendChild(rg); return { rg, els, n, R, ch };
+  };
+  let big, small, s = 1, px = 0, py = 0, tx = 0, ty = 0;
+  const monta = () => {
+    wd.innerHTML = ""; flr.innerHTML = "";
+    const W = scn.clientWidth, H = scn.clientHeight;
+    const cwB = Math.max(46, Math.min(120, H * .26, W * (W < 600 ? .25 : .16))), cwS = cwB * .78;
+    big = mk(ent, cwB, 1.28); small = mk(dir, cwS, 1.45);
+    big.rg.style.top = big.ch * .3 + "px"; small.rg.style.top = -small.ch * .62 + "px";
+    for (const [r, k] of [[big.R * 1.12, 0], [small.R * 1.25, 1]]) { const i = document.createElement("i"); i.style.cssText = `width:${r * 2}px;height:${r * 2}px;margin:${-r}px 0 0 ${-r}px;transform:translateY(${big.ch * .8}px) rotateX(90deg)`; flr.appendChild(i); }
+  };
+  monta();
+  const ro = new ResizeObserver(monta); ro.observe(scn);
+  scn.addEventListener("pointermove", e => { const r = scn.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5; });
+  scn.addEventListener("pointerleave", () => { px = py = 0; });
+  let t0 = performance.now(), a1 = 0, a2 = 0;
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const frame = t => {
+    if (!document.body.contains(ov)) { ro.disconnect(); return; }
+    const dt = Math.min(50, t - t0); t0 = t;
+    if (!reduce) { a1 += dt * .012; a2 -= dt * .02; }
+    tx += (px * 22 - tx) * .06; ty += (py * 10 - ty) * .06;
+    const rx = -16 + ty + Math.sin(t / 2600) * 3, ry = tx;
+    wd.style.transform = flr.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    for (const [g, ang] of [[big, a1], [small, a2]]) {
+      g.rg.style.transform = `rotateY(${ang}deg)`;
+      g.els.forEach((el, i) => { const a = ((i * 360 / g.n + ang) % 360 + 360) % 360, c = (1 + Math.cos(a * Math.PI / 180)) / 2; el.style.filter = `brightness(${(.45 + .55 * c).toFixed(2)})`; });
+    }
+    psRaf = requestAnimationFrame(frame);
+  };
+  cierraPs(); psRaf = requestAnimationFrame(frame);
+});
+
 /* FORMAMOS PERSONAS: capa con foto y descripción */
 const FP_DEF = {
   Compañerismo: "En fútbol sala se juega en un espacio pequeño y muy rápido: sin ayuda del compañero no hay jugada. Es pasar el balón, cubrir al de al lado, animar al que falla y celebrar los goles como de todos.",
@@ -780,7 +854,7 @@ const FP_DEF = {
   Respeto: "Hacia compañeros, rivales, árbitros y entrenadores. Es aceptar las decisiones, saludar al terminar y saber ganar y perder con deportividad: el juego limpio dentro y fuera de la pista."
 };
 let fpT = 0;
-function closeFp() { clearTimeout(fpT); const o = document.getElementById("fpOv"); if (o) { o.remove(); document.body.style.overflow = ""; } }
+function closeFp() { clearTimeout(fpT); if (typeof cierraPs === "function") cierraPs(); const o = document.getElementById("fpOv"); if (o) { o.remove(); document.body.style.overflow = ""; } }
 document.getElementById("formamosBtn")?.addEventListener("click", () => {
   closeFp();
   const ov = document.createElement("div");

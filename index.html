@@ -126,24 +126,33 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .pil button.card{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative}
 .pil button.card .tx{display:block;flex:1}
 .pil button.card .mas{font-style:normal;font-weight:800;font-size:.8rem;color:var(--ac);white-space:nowrap}
-#fpOv{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px;overflow:auto;background:linear-gradient(125deg,#06124a,#0f2a78 30%,#1e4fd8 55%,#0f2a78 75%,#f2b705 130%);background-size:240% 240%;animation:fpBg 14s ease-in-out infinite;opacity:0;transition:opacity .35s}
+#fpOv{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:14px;overflow:hidden;background:linear-gradient(115deg,#061a63 0%,#0f2a78 38%,#1e4fd8 50%,#f2b705 62%,#ffd23f 100%);background-size:220% 220%;animation:fpBg 12s ease-in-out infinite;opacity:0;transition:opacity .35s}
 #fpOv.on{opacity:1}
-#fpOv::before,#fpOv::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.55}
-#fpOv::before{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:#ffd23f;animation:fpA 16s ease-in-out infinite alternate}
-#fpOv::after{width:42vmax;height:42vmax;right:-14vmax;bottom:-16vmax;background:#2f7bff;animation:fpB 18s ease-in-out infinite alternate}
+#fpOv::before,#fpOv::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.5}
+#fpOv::before{width:50vmax;height:50vmax;left:-14vmax;top:-12vmax;background:#2f7bff;animation:fpA 16s ease-in-out infinite alternate}
+#fpOv::after{width:46vmax;height:46vmax;right:-14vmax;bottom:-14vmax;background:#ffd23f;animation:fpB 18s ease-in-out infinite alternate}
+.fpsh{position:absolute;left:50%;top:50%;width:min(125vmin,1000px);aspect-ratio:1;transform:translate(-50%,-50%);object-fit:contain;opacity:.6;filter:drop-shadow(0 0 40px rgba(255,255,255,.35));pointer-events:none;animation:fpS 14s ease-in-out infinite alternate}
 @keyframes fpBg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
 @keyframes fpA{to{transform:translate(18vmax,14vmax) scale(1.2)}}
 @keyframes fpB{to{transform:translate(-16vmax,-12vmax) scale(1.15)}}
-.fpm{position:relative;z-index:1;width:min(980px,100%);margin:auto;padding:14px 14px 26px;border:1px solid rgba(255,255,255,.28);border-radius:22px;background:rgba(8,18,60,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.5);color:#fff;text-align:center;transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fpS{from{transform:translate(-50%,-50%) scale(.96) rotate(-2deg)}to{transform:translate(-50%,-50%) scale(1.04) rotate(2deg)}}
+.fpm{position:relative;z-index:1;width:min(980px,100%);max-height:calc(100dvh - 28px);display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:center;padding:16px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:rgba(6,18,70,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(0,0,0,.5);color:#fff;transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #fpOv.on .fpm{transform:none}
-.fpm img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
-.fpm h3{margin:22px 12px 8px;font:800 clamp(1.7rem,4.5vw,2.6rem)/1.05 "Barlow Condensed",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
+.fpm img.ft{display:block;width:100%;height:auto;max-height:calc(100dvh - 60px);object-fit:cover;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.fpm .tx{position:relative;text-align:left}
+.fpm h3{margin:0 0 8px;font:800 clamp(1.6rem,3.6vw,2.4rem)/1.05 "Barlow Condensed",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
 .fpm h3 span{color:var(--ye)}
-.fpm p{max-width:720px;margin:0 auto 10px;padding:0 12px;font-size:clamp(.95rem,2.4vw,1.1rem);line-height:1.6;color:#e8eeff}
-.fpm .vals{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
-.fpm .vals b{padding:8px 16px;border-radius:99px;color:#0a0f1e;background:var(--ye);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
-.fpm .x{position:absolute;top:-12px;right:-6px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;color:#0a0f1e;background:var(--ye);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-@media(prefers-reduced-motion:reduce){#fpOv,#fpOv::before,#fpOv::after{animation:none!important}}
+.fpm p{margin:0 0 8px;font-size:clamp(.85rem,1.5vw,.98rem);line-height:1.5;color:#e8eeff}
+.fpm .vals{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fpm .vals button{padding:8px 14px;border:0;border-radius:99px;color:#0a0f1e;background:var(--ye);font:800 .78rem/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.fpm .vals button:hover,.fpm .vals button:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.fpm .tip{position:absolute;left:0;right:0;bottom:calc(100% - 4px);z-index:3;padding:12px 14px;border-radius:14px;color:#0f1b3d;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:.85rem;line-height:1.45;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fpm .tip.on{opacity:1;transform:none}
+.fpm .tip b{display:block;margin-bottom:2px;color:#0f2a78;text-transform:uppercase;letter-spacing:.04em}
+.fpm .tip::after{content:"";position:absolute;top:100%;left:var(--ax,40px);border:8px solid transparent;border-top-color:#fff}
+.fpm .x{position:absolute;top:-12px;right:-6px;z-index:4;width:42px;height:42px;border:0;border-radius:50%;color:#0a0f1e;background:var(--ye);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+@media(max-width:760px){.fpsh{width:150vw;top:30%;opacity:.65}.fpm{grid-template-columns:1fr;gap:12px;padding:12px}.fpm img.ft{height:24dvh;max-height:none}.fpm .tx{text-align:center}.fpm .vals{justify-content:center}.fpm p{font-size:.84rem;line-height:1.42}}
+@media(prefers-reduced-motion:reduce){#fpOv,#fpOv::before,#fpOv::after,.fpsh{animation:none!important}}
 .pil .card{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .pil .card:hover{transform:translateX(6px)}
 .cnt{display:flex;gap:6px 26px;margin-top:4px;color:var(--mu);font-size:.82rem}
@@ -765,18 +774,35 @@ function openStaff(sec, i) {
 }
 
 /* FORMAMOS PERSONAS: capa con foto y descripción */
-function closeFp() { const o = document.getElementById("fpOv"); if (o) { o.remove(); document.body.style.overflow = ""; } }
+const FP_DEF = {
+  Compañerismo: "En fútbol sala se juega en un espacio pequeño y muy rápido: sin ayuda del compañero no hay jugada. Es pasar el balón, cubrir al de al lado, animar al que falla y celebrar los goles como de todos.",
+  Esfuerzo: "Pista pequeña, ritmo alto y rotaciones constantes: se corre, se presiona y se vuelve a defender. Es darlo todo cada minuto, también cuando las cosas no salen, y entrenar para mejorar un poco cada día.",
+  Respeto: "Hacia compañeros, rivales, árbitros y entrenadores. Es aceptar las decisiones, saludar al terminar y saber ganar y perder con deportividad: el juego limpio dentro y fuera de la pista."
+};
+let fpT = 0;
+function closeFp() { clearTimeout(fpT); const o = document.getElementById("fpOv"); if (o) { o.remove(); document.body.style.overflow = ""; } }
 document.getElementById("formamosBtn")?.addEventListener("click", () => {
   closeFp();
   const ov = document.createElement("div");
   ov.id = "fpOv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Formamos personas");
-  ov.innerHTML = `<div class="fpm"><button class="x" type="button" aria-label="Cerrar">×</button>
-    <img src="Images/formamos-personas.jpg" alt="Cuatro niños y niñas del Torrejón Juncal con las equipaciones del club, sonriendo juntos">
-    <h3>Formamos <span>personas</span></h3>
+  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.png" alt="" aria-hidden="true"><div class="fpm"><button class="x" type="button" aria-label="Cerrar">×</button>
+    <img class="ft" src="Images/formamos-personas.jpg" alt="Cuatro niños y niñas del Torrejón Juncal con las equipaciones del club, sonriendo juntos">
+    <div class="tx"><h3>Formamos <span>personas</span></h3>
     <p>En el Torrejón Juncal el fútbol sala es el camino, no la meta. Cada entrenamiento y cada partido nos sirven para que niños y niñas crezcan con valores que les acompañarán dentro y fuera de la pista.</p>
-    <p>Trabajamos el compañerismo para que nadie se sienta solo en el equipo, el esfuerzo para disfrutar de mejorar cada día, y el respeto hacia compañeros, rivales, árbitros y entrenadores.</p>
-    <div class="vals"><b>Compañerismo</b><b>Esfuerzo</b><b>Respeto</b></div></div>`;
-  ov.onclick = e => { if (e.target === ov || e.target.classList.contains("x")) closeFp(); };
+    <p>Trabajamos el compañerismo, el esfuerzo y el respeto hacia compañeros, rivales, árbitros y entrenadores.</p>
+    <div class="vals">${Object.keys(FP_DEF).map(k => `<button type="button" data-k="${k}">${k}</button>`).join("")}</div>
+    <div class="tip" role="tooltip" aria-live="polite"></div></div></div>`;
+  ov.onclick = e => { if (e.target === ov || e.target.classList.contains("x") || e.target.classList.contains("fpsh")) closeFp(); };
+  const tip = ov.querySelector(".tip");
+  const show = bt => {
+    clearTimeout(fpT);
+    const k = bt.dataset.k; tip.innerHTML = `<b>${k}</b>${FP_DEF[k]}`;
+    const tx = ov.querySelector(".tx").getBoundingClientRect(), r = bt.getBoundingClientRect();
+    tip.style.setProperty("--ax", Math.max(14, r.left - tx.left + r.width / 2 - 8) + "px");
+    tip.classList.add("on");
+    fpT = setTimeout(() => tip.classList.remove("on"), 5000);
+  };
+  ov.querySelectorAll(".vals button").forEach(bt => { bt.addEventListener("mouseenter", () => show(bt)); bt.addEventListener("focus", () => show(bt)); bt.addEventListener("click", () => show(bt)); });
   document.body.appendChild(ov); document.body.style.overflow = "hidden";
   requestAnimationFrame(() => ov.classList.add("on")); ov.querySelector(".x").focus();
 });

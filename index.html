@@ -154,31 +154,10 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 @media(max-width:760px){.fpsh{width:150vw;top:30%;opacity:.65}.fpm{grid-template-columns:1fr;gap:12px;padding:12px}.fpm img.ft{height:24dvh;max-height:none}.fpm .tx{text-align:center}.fpm .vals{justify-content:center}.fpm p{font-size:.84rem;line-height:1.42}}
 @media(prefers-reduced-motion:reduce){#fpOv,#fpOv::before,#fpOv::after,.fpsh{animation:none!important}}
 .pil button.card.pas .cnt{display:flex}
-.psm{position:relative;z-index:1;width:min(1100px,100%);height:calc(100dvh - 28px);max-height:760px;display:flex;flex-direction:column;align-items:center;padding:14px 10px 10px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:#06124a;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#fff;text-align:center;transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
-#fpOv.on .psm{transform:none}
-.psm .pv{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:.55;animation:psKb 26s ease-in-out infinite alternate;pointer-events:none}
-.psm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,74,.88) 0,rgba(10,30,110,.5) 42%,rgba(6,18,74,.78) 100%),radial-gradient(ellipse at 50% 60%,rgba(255,210,63,.18),transparent 60%);pointer-events:none}
-.psm>*{position:relative;z-index:2}
-.psm>.pv{position:absolute;z-index:0}
-@keyframes psKb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-.psm h3{margin:2px 0 6px;font:800 clamp(1.5rem,3.6vw,2.4rem)/1.05 "Barlow Condensed",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
-.psm h3 span{color:var(--ye)}
-.psm .st{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.psm .st span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
-.psm .st b{color:var(--ye);font:800 1.3rem/1 "Barlow Condensed",sans-serif;margin-right:5px}
-.psm .cap{margin-top:8px;font:800 .95rem/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ye);min-height:1em;transition:opacity .3s}
-.psm .scn{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;touch-action:none;margin-top:6px;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
-.psm .scn::before{content:"";position:absolute;left:50%;top:38%;width:90%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,210,63,.42),rgba(47,123,255,.2) 45%,transparent 70%);filter:blur(18px);pointer-events:none}
-.psm .rw{position:absolute;left:0;right:0;bottom:0;height:0;will-change:transform;animation:psJump 2.6s ease-in-out infinite}
-.psm .rw img{position:absolute;bottom:0;height:auto;pointer-events:none;-webkit-user-drag:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
-.psm .rw.dr img{filter:drop-shadow(0 -4px 14px rgba(0,0,0,.45))}
-@keyframes psJump{0%,100%{transform:translate(var(--rx,0),0)}50%{transform:translate(var(--rx,0),var(--jy,-3px))}}
-.psm .rs{position:absolute;left:-2%;right:-2%;bottom:0;z-index:96;display:flex;overflow:hidden;pointer-events:none;border-top:5px solid #e9eefc;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 4px 0 rgba(255,255,255,.55)}
-.psm .rs div{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 18px;color:#fff;font:800 italic var(--fs,1.6rem)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#2a63e8 0,#1038a8 22%,#081a5e);border-right:3px solid rgba(255,255,255,.7);text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.psm .rs div:nth-child(even){color:#0a1236;background:linear-gradient(180deg,#ffe27a 0,#ffc400 22%,#c58a00);text-shadow:none}
-.psm .rs img{height:70%;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
-.psm .rl{position:absolute;left:50%;transform:translateX(-50%);z-index:60;padding:5px 14px;border-radius:99px;color:#0a0f1e;background:var(--ye);font:800 .72rem/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.psm .rw{animation-duration:5s}}
+.pim{position:relative;z-index:1;width:min(1240px,100%,calc((100dvh - 40px) * 1.5));transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#fpOv.on .pim{transform:none}
+.pim img.pg{display:block;width:100%;height:auto;max-height:calc(100dvh - 40px);object-fit:contain;margin:0 auto;border-radius:18px;border:1px solid rgba(255,255,255,.35);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.pim .x{position:absolute;top:-12px;right:-6px;z-index:4;width:42px;height:42px;border:0;border-radius:50%;color:#0a0f1e;background:var(--ye);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .pil .card{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .pil .card:hover{transform:translateX(6px)}
 .cnt{display:flex;gap:6px 26px;margin-top:4px;color:var(--mu);font-size:.82rem}
@@ -800,72 +779,17 @@ function openStaff(sec, i) {
   ov.querySelector(".x").focus();
 }
 
-/* PASIÓN POR EL JUEGO: foto de grupo escalonada (directiva delante, entrenadores detrás y una multitud de niños) */
-let psRaf = 0;
-const cierraPs = () => { cancelAnimationFrame(psRaf); psRaf = 0; };
+/* PASIÓN POR EL JUEGO: capa con la imagen del club */
 document.getElementById("pasionBtn")?.addEventListener("click", () => {
   closeFp();
-  const base = u => (u || "").split("/").pop().replace(/\.[a-z]+$/i, "").toLowerCase();
-  const dirs = CONFIG.DIRECTIVA.filter(p => p.img).map(p => "Images/grupo/d_" + base(p.img) + ".webp");
-  const ents = CONFIG.ENTRENADORES.filter(p => p.img).map(p => "Images/grupo/e_" + base(p.img) + ".webp");
-  const kids = [1, 2, 3, 4].map(i => `Images/grupo/k${i}.webp`);
-  const num = [...document.querySelectorAll("#stats b")].map(b => b.dataset.n);
   const ov = document.createElement("div");
   ov.id = "fpOv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Pasión por el juego");
-  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.png" alt="" aria-hidden="true"><div class="psm"><img class="pv" src="Images/Nuria.jpg" alt="" aria-hidden="true"><button class="x" type="button" aria-label="Cerrar">×</button>
-    <h3>Pasión por el <span>juego</span></h3>
-    <div class="st"><span><b>${num[0] || 24}</b>equipos</span><span><b>${num[1] || 350}</b>jugadores</span><span><b>${num[2] || 20}</b>entrenadores</span></div>
-    <div class="scn"></div></div>`;
+  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.png" alt="" aria-hidden="true"><div class="pim"><button class="x" type="button" aria-label="Cerrar">×</button>
+    <img class="pg" src="Images/pasion-por-el-juego.jpg" alt="Pasión por el juego: directiva y entrenadores del Torrejón Juncal delante de cientos de jugadores en el pabellón, con el cartel de 20 años de pasión">
+  </div>`;
   ov.onclick = e => { if (e.target === ov || e.target.classList.contains("x") || e.target.classList.contains("fpsh")) closeFp(); };
   document.body.appendChild(ov); document.body.style.overflow = "hidden";
   requestAnimationFrame(() => ov.classList.add("on")); ov.querySelector(".x").focus();
-  const scn = ov.querySelector(".scn");
-  let rows = [], px = 0, mx = 0;
-  const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-  const monta = () => {
-    scn.innerHTML = ""; rows = []; const W = scn.clientWidth, H = scn.clientHeight; if (!W || !H) return;
-    const mkRow = (cls, depth, jy, delay) => { const r = document.createElement("div"); r.className = "rw " + cls; r.style.zIndex = Math.round(100 - depth * 100); r.style.setProperty("--jy", jy + "px"); r.style.animationDelay = delay + "s"; scn.appendChild(r); rows.push({ r, depth }); return r; };
-    const put = (row, src, cx, w, flip, extra) => { const im = document.createElement("img"); im.src = src; im.alt = ""; im.draggable = false; im.style.cssText = `width:${w}px;left:${cx - w / 2}px;${flip ? "transform:scaleX(-1);" : ""}${extra || ""}`; im.onerror = () => im.remove(); row.appendChild(im); };
-    /* 1ª fila: directiva (el presidente en el centro) */
-    const mov = W < 600, wD = Math.min(W * (mov ? .36 : .21), H * .42), n = dirs.length;
-    const orden = n === 5 ? [1, 2, 0, 3, 4] : dirs.map((_, i) => i);
-    const rD = mkRow("dr", 0, -2, 0), sp = Math.min(wD * .86, (W * .96 - wD) / (n - 1));
-    orden.forEach((k, i) => put(rD, dirs[k], W / 2 + (i - (n - 1) / 2) * sp, wD, false));
-    /* Entrenadores en dos gradas: los de la 1ª van en los huecos de la directiva y los de la 2ª sobre ellos;
-       el corte de cada foto queda siempre tapado por la fila de delante */
-    const m = ents.length, slots = n + 1, c1n = Math.min(m, slots), c2n = m - c1n;
-    const wC = wD * (mov ? .76 : .84), bC = wD * .36, wC2 = wD * (mov ? .66 : .74), bC2 = wD * .66;
-    const rC = mkRow("dr", .06, -3, .25); rC.style.bottom = bC + "px";
-    const x1 = i => W / 2 + (i - (c1n - 1) / 2) * sp;
-    ents.slice(0, c1n).forEach((u, i) => put(rC, u, x1(i), wC, false));
-    if (c2n) {
-      const rC2 = mkRow("dr", .12, -3, .5); rC2.style.bottom = bC2 + "px";
-      const sp2 = c2n > 1 ? sp * (n - 1) / (c2n - 1) : 0;
-      ents.slice(c1n).forEach((u, i) => put(rC2, u, W / 2 + (i - (c2n - 1) / 2) * Math.min(sp2, sp * 1.2), wC2, false));
-    }
-    /* Multitud: filas cada vez más lejanas, pequeñas, oscuras y desenfocadas */
-    let y = (c2n ? bC2 + wC2 * .55 : bC + wC * .55), w = wD * .46, d = .16, i = 0;
-    const top = H * .93;
-    while (y < top && w > 9) {
-      const row = mkRow("", d, -3 - rnd() * 2, rnd() * 2.6), sp2 = w * .6;
-      row.style.bottom = y + "px";
-      row.style.filter = `brightness(${(1 - d * .62).toFixed(2)}) saturate(${(1 - d * .25).toFixed(2)})${d > .55 ? " blur(" + ((d - .55) * 4).toFixed(1) + "px)" : ""}`;
-      const off = (i % 2) * sp2 / 2, cnt = Math.ceil((W + w) / sp2) + 1;
-      for (let c = 0; c < cnt; c++) { const j = rnd(); put(row, kids[Math.floor(rnd() * 4)], -w / 2 + off + c * sp2 + (rnd() - .5) * sp2 * .35, w * (.92 + rnd() * .16), j > .5); }
-      y += w * .34; w *= .93; d = Math.min(.95, d + .075); i++;
-    }
-  };
-  monta();
-  const ro = new ResizeObserver(() => monta()); ro.observe(scn);
-  scn.addEventListener("pointermove", e => { const r = scn.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; });
-  scn.addEventListener("pointerleave", () => { px = 0; });
-  const frame = t => {
-    if (!document.body.contains(ov)) { ro.disconnect(); cierraPs(); return; }
-    mx += (px - mx) * .06;
-    rows.forEach(o => o.r.style.setProperty("--rx", (-mx * 46 * (1 - o.depth * .85)).toFixed(1) + "px"));
-    psRaf = requestAnimationFrame(frame);
-  };
-  cancelAnimationFrame(psRaf); psRaf = requestAnimationFrame(frame);
 });
 
 /* FORMAMOS PERSONAS: capa con foto y descripción */

@@ -167,28 +167,14 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .psm .st span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
 .psm .st b{color:var(--ye);font:800 1.3rem/1 "Barlow Condensed",sans-serif;margin-right:5px}
 .psm .cap{margin-top:8px;font:800 .95rem/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ye);min-height:1em;transition:opacity .3s}
-.psm .scn{position:relative;flex:1;width:100%;min-height:0;perspective:1300px;perspective-origin:50% 38%;touch-action:none}
-.psm .wd{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d}
-.psm .sc{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;opacity:0;pointer-events:none;transition:opacity .7s}
-.psm .sc.on{opacity:1}
-.psm .rg{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
-.psm .pcr{position:absolute;left:0;top:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.85);background:#0b1f66;box-shadow:0 10px 26px rgba(0,0,0,.5)}
-.psm .pcr img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.psm .pcr.tm{container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8% 6%;background:linear-gradient(160deg,#1e4fd8,#0b1f66 70%);border-color:#fff;text-align:center}
-.psm .pcr.tm.lc{border-color:var(--ye);background:linear-gradient(160deg,#f2b705,#0b1f66 75%)}
-.psm .pcr.tm img{width:46%;height:auto;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
-.psm .pcr.tm b{font:800 15cqw/1 "Barlow Condensed",sans-serif;font-style:italic;text-transform:uppercase}
-.psm .pcr.tm small{font-size:8.5cqw;line-height:1.1;color:#dfe8ff;font-weight:600}
-.psm .pcr.pj{container-type:inline-size;border-width:1.5px;border-radius:7px;background:#0a1a4d url(Images/cromo-camiseta.jpg?v=4) center/100% 100% no-repeat;font-family:Montserrat,"Barlow",system-ui,sans-serif;font-weight:800}
-.psm .pcr.pj.gk{background-image:url(Images/cromo-portero.jpg?v=1);color:#502674}
-.psm .pcr.pj span{position:absolute;transform:translate(-50%,-50%);left:52.23%;white-space:nowrap;line-height:1;text-transform:uppercase}
-.psm .pcr.pj .n1{top:27.68%;letter-spacing:.05em}.psm .pcr.pj .n2{top:44.02%;font-size:31.3cqw;letter-spacing:-.02em}
-.psm .pcr.pj{color:#fff}.psm .pcr.pj.gk{color:#502674}
-.psm .fl{position:absolute;border-radius:50%;border:2px solid rgba(255,210,63,.55);box-shadow:0 0 24px rgba(255,210,63,.45),inset 0 0 24px rgba(47,123,255,.45);background:radial-gradient(circle,rgba(47,123,255,.28),transparent 70%)}
-.psm .x{position:absolute;top:8px;right:8px;z-index:4;width:40px;height:40px;border:0;border-radius:50%;color:#0a0f1e;background:var(--ye);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.psm .dts{display:flex;justify-content:center;gap:10px;padding:6px 0 2px}
-.psm .dts button{width:11px;height:11px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:transform .25s,background .25s,width .25s}
-.psm .dts button.on{width:30px;border-radius:99px;background:var(--ye)}
+.psm .scn{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;touch-action:none;margin-top:6px;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+.psm .scn::before{content:"";position:absolute;left:50%;top:38%;width:90%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,210,63,.42),rgba(47,123,255,.2) 45%,transparent 70%);filter:blur(18px);pointer-events:none}
+.psm .rw{position:absolute;left:0;right:0;bottom:0;height:0;will-change:transform;animation:psJump 2.6s ease-in-out infinite}
+.psm .rw img{position:absolute;bottom:0;height:auto;pointer-events:none;-webkit-user-drag:none;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.psm .rw.dr img{filter:drop-shadow(0 -4px 14px rgba(0,0,0,.45))}
+@keyframes psJump{0%,100%{transform:translate(var(--rx,0),0)}50%{transform:translate(var(--rx,0),var(--jy,-3px))}}
+.psm .rl{position:absolute;left:50%;transform:translateX(-50%);z-index:60;padding:5px 14px;border-radius:99px;color:#0a0f1e;background:var(--ye);font:800 .72rem/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.psm .rw{animation-duration:5s}}
 .pil .card{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .pil .card:hover{transform:translateX(6px)}
 .cnt{display:flex;gap:6px 26px;margin-top:4px;color:var(--mu);font-size:.82rem}
@@ -810,110 +796,61 @@ function openStaff(sec, i) {
   ov.querySelector(".x").focus();
 }
 
-/* PASIÓN POR EL JUEGO: capa con escenas 3D (equipo humano, equipos y jugadores) sobre el pabellón */
-let psRaf = 0, psTm = 0, psPl = null;
-const cierraPs = () => { cancelAnimationFrame(psRaf); psRaf = 0; clearInterval(psTm); psTm = 0; };
-const slugCat = n => (n === "Infantil B" ? "juncal" : "cat-" + n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, "-"));
-/* Jugadores de todas las categorías (mismos datos publicados en cada página de equipo) */
-async function jugadoresClub() {
-  if (psPl) return psPl;
-  const out = [];
-  await Promise.all(CONFIG.CATEGORIES.map(async c => {
-    try {
-      const r = await fetch(CONFIG.FB_URL + "/" + slugCat(c.name) + ".json"), raw = await r.json();
-      const S = typeof raw === "string" ? JSON.parse(raw) : (raw || {});
-      const gk = new Set((S.cromos || []).filter(x => !x.coach && x.pos === "portero").map(x => x.name));
-      (S.pl || []).forEach(n => {
-        if ((S.off || {})[n]) return;
-        const m = String(n).match(/^#?(\d{1,2})\s*[-–.·]\s*(.+)$/), nm = (m ? m[2] : String(n)).trim(), num = (S.dn || {})[n] || (m ? m[1] : "");
-        out.push({ nm, num: String(num || ""), gk: gk.has(nm) || gk.has(n) });
-      });
-    } catch (e) {}
-  }));
-  return psPl = out.sort((a, b) => (a.gk ? 0 : 1) - (b.gk ? 0 : 1) || (+a.num || 99) - (+b.num || 99));
-}
+/* PASIÓN POR EL JUEGO: foto de grupo escalonada (directiva delante, entrenadores detrás y una multitud de niños) */
+let psRaf = 0;
+const cierraPs = () => { cancelAnimationFrame(psRaf); psRaf = 0; };
 document.getElementById("pasionBtn")?.addEventListener("click", () => {
   closeFp();
-  const dir = CONFIG.DIRECTIVA.filter(p => p.img).map(p => p.img), ent = CONFIG.ENTRENADORES.filter(p => p.img).map(p => p.img);
+  const base = u => (u || "").split("/").pop().replace(/\.[a-z]+$/i, "").toLowerCase();
+  const dirs = CONFIG.DIRECTIVA.filter(p => p.img).map(p => "Images/grupo/d_" + base(p.img) + ".webp");
+  const ents = CONFIG.ENTRENADORES.filter(p => p.img).map(p => "Images/grupo/e_" + base(p.img) + ".webp");
+  const kids = [1, 2, 3, 4].map(i => `Images/grupo/k${i}.webp`);
   const num = [...document.querySelectorAll("#stats b")].map(b => b.dataset.n);
   const ov = document.createElement("div");
   ov.id = "fpOv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Pasión por el juego");
   ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.png" alt="" aria-hidden="true"><div class="psm"><img class="pv" src="Images/Nuria.jpg" alt="" aria-hidden="true"><button class="x" type="button" aria-label="Cerrar">×</button>
     <h3>Pasión por el <span>juego</span></h3>
     <div class="st"><span><b>${num[0] || 24}</b>equipos</span><span><b>${num[1] || 350}</b>jugadores</span><span><b>${num[2] || 20}</b>entrenadores</span></div>
-    <div class="cap" aria-live="polite"></div>
-    <div class="scn"><div class="wd"></div></div><div class="dts"></div></div>`;
+    <div class="scn"></div></div>`;
   ov.onclick = e => { if (e.target === ov || e.target.classList.contains("x") || e.target.classList.contains("fpsh")) closeFp(); };
   document.body.appendChild(ov); document.body.style.overflow = "hidden";
   requestAnimationFrame(() => ov.classList.add("on")); ov.querySelector(".x").focus();
-  const scn = ov.querySelector(".scn"), wd = ov.querySelector(".wd"), cap = ov.querySelector(".cap"), dts = ov.querySelector(".dts");
-  const esc2 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let jug = [], escenas = [], act = 0, px = 0, py = 0, tx = 0, ty = 0;
-  const ring = (sc, items, cw, ch, gap, top, build) => {
-    const n = items.length, R = Math.max(cw * .9, (cw * gap / 2) / Math.tan(Math.PI / n)), rg = document.createElement("div");
-    rg.className = "rg"; rg.style.top = top + "px";
-    const els = items.map((it, i) => { const c = document.createElement("div"); c.className = "pcr"; c.style.cssText = `width:${cw}px;height:${ch}px;margin:${-ch / 2}px 0 0 ${-cw / 2}px;transform:rotateY(${i * 360 / n}deg) translateZ(${R}px)`; build(c, it, i); rg.appendChild(c); return c; });
-    sc.appendChild(rg); return { rg, els, n, R, ch, cw, dirn: 1, ang: 0 };
-  };
-  const floor = (sc, r, y) => { const i = document.createElement("i"); i.className = "fl"; i.style.cssText = `width:${r * 2}px;height:${r * 2}px;left:${-r}px;top:${-r}px;transform:translateY(${y}px) rotateX(90deg)`; sc.appendChild(i); };
-  const nuevaEscena = (titulo) => { const sc = document.createElement("div"); sc.className = "sc"; wd.appendChild(sc); const e = { sc, titulo, rings: [] }; escenas.push(e); return e; };
+  const scn = ov.querySelector(".scn");
+  let rows = [], px = 0, mx = 0;
+  const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   const monta = () => {
-    wd.innerHTML = ""; escenas = [];
-    const W = scn.clientWidth, H = scn.clientHeight, mov = W < 600;
-    /* 1 · Equipo humano */
-    { const e = nuevaEscena("Entrenadores y directiva"), cwB = Math.max(46, Math.min(120, H * .26, W * (mov ? .25 : .16))), cwS = cwB * .78;
-      const b = ring(e.sc, ent, cwB, cwB * 1.5, 1.28, cwB * .45, (c, u) => c.innerHTML = `<img src="${u}" alt="" draggable="false">`);
-      const d = ring(e.sc, dir, cwS, cwS * 1.5, 1.45, -cwS * .93, (c, u) => c.innerHTML = `<img src="${u}" alt="" draggable="false">`); d.dirn = -1.6;
-      floor(e.sc, b.R * 1.12, cwB * 1.2); floor(e.sc, d.R * 1.25, cwB * 1.2); e.rings = [b, d]; }
-    /* 2 · Equipos (federados y locales) */
-    { const e = nuevaEscena("Nuestros equipos"), cwT = Math.max(54, Math.min(120, H * .2, W * (mov ? .26 : .13))), chT = cwT * 1.25;
-      const fed = CONFIG.CATEGORIES, loc = []; LOCAL_CATS.forEach(c => ["A", "B"].forEach(l => loc.push({ name: c[1] + " " + l, age: "Liga local" })));
-      const tm = (cl) => (c, t) => { c.className = "pcr tm" + cl; c.innerHTML = `<img src="Images/escudo.png" alt=""><b>${esc2(t.name)}</b><small>${esc2(t.age)}</small>`; };
-      const b = ring(e.sc, fed, cwT, chT, 1.25, chT * .3, tm("")), l = ring(e.sc, loc, cwT * .8, chT * .8, 1.25, -chT * .78, tm(" lc")); l.dirn = -1.6;
-      floor(e.sc, b.R * 1.12, chT * .8); floor(e.sc, l.R * 1.25, chT * .8); e.rings = [b, l]; }
-    /* 3 · Jugadores (tambor de cromos) */
-    if (jug.length > 5) {
-      const e = nuevaEscena("Nuestros jugadores"), rows = Math.min(6, Math.max(2, Math.ceil(jug.length / 40))), per = Math.ceil(jug.length / rows);
-      const chMax = (H * .56) / (rows * 1.06), cw = Math.max(26, Math.min(64, chMax / 1.083, (W * .9) / (per * 1.1 / Math.PI + 1) / 1.7 + 10)), ch = cw * 1.083;
-      for (let r = 0; r < rows; r++) {
-        const part = jug.slice(r * per, (r + 1) * per); if (part.length < 3) continue;
-        const g = ring(e.sc, part, cw, ch, 1.1, (r - (rows - 1) / 2) * ch * 1.06, (c, p) => {
-          c.className = "pcr pj" + (p.gk ? " gk" : "");
-          const L = Math.max(4, p.nm.length), fs = Math.min(6.27, 47 / (.83 * L));
-          c.innerHTML = `<span class="n1" style="font-size:${fs.toFixed(2)}cqw">${esc2(p.nm)}</span><span class="n2">${esc2(p.num)}</span>`;
-        });
-        g.dirn = (r % 2 ? -1 : 1) * (.7 + r * .12); e.rings.push(g);
-      }
+    scn.innerHTML = ""; rows = []; const W = scn.clientWidth, H = scn.clientHeight; if (!W || !H) return;
+    const mkRow = (cls, depth, jy, delay) => { const r = document.createElement("div"); r.className = "rw " + cls; r.style.zIndex = Math.round(100 - depth * 100); r.style.setProperty("--jy", jy + "px"); r.style.animationDelay = delay + "s"; scn.appendChild(r); rows.push({ r, depth }); return r; };
+    const put = (row, src, cx, w, flip, extra) => { const im = document.createElement("img"); im.src = src; im.alt = ""; im.draggable = false; im.style.cssText = `width:${w}px;left:${cx - w / 2}px;${flip ? "transform:scaleX(-1);" : ""}${extra || ""}`; im.onerror = () => im.remove(); row.appendChild(im); };
+    /* 1ª fila: directiva (el presidente en el centro) */
+    const mov = W < 600, wD = Math.min(W * (mov ? .36 : .21), H * .42), n = dirs.length;
+    const orden = n === 5 ? [1, 2, 0, 3, 4] : dirs.map((_, i) => i);
+    const rD = mkRow("dr", 0, -2, 0), sp = Math.min(wD * .86, (W * .96 - wD) / (n - 1));
+    orden.forEach((k, i) => put(rD, dirs[k], W / 2 + (i - (n - 1) / 2) * sp, wD, false));
+    /* 2ª fila: entrenadores, entre los huecos de la directiva */
+    const wC = wD * (mov ? .6 : .74), m = ents.length, bC = wD * .56, rC = mkRow("dr", .08, -3, .25); rC.style.bottom = bC + "px";
+    const spC = Math.min(wC * .82, (W * .96 - wC) / (m - 1)), zz = mov && spC < wC * .6;
+    ents.forEach((u, i) => put(rC, u, W / 2 + (i - (m - 1) / 2) * spC, wC, false, zz && i % 2 ? `bottom:${wC * .42}px;` : ""));
+    /* Multitud: filas cada vez más lejanas, pequeñas, oscuras y desenfocadas */
+    let y = bC + wC * (zz ? .85 : .5), w = wD * .46, d = .16, i = 0;
+    const top = H * .93;
+    while (y < top && w > 9) {
+      const row = mkRow("", d, -3 - rnd() * 2, rnd() * 2.6), sp2 = w * .6;
+      row.style.bottom = y + "px";
+      row.style.filter = `brightness(${(1 - d * .62).toFixed(2)}) saturate(${(1 - d * .25).toFixed(2)})${d > .55 ? " blur(" + ((d - .55) * 4).toFixed(1) + "px)" : ""}`;
+      const off = (i % 2) * sp2 / 2, cnt = Math.ceil((W + w) / sp2) + 1;
+      for (let c = 0; c < cnt; c++) { const j = rnd(); put(row, kids[Math.floor(rnd() * 4)], -w / 2 + off + c * sp2 + (rnd() - .5) * sp2 * .35, w * (.92 + rnd() * .16), j > .5); }
+      y += w * .34; w *= .93; d = Math.min(.95, d + .075); i++;
     }
-    /* escala para que quepa a lo ancho */
-    escenas.forEach(e => { const Rm = Math.max(...e.rings.map(g => g.R + g.cw)); e.k = Math.min(1, (W * .46) / Rm); if (e.titulo === "Nuestros jugadores") e.k *= .86; e.sc.style.transform = `scale(${e.k})`; });
-    dts.innerHTML = escenas.map((e, i) => `<button type="button" aria-label="${esc2(e.titulo)}" data-i="${i}"></button>`).join("");
-    dts.querySelectorAll("button").forEach(bt => bt.onclick = () => { ir(+bt.dataset.i); reinicia(); });
-    act = Math.min(act, escenas.length - 1); ir(act, true);
   };
-  const ir = (i, ya) => {
-    act = i; escenas.forEach((e, k) => e.sc.classList.toggle("on", k === i));
-    dts.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
-    cap.style.opacity = 0; setTimeout(() => { cap.textContent = escenas[i]?.titulo || ""; cap.style.opacity = 1; }, ya ? 0 : 250);
-  };
-  const reinicia = () => { clearInterval(psTm); psTm = setInterval(() => ir((act + 1) % escenas.length), 9000); };
-  monta(); reinicia();
-  jugadoresClub().then(l => { if (!l.length || !document.body.contains(ov)) return; jug = l; monta(); });
+  monta();
   const ro = new ResizeObserver(() => monta()); ro.observe(scn);
-  scn.addEventListener("pointermove", e => { const r = scn.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5; });
-  scn.addEventListener("pointerleave", () => { px = py = 0; });
-  let t0 = performance.now();
-  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  scn.addEventListener("pointermove", e => { const r = scn.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; });
+  scn.addEventListener("pointerleave", () => { px = 0; });
   const frame = t => {
     if (!document.body.contains(ov)) { ro.disconnect(); cierraPs(); return; }
-    const dt = Math.min(50, t - t0); t0 = t;
-    tx += (px * 22 - tx) * .06; ty += (py * 10 - ty) * .06;
-    wd.style.transform = `rotateX(${-16 + ty + Math.sin(t / 2600) * 3}deg) rotateY(${tx}deg)`;
-    const e = escenas[act]; if (e) e.rings.forEach(g => {
-      if (!reduce) g.ang += dt * .012 * g.dirn;
-      g.rg.style.transform = `rotateY(${g.ang}deg)`;
-      if (g.n <= 24) g.els.forEach((el, i) => { const a = ((i * 360 / g.n + g.ang) % 360 + 360) % 360, c = (1 + Math.cos(a * Math.PI / 180)) / 2; el.style.filter = `brightness(${(.45 + .55 * c).toFixed(2)})`; });
-    });
+    mx += (px - mx) * .06;
+    rows.forEach(o => o.r.style.setProperty("--rx", (-mx * 46 * (1 - o.depth * .85)).toFixed(1) + "px"));
     psRaf = requestAnimationFrame(frame);
   };
   cancelAnimationFrame(psRaf); psRaf = requestAnimationFrame(frame);

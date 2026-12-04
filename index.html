@@ -443,7 +443,7 @@ footer a{color:var(--ye);font-weight:700}
 
           <!-- IMAGEN EQUIPACIONES -->
           <div class="kit sq rv" id="kit">
-            <img src="Images/escuela-equipaciones.jpg" alt="Equipaciones del Torrejón Juncal, temporada 26/27">
+            <img loading="lazy" decoding="async" src="Images/escuela-equipaciones.jpg" alt="Equipaciones del Torrejón Juncal, temporada 26/27">
           </div>
 
         </div>
@@ -583,26 +583,26 @@ const CONFIG = {
   /* DIRECTIVA JUNCAL (si la imagen ya lleva nombre y cargo, deja name y role vacíos) */
   DIRECTIVA_VISIBLE: 5,
   DIRECTIVA: [
-    { name: "", role: "", img: "./Images/Entrenadores/AntonioPresi.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/JaviDirector.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/ManoloSecretario.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/Pepe_Tesorero.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/JoseVocal.png" }
+    { name: "", role: "", img: "./Images/Entrenadores/AntonioPresi.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/JaviDirector.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/ManoloSecretario.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/Pepe_Tesorero.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/JoseVocal.jpg" }
   ],
 
   /* ENTRENADORES JUNCAL */
   ENTRENADORES_VISIBLE: 5,
   ENTRENADORES: [
-    { name: "", role: "", img: "./Images/Entrenadores/Javier.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/Antonio.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/Jose.png" },
+    { name: "", role: "", img: "./Images/Entrenadores/Javier.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/Antonio.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/Jose.jpg" },
     { name: "", role: "", img: "./Images/Entrenadores/Maria.jpg" },     
-    { name: "", role: "", img: "./Images/Entrenadores/Alberto.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/Manolo.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/Dani.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/Ivan.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/David.png" },
-    { name: "", role: "", img: "./Images/Entrenadores/Pepe.png" },
+    { name: "", role: "", img: "./Images/Entrenadores/Alberto.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/Manolo.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/Dani.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/Ivan.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/David.jpg" },
+    { name: "", role: "", img: "./Images/Entrenadores/Pepe.jpg" },
     { placeholder: true }, { placeholder: true }, { placeholder: true }, { placeholder: true }, { placeholder: true },
     { placeholder: true }, { placeholder: true }, { placeholder: true }, { placeholder: true }, { placeholder: true }
   ],
@@ -658,7 +658,7 @@ const stfCard = (p, i, sec) => {
   const nom = p.name || (sec === "directiva" ? "Miembro de la Directiva Juncal" : "Entrenador del Torrejón Juncal");
   const car = p.role || (sec === "directiva" ? "Directiva Juncal" : "Entrenadores Juncal");
   return `<button type="button" class="card stf${full ? " full" : ""}" data-i="${i}" data-section="${sec}" aria-label="${esc(nom)}, ${esc(car)}: ver ampliado">${
-    full ? `<img src="${esc(p.img)}" alt="${esc(nom)}">` : `<div class="ph" ${bg(p.img)} role="img" aria-label="${esc(nom)}">${p.img ? "" : "Foto"}</div>`
+    full ? `<img loading="lazy" decoding="async" src="${esc(p.img)}" alt="${esc(nom)}">` : `<div class="ph" ${bg(p.img)} role="img" aria-label="${esc(nom)}">${p.img ? "" : "Foto"}</div>`
   }<div class="cb"><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p></div></button>`;
 };
 
@@ -671,7 +671,7 @@ const NV = '<div class="nv"><b>Nueva incorporación</b></div>';
     const b = document.createElement("button");
     b.type = "button"; b.className = "rc"; b.dataset.i = i;
     b.setAttribute("aria-label", "Entrenador " + (i + 1) + ": ver ampliado");
-    b.innerHTML = p.placeholder ? NV : `<img src="${esc(p.img)}" alt="Entrenador del Torrejón Juncal" draggable="false">`;
+    b.innerHTML = p.placeholder ? NV : `<img loading="lazy" decoding="async" src="${esc(p.img)}" alt="Entrenador del Torrejón Juncal" draggable="false">`;
     trk.appendChild(b); items.push(b);
   });
   const n = items.length; if (!n) return;
@@ -771,7 +771,7 @@ function openStaff(sec, i) {
   ov.setAttribute("aria-modal", "true");
   ov.setAttribute("aria-label", nom);
   ov.innerHTML = `<div class="stfm"><button class="x" type="button" aria-label="Cerrar">×</button>${
-    p.placeholder ? NV : p.img ? `<img src="${esc(p.img)}" alt="${esc(nom)}">` : `<div class="nofoto">Foto</div>`
+    p.placeholder ? NV : p.img ? `<img loading="lazy" decoding="async" src="${esc(p.img)}" alt="${esc(nom)}">` : `<div class="nofoto">Foto</div>`
   }${p.name || p.role ? `<h3>${esc(p.name)}</h3><p>${esc(p.role)}</p>` : ""}</div>`;
   ov.onclick = e => { if (e.target === ov || e.target.classList.contains("x")) closeStaff(); };
   document.body.appendChild(ov);
@@ -784,7 +784,7 @@ document.getElementById("pasionBtn")?.addEventListener("click", () => {
   closeFp();
   const ov = document.createElement("div");
   ov.id = "fpOv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Pasión por el juego");
-  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.png" alt="" aria-hidden="true"><div class="pim"><button class="x" type="button" aria-label="Cerrar">×</button>
+  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.webp" alt="" aria-hidden="true"><div class="pim"><button class="x" type="button" aria-label="Cerrar">×</button>
     <img class="pg" src="Images/pasion-por-el-juego.jpg" alt="Pasión por el juego: directiva y entrenadores del Torrejón Juncal delante de cientos de jugadores en el pabellón, con el cartel de 20 años de pasión">
   </div>`;
   ov.onclick = e => { if (e.target === ov || e.target.classList.contains("x") || e.target.classList.contains("fpsh")) closeFp(); };
@@ -804,7 +804,7 @@ document.getElementById("formamosBtn")?.addEventListener("click", () => {
   closeFp();
   const ov = document.createElement("div");
   ov.id = "fpOv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Formamos personas");
-  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.png" alt="" aria-hidden="true"><div class="fpm"><button class="x" type="button" aria-label="Cerrar">×</button>
+  ov.innerHTML = `<img class="fpsh" src="Images/escudo-fondo.webp" alt="" aria-hidden="true"><div class="fpm"><button class="x" type="button" aria-label="Cerrar">×</button>
     <img class="ft" src="Images/formamos-personas.jpg" alt="Cuatro niños y niñas del Torrejón Juncal con las equipaciones del club, sonriendo juntos">
     <div class="tx"><h3>Formamos <span>personas</span></h3>
     <p>En el Torrejón Juncal el fútbol sala es el camino, no la meta. Cada entrenamiento y cada partido nos sirven para que niños y niñas crezcan con valores que les acompañarán dentro y fuera de la pista.</p>

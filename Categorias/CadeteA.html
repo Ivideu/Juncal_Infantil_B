@@ -202,6 +202,8 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 @keyframes goUp{from{transform:translateY(16px);opacity:0}}
 #golOv .go-k{position:absolute;top:-8vh;pointer-events:none;z-index:1;will-change:transform;animation:goFall linear infinite}
 @keyframes goFall{to{transform:translateY(118vh) rotate(720deg)}}
+.gf{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.gf input,.gf select{flex:1;min-width:140px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--tx)}
+.gteam{font-size:.78rem;color:var(--mu);margin:-2px 0 4px}
 /* miniatura en goleadores */
 .gl{grid-template-columns:30px 44px 1fr 40px}
 .gmini{width:44px;height:auto;max-height:62px;object-fit:contain;border-radius:6px;box-shadow:0 2px 8px #0f1b3d40;cursor:pointer;display:block}
@@ -979,7 +981,26 @@ function table(){const t={};for(const id in T)if(id!=99&&id<100)t[id]={id,pj:0,g
  J.forEach(r=>r.p.forEach(([h,a])=>{if(!h||!a)return;const m=M(r.n,h);if(!done(m))return;const x=+m.h,y=+m.a,A=t[h],B=t[a];A.pj++;B.pj++;A.gf+=x;A.gc+=y;B.gf+=y;B.gc+=x;if(x>y){A.g++;B.p++}else if(x<y){B.g++;A.p++}else{A.e++;B.e++}}));
  return Object.values(t).map(o=>({...o,pts:o.g*3+o.e,dg:o.gf-o.gc})).sort((a,b)=>b.pts-a.pts||b.dg-a.dg||b.gf-a.gf||T[a.id][0].localeCompare(T[b.id][0]))}
 /* Goleadores: liga + copa (usa myM) */
-function scorers(){const s={};myM().forEach(x=>Object.entries(M(x.r.n,x.h).g||{}).forEach(([n,g])=>{if(n.startsWith("Propia"))return;(s[n]||(s[n]={n,g:0})).g+=g}));return Object.values(s).sort((a,b)=>b.g-a.g)}
+function scorers(){const s={},add=(k,n,t,j,g)=>{const x=s[k]||(s[k]={n,g:0,t,j});x.g+=g};
+ /* plantilla de Juncal por «Nombre + inicial del apellido» (como viene en el acta); solo si es único */
+ const nz=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim(),idx={},dup={};
+ (S.pl||[]).forEach(p=>{const w=String(pn(p).name||"").trim().split(/\s+/);if(w.length<2)return;const k=nz(w[0])+" "+nz(w[1])[0];if(idx[k]){dup[k]=1}else idx[k]=p});
+ const res=n=>{const k=nz(String(n).replace(/\.$/,"")),i=nz(n.split(" ")[0])+" "+nz(n.split(" ")[1]||"")[0];return !dup[i]&&idx[i]?idx[i]:n};
+ /* partidos de Juncal: del acta si la hay; si no, los goles apuntados a mano (liga y copa) */
+ myM().forEach(x=>{const m=M(x.r.n,x.h),lado=x.h==ME?"l":"v";
+  if(x.r.n<100&&m.ac&&m.ac.g&&m.ac.g.length){m.ac.g.forEach(g=>{if(g[0]!==lado||g[3])return;const n=res(g[1]);add("J|"+n,n,ME,true,1)});const rv=lado=="l"?x.a:x.h;m.ac.g.forEach(g=>{if(g[0]===lado||g[3])return;add(rv+"|"+g[1],g[1],rv,false,1)})}
+  else Object.entries(m.g||{}).forEach(([n,g])=>{if(n.startsWith("Propia"))return;add("J|"+n,n,ME,true,g)})});
+ /* resto de equipos del grupo: solo del acta */
+ J.forEach(r=>r.p.forEach(([h,a])=>{if(!h||!a||h==ME||a==ME)return;const m=M(r.n,h);if(!m.ac||!m.ac.g)return;
+  m.ac.g.forEach(g=>{if(g[3])return;const t=g[0]=="l"?h:a;add(t+"|"+g[1],g[1],t,false,1)})}));
+ return Object.values(s).sort((a,b)=>b.g-a.g||String(a.n).localeCompare(String(b.n),"es"))}
+let golQ="",golT="";
+function golFiltra(){const el=document.getElementById("golL");if(!el)return;const s=scorers(),mx=s[0]?.g||1,q=golQ.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+ const nomDe=x=>x.j?pn(x.n).name:x.n;
+ const rows=s.map((x,i)=>({x,i})).filter(({x})=>(!golT||String(x.t)===golT)&&(!q||nomDe(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().includes(q)));
+ el.innerHTML=rows.length?rows.map(({x,i})=>`<div class="gl card" style="--i:${Math.min(i,12)}"><b class="cn" style="font-size:1.4rem;color:var(--ye2)">${i+1}</b>${x.j?gMini(x.n):`<span class="gmini no">${bd(x.t)}</span>`}<div><div>${esc(nomDe(x))}</div><div class="gteam">${esc(nm(x.t))}</div><div class="bar" style="width:${x.g/mx*100}%"></div></div><b class="cn" style="font-size:1.6rem">${x.g}</b></div>`).join(""):`<div class="empty">${s.length?"Sin resultados con ese filtro.":"⚽ Aún no hay goles registrados."}</div>`}
+function golTab(){const eq=[...new Set(J.flatMap(r=>r.p.flat()).filter(id=>id&&T[id]&&!/^descansa/i.test(T[id][0])))].sort((a,b)=>(a==ME?-1:b==ME?1:nm(a).localeCompare(nm(b),"es")));
+ return`<div class="gf"><input id="golQ" type="search" placeholder="Buscar jugador" value="${esc(golQ)}" oninput="golQ=this.value;golFiltra()" aria-label="Buscar jugador por nombre"><select id="golT" onchange="golT=this.value;golFiltra()" aria-label="Filtrar por equipo"><option value="">Todos los equipos</option>${eq.map(id=>`<option value="${id}"${String(id)===golT?" selected":""}>${esc(nm(id))}</option>`).join("")}</select></div><div id="golL"></div>`}
 const PAV={"PRINCIPE FELIPE":"C.D. Príncipe Felipe, C/ San Sebastián, 6 y 8, Arganda del Rey"};
 const noacc=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
 const ven=(h,m)=>{const p=m&&m.p;if(!p)return T[h][1];const k=Object.keys(PAV).find(k=>noacc(p).includes(k));return k?PAV[k]:p.toLowerCase().replace(/(^|[\s.\-(])([a-zñ])/g,(_,a,b)=>a+b.toUpperCase())};
@@ -1169,12 +1190,12 @@ const nv=document.getElementById("nav");nv.style.setProperty("--c",Math.ceil(tab
  if(tab=="hor"&&E())h=`<div class="card"><small class="gap">Pon la fecha y la hora de cada partido del ${CAT.corto}. Si dejas la hora vacía, se muestra "hora por confirmar".</small></div>`+myM().filter(x=>x.h&&x.a).map(x=>{const m=M(x.r.n,x.h);return`<div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b class="cn" style="color:var(--ye2);font-size:1.2rem;min-width:90px">${lab(x.r)}</b><span style="flex:1;min-width:160px">${nm(x.h)} - ${nm(x.a)}</span><input type="date" value="${m.d||x.r.d}" onchange="ed(${x.r.n},${x.h},'d',this.value)"><input type="time" value="${esc(m.t)}" onchange="ed(${x.r.n},${x.h},'t',this.value)"></div>`}).join("");
  if(tab=="pla"&&E())h=`<div class="card"><div class="ed" style="display:flex"><input id="np" style="flex:1;min-width:200px" placeholder="Nº y nombre, ej: 7 Ana Ruiz (varios separados por coma)"><button onclick="addP()">＋ Añadir</button></div><small class="gap" style="display:block;margin-top:8px">Activo: aparece en la convocatoria y en el selector de goleadores. Inactivo: se oculta pero se conserva. Eliminar lo borra del todo.</small></div>`+(S.pl.map((p,i)=>{const off=isOff(p);return`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:10px;${off?"opacity:.5":""}">${shirt(pn(p).num,off?"#9aa5c4":"#2f7bff")}${esc(pn(p).name)}</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="g" type="number" min="0" max="99" placeholder="Nº" value="${esc(pn(p).num)}" onchange="setDn(${i},this.value)"><button class="plt ${off?"":"act"}" aria-pressed="${!off}" onclick="togP(${i})">${off?"⏸ Inactivo":"✔ Activo"}</button><button onclick="delP(${i})">Eliminar</button></span></div>`}).join("")||'<div class="empty">Aún no hay jugadores.</div>');
  if(tab=="ent"&&E())h=renderEnt();
- if(tab=="gol"){const s=scorers(),mx=s[0]?.g||1;h=s.length?s.map((x,i)=>`<div class="gl card" style="--i:${i}"><b class="cn" style="font-size:1.4rem;color:var(--ye2)">${i+1}</b>${gMini(x.n)}<div><div>${esc(pn(x.n).name)}</div><div class="bar" style="width:${x.g/mx*100}%"></div></div><b class="cn" style="font-size:1.6rem">${x.g}</b></div>`).join(""):`<div class="empty">⚽ Aún no hay goles registrados.</div>`}
+ if(tab=="gol"){h=golTab()}
  if(tab=="cop")h=renderCopa();
  if(tab=="cro")h=renderJug();
  if(tab=="jug")h=renderPlays();
  if(tab!="piz"&&!pzQ)EDITJ=null;const pzw=document.getElementById("pizW"),sp=E()&&tab=="piz";pzw.hidden=!sp;if(sp){ensurePiz();pzSA()}if(!sp&&PFS)setPzFS(false);
- document.getElementById("app").innerHTML=h;setTb()}
+ document.getElementById("app").innerHTML=h;if(tab=="gol")golFiltra();setTb()}
 
 /* ===== Copa: torneo aparte (no puntúa en la clasificación; sus goles sí suman en Goleadores) ===== */
 function addC(){const g=i=>document.getElementById(i).value.trim(),rv=g("cr_rv"),d=g("cr_d");

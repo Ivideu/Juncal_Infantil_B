@@ -1,0 +1,23 @@
+name: Consultar categoría (solo lectura)
+on:
+  workflow_dispatch:
+    inputs:
+      cat:
+        description: "Id de la categoría (ej. aficionado-a)"
+        default: "aficionado-a"
+permissions:
+  contents: read
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    env:
+      FBKEY: ${{ secrets.FBKEY }}
+      FBMAIL: ${{ secrets.FBMAIL }}
+      FBPASS: ${{ secrets.FBPASS }}
+      CAT: ${{ github.event.inputs.cat }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/consulta-categoria.mjs

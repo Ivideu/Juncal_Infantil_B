@@ -1136,7 +1136,10 @@ function nextM(){const lv=liveM(1);if(lv)return lv;
  const r=J.find(x=>x.n===wkJ()),p=r&&r.p.find(q=>q.includes(ME)),a=p?(p[0]&&p[1]?{r,h:p[0],a:p[1]}:{r,h:p[0],a:p[1],rest:1}):null;
  const c=myM().filter(x=>x.r.copa&&x.h&&x.a).find(cur);
  if(c&&(!a||a.rest||when(c)<=when(a)))return c;
- return a||myM().filter(x=>x.h&&x.a).find(cur)}
+ const e=myM().filter(x=>x.h&&x.a).find(cur);
+ /* un partido de esta jornada aplazado a una fecha lejana no debe ocultar otro anterior (p. ej. jornada 11 antes que el aplazado de la 10) */
+ if(a&&!a.rest&&e&&e!==a&&when(e)<when(a))return e;
+ return a||e}
 function hero(){const lv=liveM();lvOn=!!lv;if(lv)return liveHero(lv);const nx=nextM();
  if(!nx)return`<h2>Temporada finalizada 🏆</h2><p class="gap">No quedan partidos por jugar.</p>`;
  if(nx.rest)return`<div class="cn" style="font-size:1.1rem;color:var(--ye)">${lab(nx.r).toUpperCase()}</div><div class="hv"><div>${bd(0)}<div class="cn">Descansa esta jornada</div></div></div><p style="text-align:center"><span class="dt dtb">${fmt(nx.r.d)}</span></p>`;

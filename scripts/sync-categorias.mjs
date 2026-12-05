@@ -74,7 +74,7 @@ function indicesActuales(fechas) {
   const ahora = Date.now(); let cur = fechas.findIndex(f => f && finSemana(f) > ahora);
   if (cur < 0) cur = fechas.length - 1;
   const out = [cur];
-  if (cur > 0 && fechas[cur - 1] && ahora < finSemana(fechas[cur - 1]) + 36 * 36e5) out.unshift(cur - 1);
+  if (cur > 0 && fechas[cur - 1]) out.unshift(cur - 1);   // siempre la última jornada disputada (sus actas se leen una sola vez)
   if (RAPIDO && cur < fechas.length - 1) out.push(cur + 1);   // modo rápido: también la jornada siguiente
   return out;
 }

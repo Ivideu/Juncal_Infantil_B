@@ -131,13 +131,18 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 .pb{display:flex;gap:8px;max-width:420px;margin:14px auto 0}.pb div{flex:1;height:8px;background:#0a1f5a66;border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ye);width:0;transition:width 1s linear}
 .lg{margin-top:14px}.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .g2 button{font-size:1.05rem;font-weight:700;padding:12px 16px;flex:1;min-width:140px}.g2 button:first-child{background:var(--ac);border-color:var(--ac)}
-.ac{width:100%;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.92rem;color:var(--tx)}
-.ac .at{grid-column:1/-1;font:700 .74rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
-.ac .ac-c{display:flex;flex-direction:column;gap:3px;min-width:0}.ac .ac-c.sv{text-align:right;align-items:flex-end}
-.ac .ac-h{font-weight:700;color:var(--mu);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.ac .ev{display:inline-flex;align-items:center;gap:5px;line-height:1.25}.ac .ev small{color:var(--mu)}
-.ac .cdr{display:inline-block;width:.7em;height:1em;border-radius:2px;vertical-align:-.12em}.ac .cdr.a{background:#facc15}.ac .cdr.r{background:#dc2626}
-@media(max-width:420px){.ac{grid-template-columns:1fr;}.ac .ac-c.sv{text-align:left;align-items:flex-start}}
+.adt{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:700 .95rem 'Barlow',system-ui,sans-serif;color:#1d5fe0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;cursor:pointer}
+.adt:active{background:#e3ebff}.adt .n{color:var(--mu);font-weight:600;font-size:.85rem}
+.aov{position:fixed;inset:0;background:#0a1f5acc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:60;backdrop-filter:blur(4px)}.aov[hidden]{display:none}
+.apn{background:#fff;color:var(--tx);border-radius:20px;max-width:440px;width:100%;max-height:86vh;overflow:auto;padding:18px 18px 22px;position:relative}
+.apn .ax{position:absolute;top:10px;right:12px;border:0;background:var(--ye);color:#0a1f5a;width:32px;height:32px;border-radius:50%;font-size:1.1rem;font-weight:800;cursor:pointer;padding:0}
+.apn h2{margin:0 40px 2px 0;font:700 .8rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.apn .res{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:8px 0 14px;font-weight:700;line-height:1.2}.apn .res .s{font:800 1.9rem 'Barlow Condensed';background:#e3ebff;border-radius:10px;padding:0 12px}.apn .res .r{text-align:right}
+.apn .sec{font:700 .75rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.apn .ev{display:grid;grid-template-columns:42px 22px 1fr;align-items:center;gap:6px;padding:5px 0;font-size:.98rem}.apn .ev .m{color:var(--ye2);font-weight:800;text-align:right}.apn .ev .q{font-size:.72rem;color:var(--mu);margin-left:6px}
+.apn .ev.v{background:#f4f7ff;border-radius:8px;padding:5px 6px;margin:0 -6px}
+.apn .cdr{display:inline-block;width:.7em;height:1em;border-radius:2px;vertical-align:-.12em}.apn .cdr.a{background:#facc15}.apn .cdr.r{background:#dc2626}
+.apn .lg2n{font-size:.72rem;color:var(--mu);margin-top:12px}
 .gl2{display:inline-flex;align-items:center;gap:8px}.gl2 .mi{font:800 1.2rem 'Barlow Condensed';color:var(--ye2);min-width:36px;text-align:right}.gl2 .gn{color:var(--tx);font-weight:600;font-size:1.05rem}
 .gls{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:4px}.lg>div{margin-top:6px}
 .loc{text-align:center;margin:0 0 16px}.loc a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}.loc a:hover{color:var(--ye)}
@@ -930,14 +935,17 @@ async function shareWA(j,h){
   q("waT").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(shareTxt(x)),"_blank","noopener");
   q("waX").onclick=waClose;
  }catch(e){waClose();toast("No se pudieron crear las imágenes")}}
-/* Goles y tarjetas del acta de la RFFM (solo federados): «Nombre + inicial del apellido» */
-function actaH(m,h,a){const c=m.ac;if(!c||!((c.g&&c.g.length)||(c.t&&c.t.length)))return"";
- const mn=t=>t?` <small>${t}'</small>`:"";
- const col=(l,id)=>{const ev=[];(c.g||[]).filter(x=>x[0]===l).forEach(x=>ev.push([x[2],`<span class="ev">⚽ ${esc(x[1])}${x[3]?" (p.p.)":""}${mn(x[2])}</span>`]));
-  (c.t||[]).filter(x=>x[0]===l).forEach(x=>ev.push([x[2],`<span class="ev">${x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`} ${esc(x[1])}${x[3]==="d"?" (2ª amarilla)":""}${mn(x[2])}</span>`]));
-  ev.sort((p,q)=>(p[0]||999)-(q[0]||999));
-  return`<div class="ac-c s${l}"><span class="ac-h">${esc(nm(id))}</span>${ev.map(e=>e[1]).join("")||'<small style="color:var(--mu)">—</small>'}</div>`};
- return`<div class="ac"><span class="at">Goles y tarjetas</span>${col("l",h)}${col("v",a)}</div>`}
+/* Goles y tarjetas del acta de la RFFM (solo federados): botón en la ficha y capa con el detalle. «Nombre + inicial del apellido» */
+function actaH(m,h,a,j){const c=m.ac;if(!c)return"";const ng=(c.g||[]).length,nt=(c.t||[]).length;if(!ng&&!nt)return"";
+ return`<button class="adt" onclick="actaVer(${j},${h})">⚽ Goles y tarjetas <span class="n">· ${ng} gol${ng==1?"":"es"} · ${nt} tarjeta${nt==1?"":"s"}</span> ›</button>`}
+function actaVer(j,h){const m=M(j,h),c=m.ac;if(!c)return;const r=(typeof J!=="undefined"?J:[]).find(x=>x.n==j),p=r&&r.p.find(q=>q[0]==h),a=p?p[1]:0;
+ const mn=t=>t?t+"'":"–";
+ const mio=(h==ME?"l":"v"),ri=l=>l!==mio;
+ const f=(l,t,ic,n,x)=>`<div class="ev${ri(l)?" v":""}"><span class="m">${mn(t)}</span><span>${ic}</span><span>${esc(n)}${ri(l)?' <span class="q">Rival</span>':""}${x||""}</span></div>`;
+ const gl=(c.g||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],"⚽",x[1],x[3]?' <span class="q">(p.p.)</span>':"")).join("");
+ const tj=(c.t||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`,x[1],x[3]==="d"?' <span class="q">(2ª amarilla)</span>':"")).join("");
+ let o=document.getElementById("mAC");if(!o){o=document.createElement("div");o.id="mAC";o.className="aov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.addEventListener("click",e=>{if(e.target===o)o.hidden=true});document.addEventListener("keydown",e=>{if(e.key==="Escape")o.hidden=true});document.body.appendChild(o)}
+ o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${j} · Goles y tarjetas</h2><div class="res"><div>${esc(nm(h))}</div><div class="s">${m.h} - ${m.a}</div><div class="r">${esc(nm(a))}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}<div class="lg2n">Fondo azulado = jugador del rival. Segunda amarilla: amarilla y roja juntas.</div></div>`}
 function card(r,h,a,i){
  const m=M(r.n,h),d=m.d||r.d,me=h==ME||a==ME,pl=done(m);
  if(!h||!a){const id=h||a;return`<div class="card rest ${id==ME?'me':''}" style="--i:${i}"><div class="top"><span>${id==ME?`<b>Jornada ${r.n}</b> · <span class="dt">${fmt(r.d)}</span>`:nm(id)}</span></div><div class="tm">${bd(0)} Descansa esta jornada</div></div>`}
@@ -947,7 +955,7 @@ function card(r,h,a,i){
  const gs=Object.entries(m.g||{}),hasAc=!!(m.ac&&m.ac.g&&m.ac.g.length),sc=(hasAc&&!E())?"":evs(m).map(gh).join("");
  let x=`<div class="card ${me?'me':''} ${rc}" style="--i:${i}"><div class="top"><span>${me?`<b>${lab(r)}</b> · <span class="dt">${fmt(d)}${m.t?" · "+m.t+" h":""}</span>`:fmt(d)}</span>${pill}</div>
  <div class="mt"><div class="tm">${bd(h)}${nm(h)}</div><div class="sc ${pl?'':'t'}">${mid}</div><div class="tm r">${bd(a)}${nm(a)}</div></div>`;
- if(me){x+=`<div class="meta"><span>${loc(h,m)}</span>${!m.t&&!pl?"<span>⏳ Hora por confirmar</span>":""}${sc?`<div class="gls">${sc}</div>`:""}${actaH(m,h,a)}</div>`}
+ if(me){x+=`<div class="meta"><span>${loc(h,m)}</span>${!m.t&&!pl?"<span>⏳ Hora por confirmar</span>":""}${sc?`<div class="gls">${sc}</div>`:""}${actaH(m,h,a,r.n)}</div>`}
  if(me&&E()&&esActual(r,h))x+=`<div class="shr"><button class="wa" onclick="shareWA(${r.n},${h})">📲 Compartir por WhatsApp</button></div>`;
  if(E())x+=`<div class="ed"><span>Resultado</span><input class="g" type="number" min="0" value="${esc(m.h)}" onchange="ed(${r.n},${h},'h',this.value)"> - <input class="g" type="number" min="0" value="${esc(m.a)}" onchange="ed(${r.n},${h},'a',this.value)">
  <input type="date" value="${m.d||r.d}" onchange="ed(${r.n},${h},'d',this.value)"><input type="time" value="${esc(m.t)}" onchange="ed(${r.n},${h},'t',this.value)">

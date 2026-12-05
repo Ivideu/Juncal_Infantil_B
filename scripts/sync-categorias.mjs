@@ -146,6 +146,82 @@ async function leerRFFM(cat, prev) {
   return { rondas: out, full };
 }
 
+// ---------- Actas (goles y tarjetas de cada partido del equipo propio) ----------
+// El acta de la RFFM trae goles y tarjetas. Se guarda solo «Nombre + inicial del primer apellido» (p. ej. «Javier G.»).
+const UA_WEB = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+function extraeGame(html) {
+  const k = html.indexOf('"game":{'); if (k < 0) return null;
+  const i = k + 7; let d = 0, s = false, e = false;
+  for (let j = i; j < html.length; j++) {
+    const c = html[j];
+    if (s) { if (e) e = false; else if (c === "\\") e = true; else if (c === '"') s = false; continue; }
+    if (c === '"') s = true; else if (c === "{") d++; else if (c === "}" && --d === 0) { try { return JSON.parse(html.slice(i, j + 1)); } catch { return null; } }
+  }
+  return null;
+}
+// «GARCIA LABAYEN, JAVIER» -> «Javier G.»
+function nombreCorto(n) {
+  const t = String(n || "").trim(); if (!t) return "";
+  let nom, ape;
+  if (t.includes(",")) { const [a, b] = t.split(","); ape = a.trim(); nom = b.trim(); }
+  else { const w = t.split(/\s+/); nom = w[0]; ape = w.slice(1).join(" "); }
+  const nombre = cap(nom.split(/\s+/)[0]), ini = (ape.match(/\p{L}/u) || [""])[0].toUpperCase();
+  return ini ? `${nombre} ${ini}.` : nombre;
+}
+const minAct = v => { const x = parseInt(v, 10); return Number.isFinite(x) && x >= 0 && x < 200 ? x : 0; };   // 999 y similares = fallo del acta: sin minuto
+// Resultado: { c: codacta, g: [[lado, nombre, minuto, propiaPuerta]], t: [[lado, nombre, minuto, "a"|"r"|"d"]] }
+// lado: "l" local, "v" visitante. Un gol en propia puerta se apunta al equipo al que beneficia. "d" = segunda amarilla (expulsión).
+function procesaActa(cod, g) {
+  const ev = [];
+  const goles = [];
+  for (const [lado, arr] of [["l", g.goles_equipo_local], ["v", g.goles_equipo_visitante]])
+    for (const x of arr || []) {
+      const pp = String(x.tipo_gol) === "102", benef = pp ? (lado === "l" ? "v" : "l") : lado;
+      goles.push([benef, nombreCorto(x.nombre_jugador), minAct(x.minuto), pp ? 1 : 0]);
+    }
+  const vistas = new Set(), tarj = [];
+  for (const [lado, arr] of [["l", g.tarjetas_equipo_local], ["v", g.tarjetas_equipo_visitante]])
+    for (const x of arr || []) {
+      const tipo = String(x.codigo_tipo_amonestacion) === "101" ? "r" : String(x.segunda_amarilla) === "1" ? "d" : "a";
+      const t = [lado, nombreCorto(x.nombre_jugador), minAct(x.minuto), tipo], key = t.join("|") + "|" + x.codjugador;
+      if (vistas.has(key)) continue; vistas.add(key); tarj.push(t);   // tarjeta idéntica repetida en el acta: una sola
+    }
+  const ord = (a, b) => (a[2] || 999) - (b[2] || 999);
+  return { c: String(cod), g: goles.sort(ord), t: tarj.sort(ord) };
+}
+async function leerActa(cod, grupo) {
+  for (const q of [`temporada=22&grupo=${grupo}`, `grupo=${grupo}`, ""]) {
+    try {
+      const r = await fetch(`https://www.rffm.es/acta-partido/${cod}${q ? "?" + q : ""}`, { headers: { "User-Agent": UA_WEB, Accept: "text/html,*/*", "Accept-Language": "es-ES,es;q=0.9", Referer: "https://www.rffm.es/" }, signal: AbortSignal.timeout(30000) });
+      if (!r.ok) continue;
+      const g = extraeGame(await r.text());
+      if (g) return procesaActa(cod, g);
+    } catch (e) { console.warn(`[${grupo}] acta ${cod}:`, String(e).slice(0, 80)); }
+    await sleep(1000);
+  }
+  return null;
+}
+// Lee las actas que faltan (solo partidos del equipo propio, con acta cerrada). Máximo MAXACTAS por categoría y ejecución.
+const MAXACTAS = 40;
+async function traerActas(cat, S, lectura) {
+  const act = {};
+  const eq = String((S && S.cfg && S.cfg.equipo) || cat.equipo || "");
+  if (!eq) return act;
+  const conocidas = new Set(Object.values((S && S.m) || {}).map(m => m && m.ac && m.ac.c).filter(Boolean));
+  let n = 0;
+  for (const { partidos } of lectura.rondas)
+    for (const p of partidos) {
+      if (String(p.acta_cerrada) !== "1" || !p.codacta || conocidas.has(String(p.codacta))) continue;
+      if (String(p.CodEquipo_local) !== eq && String(p.CodEquipo_visitante) !== eq) continue;
+      if (n >= MAXACTAS) { console.log(`[${cat.id}] actas pendientes para la siguiente ejecución`); return act; }
+      const ac = await leerActa(p.codacta, cat.grupo); n++;
+      if (ac) act[String(p.codacta)] = ac; else console.warn(`[${cat.id}] no se pudo leer el acta ${p.codacta}`);
+      await sleep(800);
+    }
+  if (n) console.log(`[${cat.id}] actas leídas: ${Object.keys(act).length} de ${n}`);
+  return act;
+}
+
 // ---------- Firebase ----------
 async function login() {
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FBKEY}`,
@@ -281,6 +357,13 @@ function aplicar(S, lectura, cat) {
       const campo = limpiaCampo(p.campojuego);
       if (campo && campo !== m.p) { m.p = campo; ch++; }
       if (Number.isInteger(gl) && Number.isInteger(gv) && !(m.h !== undefined && m.h !== "" && +m.h === gl && +m.a === gv)) { m.h = gl; m.a = gv; ch++; }
+      // Acta (goles y tarjetas): solo se añade/actualiza el campo m.ac; los goles apuntados a mano (m.g, m.gm) no se tocan
+      const ac = lectura.actas && lectura.actas[String(p.codacta)];
+      if (ac && propio && JSON.stringify(m.ac) !== JSON.stringify(ac)) {
+        m.ac = ac; ch++;
+        const mios = Object.values(m.g || {}).reduce((t, v) => t + (+v || 0), 0), delActa = ac.g.filter(x => x[0] === (h === propioId ? "l" : "v")).length;
+        if (mios && mios !== delActa) console.warn(`[${cat.id}] jornada ${n}: goles apuntados a mano (${mios}) distintos a los del acta (${delActa}); la web muestra los del acta`);
+      }
       // Avisos push del equipo propio (se envían después de guardar): hora nueva, cambio de día/hora y resultado final
       if (propio && hora && fecha && inicio > hoy) {   // solo partidos que aún no han empezado
         if (!prevT) avisosCat.push({ tipo: "hora", jor: n, h, a, fecha, hora });
@@ -338,6 +421,7 @@ for (const cat of cats) {
       const { etag, S: leido } = await leerFB(tok, node);
       const S = leido || { u: 0, m: {}, cfg: { T: {}, COD: {}, R: [] } };
       const golesAntes = golesTotal(S);
+      if (!lectura.actas) { try { lectura.actas = await traerActas(cat, S, lectura); } catch (e) { console.warn(`[${cat.id}] actas:`, String(e).slice(0, 100)); lectura.actas = {}; } }
       const cambios = aplicar(S, lectura, cat);
       if (golesTotal(S) < golesAntes) throw new Error(`se perderían goles de jugadores (${golesAntes} → ${golesTotal(S)}): no se guarda nada`);
       if (!cambios) { console.log(`[${cat.id}] sin cambios`); break; }

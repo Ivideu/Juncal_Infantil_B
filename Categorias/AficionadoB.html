@@ -139,8 +139,8 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 .apn h2{margin:0 40px 2px 0;font:700 .8rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 .apn .res{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:8px 0 14px;font-weight:700;line-height:1.2}.apn .res .s{font:800 1.9rem 'Barlow Condensed';background:#e3ebff;border-radius:10px;padding:0 12px}.apn .res .r{text-align:right}
 .apn .sec{font:700 .75rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
-.apn .ev{display:grid;grid-template-columns:42px 22px 1fr;align-items:center;gap:6px;padding:5px 0;font-size:.98rem}.apn .ev .m{color:var(--ye2);font-weight:800;text-align:right}.apn .ev .q{font-size:.72rem;color:var(--mu);margin-left:6px}
-.apn .ev.v{background:#f4f7ff;border-radius:8px;padding:5px 6px;margin:0 -6px}
+.apn .ev{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:6px;padding:5px 0;font-size:.98rem}.apn .ev .m{color:var(--ye2);font-weight:800;text-align:center}.apn .ev .q{font-size:.72rem;color:var(--mu);margin-left:4px}
+.apn .ev .el{text-align:left}.apn .ev .er{text-align:right}
 .apn .cdr{display:inline-block;width:.7em;height:1em;border-radius:2px;vertical-align:-.12em}.apn .cdr.a{background:#facc15}.apn .cdr.r{background:#dc2626}
 .apn .lg2n{font-size:.72rem;color:var(--mu);margin-top:12px}
 .gl2{display:inline-flex;align-items:center;gap:8px}.gl2 .mi{font:800 1.2rem 'Barlow Condensed';color:var(--ye2);min-width:36px;text-align:right}.gl2 .gn{color:var(--tx);font-weight:600;font-size:1.05rem}
@@ -940,12 +940,11 @@ function actaH(m,h,a,j){const c=m.ac;if(!c)return"";const ng=(c.g||[]).length,nt
  return`<button class="adt" onclick="actaVer(${j},${h})">⚽ Goles y tarjetas <span class="n">· ${ng} gol${ng==1?"":"es"} · ${nt} tarjeta${nt==1?"":"s"}</span> ›</button>`}
 function actaVer(j,h){const m=M(j,h),c=m.ac;if(!c)return;const r=(typeof J!=="undefined"?J:[]).find(x=>x.n==j),p=r&&r.p.find(q=>q[0]==h),a=p?p[1]:0;
  const mn=t=>t?t+"'":"–";
- const mio=(h==ME?"l":"v"),mia=h==ME||a==ME,ri=l=>mia&&l!==mio;
- const f=(l,t,ic,n,x)=>`<div class="ev${ri(l)?" v":""}"><span class="m">${mn(t)}</span><span>${ic}</span><span>${esc(n)}${mia?(ri(l)?' <span class="q">Rival</span>':""):' <span class="q">'+esc(nm(l=="l"?h:a))+'</span>'}${x||""}</span></div>`;
+ const f=(l,t,ic,n,x)=>l==="l"?`<div class="ev"><span class="el">${ic} ${esc(n)}${x||""}</span><span class="m">${mn(t)}</span><span></span></div>`:`<div class="ev"><span></span><span class="m">${mn(t)}</span><span class="er">${esc(n)}${x||""} ${ic}</span></div>`;
  const gl=(c.g||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],"⚽",x[1],x[3]?' <span class="q">(p.p.)</span>':"")).join("");
- const tj=(c.t||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`,x[1],x[3]==="d"?' <span class="q">(2ª amarilla)</span>':"")).join("");
+ const tj=(c.t||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`,x[1],x[3]==="d"?' <span class="q">(2ª)</span>':"")).join("");
  let o=document.getElementById("mAC");if(!o){o=document.createElement("div");o.id="mAC";o.className="aov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.addEventListener("click",e=>{if(e.target===o)o.hidden=true});document.addEventListener("keydown",e=>{if(e.key==="Escape")o.hidden=true});document.body.appendChild(o)}
- o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${j} · Goles y tarjetas</h2><div class="res"><div>${esc(nm(h))}</div><div class="s">${m.h} - ${m.a}</div><div class="r">${esc(nm(a))}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}<div class="lg2n">${mia?"Fondo azulado = jugador del rival. ":""}Segunda amarilla: amarilla y roja juntas.</div></div>`}
+ o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${j} · Goles y tarjetas</h2><div class="res"><div>${esc(nm(h))}</div><div class="s">${m.h} - ${m.a}</div><div class="r">${esc(nm(a))}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}<div class="lg2n">Izquierda: equipo local · Derecha: equipo visitante. Segunda amarilla: amarilla y roja juntas.</div></div>`}
 function card(r,h,a,i){
  const m=M(r.n,h),d=m.d||r.d,me=h==ME||a==ME,pl=done(m);
  if(!h||!a){const id=h||a;return`<div class="card rest ${id==ME?'me':''}" style="--i:${i}"><div class="top"><span>${id==ME?`<b>Jornada ${r.n}</b> · <span class="dt">${fmt(r.d)}</span>`:nm(id)}</span></div><div class="tm">${bd(0)} Descansa esta jornada</div></div>`}

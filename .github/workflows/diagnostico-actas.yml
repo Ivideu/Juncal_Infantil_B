@@ -1,0 +1,31 @@
+name: Diagnóstico actas (solo lectura)
+
+# Lee de la RFFM la última jornada jugada de cada categoría y muestra en el registro los goles y
+# las tarjetas de cada acta. NO escribe en Firebase ni modifica la web. Se lanza a mano.
+on:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Id de una sola categoría (opcional, ej. aficionado-a)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  actas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Leer actas
+        env:
+          SOLO: ${{ github.event.inputs.solo }}
+        run: node scripts/diagnostico-actas.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actas
+          path: diagnostico-actas/actas.json

@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Diagnóstico RFFM</title>
+<style>body{font:15px/1.45 system-ui,sans-serif;margin:0;padding:16px;background:#0b1740;color:#fff}h1{font-size:1.3rem;margin:0 0 4px}.s{color:#9fb3ff;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}select,input,button{font:inherit;padding:8px 10px;border-radius:8px;border:0}button{background:#ffd23f;color:#0a0f1e;font-weight:700;cursor:pointer}
+.m{background:#13255f;border-radius:12px;padding:10px 12px;margin:8px 0}.m b{color:#ffd23f}.t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ok{color:#7dffa0}.no{color:#ff9d9d}.ye{display:inline-block;width:11px;height:15px;background:#ffd23f;border-radius:2px}.re{display:inline-block;width:11px;height:15px;background:#e5484d;border-radius:2px}
+pre{white-space:pre-wrap;word-break:break-all;background:#06102f;padding:10px;border-radius:8px;max-height:260px;overflow:auto;font-size:12px}textarea{width:100%;height:120px}details{margin-top:6px}#msg{margin:10px 0}</style></head><body>
+<h1>Diagnóstico de datos de la RFFM</h1><p class="s">Página de pruebas, no enlazada. Muestra los partidos de una jornada y busca tarjetas y goles de jugadores en lo que devuelve la federación. No guarda nada.</p>
+<div class="bar"><select id="cat"></select><input id="jor" type="number" min="1" placeholder="Jornada" style="width:110px"><button id="go">Consultar</button><button id="all">Todas las categorías (jornada anterior)</button></div>
+<div id="msg"></div><div id="out"></div>
+<details><summary>Si el navegador bloquea la consulta: pegar el JSON a mano</summary><p class="s">Abre en otra pestaña <code id="u"></code>, copia todo el texto y pégalo aquí.</p><textarea id="paste"></textarea><br><button id="pb">Analizar lo pegado</button></details>
+<script>
+const CATS=[{"id": "aficionado-a", "n": "Aficionado A", "g": "26738248", "e": "18377727"}, {"id": "aficionado-b", "n": "Aficionado B", "g": "28153964", "e": "26753966"}, {"id": "juvenil-a", "n": "Juvenil A", "g": "26878012", "e": "17156865"}, {"id": "juvenil-b", "n": "Juvenil B", "g": "28122269", "e": "19691247"}, {"id": "cadete-a", "n": "Cadete A", "g": "27435112", "e": "19691126"}, {"id": "cadete-b", "n": "Cadete B", "g": "27435140", "e": "26753965"}, {"id": "infantil-a", "n": "Infantil A", "g": "26738251", "e": "18377726"}, {"id": "infantil-b", "n": "Infantil B", "g": "28125503", "e": "24193914"}, {"id": "alevin-a", "n": "Alevín A", "g": "28105877", "e": "19691198"}, {"id": "alevin-b", "n": "Alevín B", "g": "27597476", "e": "26753964"}];
+const $=i=>document.getElementById(i),sel=$("cat");
+CATS.forEach(c=>sel.add(new Option(c.n,c.id)));
+const url=(g,n)=>"https://www.rffm.es/api/results?idGroup="+g+"&round="+n;
+const re=/tarjet|amarill|roja|card|expuls|sanci|falta|gol|scor|acta|incid|event|jugador|player/i;
+const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function claves(o,pre,acc){acc=acc||[];if(o&&typeof o==="object")for(const k of Object.keys(o)){const p=pre?pre+"."+k:k;const v=o[k];if(re.test(k))acc.push([p,typeof v==="object"?JSON.stringify(v).slice(0,200):String(v).slice(0,80)]);if(v&&typeof v==="object")claves(v,p,acc)}return acc}
+function pinta(d,cat,n){
+ const ps=(d&&d.partidos)||[];let h="<h2>"+esc(cat)+" · jornada "+n+" ("+ps.length+" partidos)</h2>",hay=0;
+ ps.forEach(p=>{const ks=claves(p),tj=ks.filter(k=>/tarjet|amarill|roja|card|expuls/i.test(k[0]+k[1]));if(tj.length)hay++;
+  h+='<div class="m"><div class="t"><span><b>'+esc(p.Nombre_equipo_local)+"</b> "+esc(p.Goles_casa??"")+" - "+esc(p.Goles_visitante??"")+" <b>"+esc(p.Nombre_equipo_visitante)+"</b></span><span>"+esc(p.fecha||p.Fecha||"")+" "+esc(p.hora||"")+" · acta cerrada: "+esc(p.acta_cerrada)+"</span></div>"
+  +"<div>"+(tj.length?'<span class="ok">Datos de tarjetas: sí</span>':'<span class="no">Sin datos de tarjetas en este partido</span>')+"</div>"
+  +"<details><summary>Campos relacionados ("+ks.length+") y datos completos</summary><pre>"+esc(ks.map(k=>k[0]+" = "+k[1]).join("\n"))+"\n\n"+esc(JSON.stringify(p,null,1))+"</pre></details></div>"});
+ h+='<p class="'+(hay?"ok":"no")+'"><b>'+(hay?hay+" partido(s) con campos de tarjetas.":"Ningún partido de esta jornada trae campos de tarjetas.")+"</b></p>";return h}
+async function traer(c,n){const r=await fetch(url(c.g,n));if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+async function una(c,n){try{$("out").insertAdjacentHTML("beforeend",pinta(await traer(c,n),c.n,n))}catch(e){fallo(c,n,e)}}
+function fallo(c,n,e){$("msg").innerHTML='<span class="no">No se ha podido consultar ('+esc(e.message)+'). Suele ser el bloqueo del navegador entre webs: usa el recuadro de abajo.</span>';$("u").textContent=url(c.g,n)}
+async function anterior(c){ // jornada anterior = última con partidos ya jugados (acta cerrada o con goles)
+ let ult=0,n=1;for(;n<=40;n++){let d;try{d=await traer(c,n)}catch(e){if(n===1)throw e;break}if(!d.partidos||!d.partidos.length)break;if(d.partidos.some(p=>p.acta_cerrada==="1"||p.acta_cerrada===1))ult=n}return ult||1}
+$("go").onclick=async()=>{$("out").innerHTML="";$("msg").textContent="Consultando…";const c=CATS.find(x=>x.id===sel.value);try{const n=+$("jor").value||await anterior(c);$("jor").value=n;$("msg").textContent="";await una(c,n)}catch(e){fallo(c,+$("jor").value||1,e)}};
+$("all").onclick=async()=>{$("out").innerHTML="";for(const c of CATS){$("msg").textContent="Consultando "+c.n+"…";try{await una(c,await anterior(c))}catch(e){fallo(c,1,e);break}}if(!/No se ha/.test($("msg").textContent))$("msg").textContent=""};
+$("pb").onclick=()=>{try{const d=JSON.parse($("paste").value);$("out").innerHTML=pinta(d,sel.options[sel.selectedIndex].text,$("jor").value||"?")}catch(e){$("msg").innerHTML='<span class="no">Eso no es un JSON válido.</span>'}};
+$("u").textContent=url(CATS[0].g,"N");
+</script></body></html>

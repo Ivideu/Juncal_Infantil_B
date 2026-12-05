@@ -201,18 +201,15 @@ async function leerActa(cod, grupo) {
   }
   return null;
 }
-// Lee las actas que faltan (solo partidos del equipo propio, con acta cerrada). Máximo MAXACTAS por categoría y ejecución.
-const MAXACTAS = 40;
+// Lee las actas que faltan (todos los partidos del grupo, con acta cerrada). Máximo MAXACTAS por categoría y ejecución.
+const MAXACTAS = RAPIDO ? 40 : 250;
 async function traerActas(cat, S, lectura) {
   const act = {};
-  const eq = String((S && S.cfg && S.cfg.equipo) || cat.equipo || "");
-  if (!eq) return act;
   const conocidas = new Set(Object.values((S && S.m) || {}).map(m => m && m.ac && m.ac.c).filter(Boolean));
   let n = 0;
   for (const { partidos } of lectura.rondas)
     for (const p of partidos) {
       if (String(p.acta_cerrada) !== "1" || !p.codacta || conocidas.has(String(p.codacta))) continue;
-      if (String(p.CodEquipo_local) !== eq && String(p.CodEquipo_visitante) !== eq) continue;
       if (n >= MAXACTAS) { console.log(`[${cat.id}] actas pendientes para la siguiente ejecución`); return act; }
       const ac = await leerActa(p.codacta, cat.grupo); n++;
       if (ac) act[String(p.codacta)] = ac; else console.warn(`[${cat.id}] no se pudo leer el acta ${p.codacta}`);
@@ -359,10 +356,12 @@ function aplicar(S, lectura, cat) {
       if (Number.isInteger(gl) && Number.isInteger(gv) && !(m.h !== undefined && m.h !== "" && +m.h === gl && +m.a === gv)) { m.h = gl; m.a = gv; ch++; }
       // Acta (goles y tarjetas): solo se añade/actualiza el campo m.ac; los goles apuntados a mano (m.g, m.gm) no se tocan
       const ac = lectura.actas && lectura.actas[String(p.codacta)];
-      if (ac && propio && JSON.stringify(m.ac) !== JSON.stringify(ac)) {
+      if (ac && JSON.stringify(m.ac) !== JSON.stringify(ac)) {
         m.ac = ac; ch++;
+        if (propio) {
         const mios = Object.values(m.g || {}).reduce((t, v) => t + (+v || 0), 0), delActa = ac.g.filter(x => x[0] === (h === propioId ? "l" : "v")).length;
         if (mios && mios !== delActa) console.warn(`[${cat.id}] jornada ${n}: goles apuntados a mano (${mios}) distintos a los del acta (${delActa}); la web muestra los del acta`);
+        }
       }
       // Avisos push del equipo propio (se envían después de guardar): hora nueva, cambio de día/hora y resultado final
       if (propio && hora && fecha && inicio > hoy) {   // solo partidos que aún no han empezado

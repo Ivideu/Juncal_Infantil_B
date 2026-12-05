@@ -940,12 +940,12 @@ function actaH(m,h,a,j){const c=m.ac;if(!c)return"";const ng=(c.g||[]).length,nt
  return`<button class="adt" onclick="actaVer(${j},${h})">⚽ Goles y tarjetas <span class="n">· ${ng} gol${ng==1?"":"es"} · ${nt} tarjeta${nt==1?"":"s"}</span> ›</button>`}
 function actaVer(j,h){const m=M(j,h),c=m.ac;if(!c)return;const r=(typeof J!=="undefined"?J:[]).find(x=>x.n==j),p=r&&r.p.find(q=>q[0]==h),a=p?p[1]:0;
  const mn=t=>t?t+"'":"–";
- const mio=(h==ME?"l":"v"),ri=l=>l!==mio;
- const f=(l,t,ic,n,x)=>`<div class="ev${ri(l)?" v":""}"><span class="m">${mn(t)}</span><span>${ic}</span><span>${esc(n)}${ri(l)?' <span class="q">Rival</span>':""}${x||""}</span></div>`;
+ const mio=(h==ME?"l":"v"),mia=h==ME||a==ME,ri=l=>mia&&l!==mio;
+ const f=(l,t,ic,n,x)=>`<div class="ev${ri(l)?" v":""}"><span class="m">${mn(t)}</span><span>${ic}</span><span>${esc(n)}${mia?(ri(l)?' <span class="q">Rival</span>':""):' <span class="q">'+esc(nm(l=="l"?h:a))+'</span>'}${x||""}</span></div>`;
  const gl=(c.g||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],"⚽",x[1],x[3]?' <span class="q">(p.p.)</span>':"")).join("");
  const tj=(c.t||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`,x[1],x[3]==="d"?' <span class="q">(2ª amarilla)</span>':"")).join("");
  let o=document.getElementById("mAC");if(!o){o=document.createElement("div");o.id="mAC";o.className="aov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.addEventListener("click",e=>{if(e.target===o)o.hidden=true});document.addEventListener("keydown",e=>{if(e.key==="Escape")o.hidden=true});document.body.appendChild(o)}
- o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${j} · Goles y tarjetas</h2><div class="res"><div>${esc(nm(h))}</div><div class="s">${m.h} - ${m.a}</div><div class="r">${esc(nm(a))}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}<div class="lg2n">Fondo azulado = jugador del rival. Segunda amarilla: amarilla y roja juntas.</div></div>`}
+ o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${j} · Goles y tarjetas</h2><div class="res"><div>${esc(nm(h))}</div><div class="s">${m.h} - ${m.a}</div><div class="r">${esc(nm(a))}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}<div class="lg2n">${mia?"Fondo azulado = jugador del rival. ":""}Segunda amarilla: amarilla y roja juntas.</div></div>`}
 function card(r,h,a,i){
  const m=M(r.n,h),d=m.d||r.d,me=h==ME||a==ME,pl=done(m);
  if(!h||!a){const id=h||a;return`<div class="card rest ${id==ME?'me':''}" style="--i:${i}"><div class="top"><span>${id==ME?`<b>Jornada ${r.n}</b> · <span class="dt">${fmt(r.d)}</span>`:nm(id)}</span></div><div class="tm">${bd(0)} Descansa esta jornada</div></div>`}
@@ -955,7 +955,7 @@ function card(r,h,a,i){
  const gs=Object.entries(m.g||{}),hasAc=!!(m.ac&&m.ac.g&&m.ac.g.length),sc=(hasAc&&!E())?"":evs(m).map(gh).join("");
  let x=`<div class="card ${me?'me':''} ${rc}" style="--i:${i}"><div class="top"><span>${me?`<b>${lab(r)}</b> · <span class="dt">${fmt(d)}${m.t?" · "+m.t+" h":""}</span>`:fmt(d)}</span>${pill}</div>
  <div class="mt"><div class="tm">${bd(h)}${nm(h)}</div><div class="sc ${pl?'':'t'}">${mid}</div><div class="tm r">${bd(a)}${nm(a)}</div></div>`;
- if(me){x+=`<div class="meta"><span>${loc(h,m)}</span>${!m.t&&!pl?"<span>⏳ Hora por confirmar</span>":""}${sc?`<div class="gls">${sc}</div>`:""}${actaH(m,h,a,r.n)}</div>`}
+ if(me){x+=`<div class="meta"><span>${loc(h,m)}</span>${!m.t&&!pl?"<span>⏳ Hora por confirmar</span>":""}${sc?`<div class="gls">${sc}</div>`:""}${actaH(m,h,a,r.n)}</div>`}else{x+=actaH(m,h,a,r.n)}
  if(me&&E()&&esActual(r,h))x+=`<div class="shr"><button class="wa" onclick="shareWA(${r.n},${h})">📲 Compartir por WhatsApp</button></div>`;
  if(E())x+=`<div class="ed"><span>Resultado</span><input class="g" type="number" min="0" value="${esc(m.h)}" onchange="ed(${r.n},${h},'h',this.value)"> - <input class="g" type="number" min="0" value="${esc(m.a)}" onchange="ed(${r.n},${h},'a',this.value)">
  <input type="date" value="${m.d||r.d}" onchange="ed(${r.n},${h},'d',this.value)"><input type="time" value="${esc(m.t)}" onchange="ed(${r.n},${h},'t',this.value)">

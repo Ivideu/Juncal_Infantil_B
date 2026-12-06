@@ -1,5 +1,5 @@
 /* Service worker de la app (PWA). Los datos siempre se piden a la red; la caché solo sirve de apoyo si no hay conexión. */
-const V = "juncal-app-v1";
+const V = "juncal-app-v2";
 const BASE = ["./app.html", "./Images/icon-192.png", "./Images/escudo.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

@@ -256,10 +256,12 @@ $("#bTodos").onclick=()=>cambiar(TODOS(),true);
 $("#bNing").onclick=()=>cambiar(TODOS(),false);
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;tab=b.dataset.t;LS.set("jb_tab",tab);pinta();scrollTo({top:0})});
 
+/* Ninguna petición se queda colgada: a los 12 s se da por fallida y se usan los datos guardados */
+const TO=()=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(12000):undefined;
 async function carga(){
   let d=null;
   try{
-    const r=await fetch(FB+"/juncal.json",{cache:"no-store"});
+    const r=await fetch(FB+"/juncal.json",{cache:"no-store",signal:TO()});
     if(!r.ok)throw 0;
     let raw=await r.json();d=typeof raw==="string"?JSON.parse(raw):(raw||{});
     const px0=d.px||{};LS.set("jb_px",JSON.stringify({a:px0.actualizado||"",p:px0.partidos||[]}));
@@ -277,11 +279,11 @@ function armaLocal(){
 }
 async function cargaLocal(){
   try{
-    const fr=await Promise.all(LCATS.map(c=>fetch("datos-local/"+c[0]+".json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch("https://torrejonjuncal.es/datos-local/"+c[0]+".json",{cache:"no-store"}).then(r=>r.json()))));
+    const fr=await Promise.all(LCATS.map(c=>fetch("datos-local/"+c[0]+".json",{cache:"no-store",signal:TO()}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch("https://torrejonjuncal.es/datos-local/"+c[0]+".json",{cache:"no-store",signal:TO()}).then(r=>r.json()))));
     LCATS.forEach((c,i)=>{LD[c[0]]=fr[i];LS.set("jb_loc_"+c[0],JSON.stringify(fr[i]))});
   }catch(e){LCATS.forEach(c=>{if(!LD[c[0]]){try{const x=JSON.parse(LS.get("jb_loc_"+c[0])||"null");if(x)LD[c[0]]=x}catch(_){}}})}
   armaLocal();
-  try{const r=await fetch(FB+"/local_res.json",{cache:"no-store"});LR=(await r.json())||{}}catch(e){}
+  try{const r=await fetch(FB+"/local_res.json",{cache:"no-store",signal:TO()});LR=(await r.json())||{}}catch(e){}
   pinta();
 }
 // Si la app ya tenía avisos elegidos, se reafirman las suscripciones (por si el móvil las perdió al reinstalar)

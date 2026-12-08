@@ -11,7 +11,7 @@
 <meta property="og:description" content="Alevín en la competición local de fútbol sala de Torrejón de Ardoz: jornadas, resultados, horarios, pabellones y clasificación. Torrejón Juncal, temporada 2026-27.">
 <meta property="og:url" content="https://torrejonjuncal.es/Categorias/Locales/Alevin.html">
 <meta property="og:image" content="https://torrejonjuncal.es/Images/og-juncal.jpg">
-<style>#app table{font-size:.84rem}#app th,#app td{padding:9px 5px}#app td:nth-child(2){padding-left:8px}</style>
+<style>.meta .corr{color:#b45309;font-weight:700}#app table{font-size:.84rem}#app th,#app td{padding:9px 5px}#app td:nth-child(2){padding-left:8px}</style>
 <meta property="og:image" content="https://torrejonjuncal.es/Images/og-juncal.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="../../Images/icon-192.png">
 <link rel="apple-touch-icon" href="../../Images/apple-touch-icon.png">
@@ -728,10 +728,11 @@ const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;ret
 const bd=n=>{const j=esJuncal(n),ini=j?"TJ":String(n).replace(/["“”']/g,"").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
  return`<span class="b" style="background:${j?"#2f7bff":`hsl(${hash(n)%360} 55% 38%)`}">${esc(ini)}${j?`<img src="../../Images/escudo.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">`:""}</span>`};
 
+function oficial(p){return p.man===2?p.ig:(p.ga!=null&&!p.ini&&!p.man?[p.ga,p.gb]:null)}   // resultado que publicó el Ayuntamiento
 function editor(p,n){
  if(!E()||!(esJuncal(p.local)||esJuncal(p.visitante)))return"";
- if(p.ga!=null&&!p.man&&!p.ini)return"";   // resultado oficial del Ayuntamiento: no se toca
- return`<div class="ed edl"><button type="button" class="edb" data-n="${n}" data-l="${esc(p.local)}" data-v="${esc(p.visitante)}" data-a="${p.ga!=null?p.ga:""}" data-b="${p.gb!=null?p.gb:""}">✎ ${p.ga!=null?"Corregir":"Anotar"} resultado</button></div>`}
+ const of=oficial(p),t=p.man===2?"Corregir o quitar la corrección":of?"Corregir según el acta":(p.ga!=null?"Corregir":"Anotar")+" resultado";
+ return`<div class="ed edl"><button type="button" class="edb" data-n="${n}" data-l="${esc(p.local)}" data-v="${esc(p.visitante)}" data-a="${p.ga!=null?p.ga:""}" data-b="${p.gb!=null?p.gb:""}" data-of="${of?of.join(","):""}" data-co="${p.man===2?1:0}">✎ ${t}</button></div>`}
 
 function card(p,n,i){
  const me=esJuncal(p.local)||esJuncal(p.visitante),pl=p.ga!=null;
@@ -740,7 +741,7 @@ function card(p,n,i){
  const mid=pl?`${p.ga} - ${p.gb}`:(p.hora||"–:–");
  return`<div class="card ${me?"me":""} ${rc}" style="--i:${Math.min(i,12)}"><div class="top"><span>${me?`<b>Jornada ${n}</b> · <span class="dt">${fmt(p.fecha)}${p.hora?" · "+esc(p.hora)+" h":""}</span>`:fmt(p.fecha)+(p.hora?" · "+esc(p.hora)+" h":"")}</span>${pill}</div>`+
  `<div class="mt"><div class="tm">${bd(p.local)}${esc(p.local)}</div><div class="sc ${pl?"":"t"}">${mid}</div><div class="tm r">${bd(p.visitante)}${esc(p.visitante)}</div></div>`+
- `<div class="meta">${p.campo?`<span>📍 <a target="_blank" rel="noopener" href="${campoUrl(p.campo)}">${esc(campoTxt(p.campo))}</a></span>`:""}${!p.hora&&!pl?"<span>⏳ Hora por confirmar</span>":""}${p.man?`<span title="Resultado anotado por el club; se sustituye por el oficial cuando el Ayuntamiento lo publique">✍️ Anotado por el club</span>`:""}</div>`+
+ `<div class="meta">${p.campo?`<span>📍 <a target="_blank" rel="noopener" href="${campoUrl(p.campo)}">${esc(campoTxt(p.campo))}</a></span>`:""}${!p.hora&&!pl?"<span>⏳ Hora por confirmar</span>":""}${p.man===2?`<span class="corr" title="Corrección hecha por el club con el acta del partido. Se retira sola cuando el Ayuntamiento cambie su resultado.">✍️ Según acta del club · el Ayuntamiento publicó ${p.ig[0]}-${p.ig[1]}</span>`:p.man?`<span title="Resultado anotado por el club; se sustituye por el oficial cuando el Ayuntamiento lo publique">✍️ Anotado por el club</span>`:""}</div>`+
  `${editor(p,n)}</div>`}
 
 function descanso(j){
@@ -761,7 +762,9 @@ function vistaJor(){
 function vistaCla(){
  const C=D.clasificacion||[];
  if(!C.length)return`<div class="empty">La clasificación todavía no está publicada para esta categoría.</div>`;
- return`<table><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>${C.map(f=>`<tr class="${esJuncal(f.equipo)?"me":""}"><td>${f.pos}</td><td>${esc(f.equipo)}</td><td>${f.pj}</td><td>${f.g}</td><td>${f.e}</td><td>${f.p}</td><td>${f.gf}</td><td>${f.gc}</td><td>${f.dg>0?"+":""}${f.dg}</td><td><b>${f.pts}</b></td></tr>`).join("")}</table>`}
+ const R=window.LM&&LM.clas?LM.clas(D):{filas:C,ajustes:[]};
+ return`<table><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>${R.filas.map(f=>`<tr class="${esJuncal(f.equipo)?"me":""}"><td>${f.pos}</td><td>${esc(f.equipo)}${f.aj?" *":""}</td><td>${f.pj}</td><td>${f.g}</td><td>${f.e}</td><td>${f.p}</td><td>${f.gf}</td><td>${f.gc}</td><td>${f.dg>0?"+":""}${f.dg}</td><td><b>${f.pts}</b></td></tr>`).join("")}</table>`+
+ (R.ajustes.length?`<p class="gap" style="margin:10px 4px;color:#fff;font-size:.9rem">* Clasificación ajustada por el club con el acta: ${R.ajustes.map(a=>`jornada ${a.j}, ${esc(a.local)} ${a.club[0]}-${a.club[1]} ${esc(a.visitante)} (el Ayuntamiento publicó ${a.of[0]}-${a.of[1]})`).join("; ")}. Se corregirá sola cuando el Ayuntamiento cambie ese resultado.</p>`:"")}
 
 function setTb(){const tb=document.getElementById("topbar"),sp=document.getElementById("tbsp");if(tb&&sp&&tb.offsetHeight>0)sp.style.height=(tb.offsetHeight+4)+"px"}
 function render(){
@@ -795,12 +798,15 @@ $q("#fLog").onsubmit=async ev=>{
  if(!ok){const x=$q("#lgErr");x.textContent=er?"No se pudo conectar. Revisa tu conexión.":"Contraseña incorrecta.";x.hidden=false;return}
  $q("#lgPw").value="";$q("#mLog").hidden=true;LM.onchange&&LM.onchange()};
 
-/* Anotar resultado (solo partidos de Juncal que el Ayuntamiento aún no ha publicado) */
+/* Anotar o corregir resultado de un partido de Juncal. Si el Ayuntamiento ya lo publicó, la corrección (con el acta) se ve en la jornada y en la
+   clasificación mientras el Ayuntamiento siga publicando ese mismo resultado; si lo cambia, vuelve a lo oficial. */
 document.getElementById("app").addEventListener("click",e=>{
- const b=e.target.closest(".edb");if(!b)return;const r=b.parentElement;
- r.innerHTML=`<form class="edf" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%"><span style="flex:1 1 100%;font-weight:600">${esc(b.dataset.l)} - ${esc(b.dataset.v)}</span><input class="g" type="number" min="0" max="99" inputmode="numeric" required value="${esc(b.dataset.a)}" aria-label="Goles local"><b>-</b><input class="g" type="number" min="0" max="99" inputmode="numeric" required value="${esc(b.dataset.b)}" aria-label="Goles visitante"><button type="submit" class="on">Guardar</button>${b.dataset.a!==""?'<button type="button" class="q">Quitar</button>':""}<button type="button" class="c">✕</button><em class="er" style="color:#b91c1c;flex:1 1 100%" hidden></em></form>`;
+ const b=e.target.closest(".edb");if(!b)return;const r=b.parentElement,of=b.dataset.of?b.dataset.of.split(",").map(Number):null,co=b.dataset.co==="1";
+ r.innerHTML=`<form class="edf" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%"><span style="flex:1 1 100%;font-weight:600">${esc(b.dataset.l)} - ${esc(b.dataset.v)}</span>${of?`<span style="flex:1 1 100%;font-size:.88rem;color:#92400e">El Ayuntamiento publicó <b>${of[0]}-${of[1]}</b>. Si el acta dice otra cosa, anótala: se verá en la jornada y en la clasificación hasta que el Ayuntamiento lo corrija.</span>`:""}<input class="g" type="number" min="0" max="99" inputmode="numeric" required value="${esc(b.dataset.a)}" aria-label="Goles local"><b>-</b><input class="g" type="number" min="0" max="99" inputmode="numeric" required value="${esc(b.dataset.b)}" aria-label="Goles visitante"><button type="submit" class="on">Guardar</button>${(co||(!of&&b.dataset.a!==""))?`<button type="button" class="q">${co?"Quitar corrección":"Quitar"}</button>`:""}<button type="button" class="c">✕</button><em class="er" style="color:#b91c1c;flex:1 1 100%" hidden></em></form>`;
  const f=r.querySelector("form"),er=r.querySelector(".er"),ins=f.querySelectorAll("input");ins[0].focus();
- const guardar=async(ga,gb)=>{try{await LM.save(CATL.id,+b.dataset.n,b.dataset.l,b.dataset.v,ga,gb);LM.apply(CATL.id,D.jornadas);render()}
+ const guardar=async(ga,gb)=>{try{
+   if(of&&ga!==null&&ga===of[0]&&gb===of[1]){ga=null;gb=null}   // igual que el oficial: no hay nada que corregir
+   await LM.save(CATL.id,+b.dataset.n,b.dataset.l,b.dataset.v,ga,gb,of);LM.apply(CATL.id,D.jornadas);render()}
   catch(x){er.hidden=false;er.textContent=x.message==="permiso"?"No se pudo guardar: la cuenta no tiene permiso (reglas de Firebase).":x.message==="sesión"?"La sesión ha caducado: vuelve a entrar.":"No se pudo guardar. Revisa la conexión."}};
  f.onsubmit=ev=>{ev.preventDefault();guardar(parseInt(ins[0].value,10),parseInt(ins[1].value,10))};
  const q=f.querySelector(".q");if(q)q.onclick=()=>guardar(null,null);

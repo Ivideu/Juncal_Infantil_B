@@ -1,6 +1,8 @@
 /* Resultados de la competición local anotados a mano por los entrenadores.
    Se guardan en Firebase (nodo local_res/<categoría>/<clave>) y se superponen a los datos del Ayuntamiento:
-   si el Ayuntamiento publica el resultado, manda el oficial. */
+   Si el Ayuntamiento publica el resultado, manda el oficial, salvo una CORRECCIÓN del club hecha con el acta: se guarda junto con el
+   resultado oficial que había en ese momento (of). Mientras el Ayuntamiento siga publicando ese mismo resultado, se muestra el del club
+   (partido y clasificación); en cuanto lo cambie o lo corrija, se ignora la corrección y vuelve todo a lo oficial. */
 (function () {
   const FB = "https://juncal-f0b64-default-rtdb.europe-west1.firebasedatabase.app", KEY = "AIzaSyDXqBUkie30z_Cmyj__ayhzGYyYxZMrB3Q";
   const nrm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -18,11 +20,31 @@
       const m = (LM.data || {})[cat] || {};
       (jornadas || []).forEach(j => (j.partidos || []).forEach(p => {
         if (p.man) { if (p.ig) { p.ga = p.ig[0]; p.gb = p.ig[1]; delete p.ig; } else { delete p.ga; delete p.gb; } delete p.man; }
+        const r = m[LM.key(j.n, p.local, p.visitante)], ok = r && Number.isInteger(r.ga) && Number.isInteger(r.gb);
         if ((p.ga == null && p.gb == null) || p.ini) {   // p.ini: resultado inicial cargado por el club; un resultado manual lo sustituye
-          const r = m[LM.key(j.n, p.local, p.visitante)];
-          if (r && Number.isInteger(r.ga) && Number.isInteger(r.gb)) { if (p.ga != null) p.ig = [p.ga, p.gb]; p.ga = r.ga; p.gb = r.gb; p.man = 1; }
+          if (ok) { if (p.ga != null) p.ig = [p.ga, p.gb]; p.ga = r.ga; p.gb = r.gb; p.man = 1; }
+        } else if (ok && r.of && r.of.a === p.ga && r.of.b === p.gb && (r.ga !== p.ga || r.gb !== p.gb)) {
+          // corrección del club: solo mientras el Ayuntamiento siga publicando el mismo resultado que había al corregir
+          p.ig = [p.ga, p.gb]; p.ga = r.ga; p.gb = r.gb; p.man = 2;
         }
       }));
+    },
+    /* Clasificación con las correcciones del club (p.man === 2): quita el resultado oficial y suma el corregido en las dos filas.
+       Mantiene el orden oficial en los empates a puntos. Devuelve {filas, ajustes}; las filas tocadas llevan aj:true. */
+    clas(D) {
+      const filas = (D.clasificacion || []).map(f => ({ ...f })), ajustes = [];
+      const fila = n => filas.find(f => nrm(f.equipo) === nrm(n));
+      const mov = (f, gf, gc, s) => { f.gf += s * gf; f.gc += s * gc; f.dg = f.gf - f.gc; const r = gf > gc ? "g" : gf < gc ? "p" : "e"; f[r] += s; f.pts += s * (r === "g" ? 3 : r === "e" ? 1 : 0); f.aj = true; };
+      (D.jornadas || []).forEach(j => (j.partidos || []).forEach(p => {
+        if (p.man !== 2 || !p.ig) return;
+        const a = fila(p.local), b = fila(p.visitante); if (!a || !b) return;
+        mov(a, p.ig[0], p.ig[1], -1); mov(b, p.ig[1], p.ig[0], -1); mov(a, p.ga, p.gb, 1); mov(b, p.gb, p.ga, 1);
+        ajustes.push({ j: j.n, local: p.local, visitante: p.visitante, of: p.ig, club: [p.ga, p.gb] });
+      }));
+      if (!ajustes.length) return { filas, ajustes };
+      const ord = filas.map((f, i) => [f, i]).sort((x, y) => y[0].pts - x[0].pts || x[1] - y[1]).map(x => x[0]);
+      ord.forEach((f, i) => { f.pos = i + 1; });
+      return { filas: ord, ajustes };
     },
     canEdit: () => !!LM.email,
     async _signIn(email, pw) {
@@ -52,13 +74,13 @@
        al recargar o cambiar de categoría local mientras la pestaña siga abierta o no se pulse «Salir». No se guarda la contraseña, solo un permiso renovable. */
     async restore() { try { return await LM._refresh(); } catch (e) { return false; } },
     logout() { LM.tok = ""; LM.email = ""; ss.del("lm_mail"); ss.del("lm_rt"); if (LM.onchange) LM.onchange(); },
-    async save(cat, n, l, v, ga, gb) {
+    async save(cat, n, l, v, ga, gb, of) {
       const tok = await LM._token(), k = LM.key(n, l, v), url = `${FB}/local_res/${encodeURIComponent(cat)}/${k}.json?auth=${tok}`;
       const borrar = ga === null || gb === null;
-      const r = await fetch(url, { method: borrar ? "DELETE" : "PUT", body: borrar ? undefined : JSON.stringify({ ga, gb, por: LM.email.split("@")[0], t: new Date().toISOString() }) });
+      const r = await fetch(url, { method: borrar ? "DELETE" : "PUT", body: borrar ? undefined : JSON.stringify({ ga, gb, ...(of ? { of: { a: of[0], b: of[1] } } : {}), por: LM.email.split("@")[0], t: new Date().toISOString() }) });
       if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "permiso" : "red");
       LM.data = LM.data || {}; LM.data[cat] = LM.data[cat] || {};
-      if (borrar) delete LM.data[cat][k]; else LM.data[cat][k] = { ga, gb };
+      if (borrar) delete LM.data[cat][k]; else LM.data[cat][k] = { ga, gb, ...(of ? { of: { a: of[0], b: of[1] } } : {}) };
     },
     login() {
       if (document.getElementById("lmOv")) return;

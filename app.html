@@ -247,19 +247,27 @@ async function webToken(pedir){
   return wTok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
 }
 /* Guarda en la base de datos qué equipos quiere este dispositivo; un paso de las sincronizaciones lo suscribe a los temas */
+let wErr="";
 async function webSync(pedir){
+  wErr="";
   try{
-    const t=await webToken(pedir);if(!t)return false;
+    const t=await webToken(pedir);
+    if(!t){wErr=Notification.permission==="denied"?"bloq":"perm";return false}
     if(LS.get("jb_wpall")==="1"){av=TODOS();LS.set("jb_av",JSON.stringify(av))}
     const r=await fetch(FB+"/webpush/"+encodeURIComponent(t)+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:av.join(","),ts:Date.now()})});
-    if(r.ok)LS.set("jb_wp","1");return r.ok;
-  }catch(e){return false}
+    if(r.ok)LS.set("jb_wp","1");else wErr="db"+r.status;
+    return r.ok;
+  }catch(e){wErr="tok:"+String(e&&e.message||e).slice(0,80);return false}
 }
+const MOTIVO=()=>wErr==="bloq"?"Las notificaciones están bloqueadas para esta web. Toca el candado/ajustes de la barra del navegador → Notificaciones → Permitir, y vuelve a pulsar «Activar avisos».":
+  wErr==="perm"?"No se aceptó el permiso de notificaciones. Pulsa «Activar avisos» y elige Permitir.":
+  wErr.startsWith("db")?"No se pudo registrar este dispositivo en el servidor ("+wErr+"). Inténtalo de nuevo en unos minutos.":
+  "No se pudieron activar los avisos ("+wErr+"). Inténtalo de nuevo.";
 async function activaWeb(){
   if(!LS.get("jb_av")){LS.set("jb_wpall","1");av=TODOS()}
   const ok=await webSync(true);
   if(ok){toast("¡Listo! Recibirás avisos de horarios y resultados. Con 🔔 eliges equipos.");pinta()}
-  else toast(Notification.permission==="denied"?"Las notificaciones están bloqueadas. Permítelas en los ajustes del navegador para esta web.":"No se pudieron activar los avisos. Inténtalo de nuevo.");
+  else toast(MOTIVO());
   avisoWeb();
 }
 let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;avisoWeb()});
@@ -271,6 +279,7 @@ function avisoWeb(){
   else if(Notification.permission==="denied")h="🔕 Las notificaciones están bloqueadas para esta web. Actívalas en los ajustes del navegador para recibir avisos.";
   else if(Notification.permission!=="granted"||!LS.get("jb_wp"))h="<b>🔔 Avisos de partidos</b>: te avisamos cuando haya horario o resultado.<div class='btns' style='margin-top:8px'><button id='bAct' style='background:var(--ye);color:#1b2440;border:0'>Activar avisos</button></div>";
   if(instEv&&!STANDALONE)h+=(h?"<br>":"")+"<div class='btns' style='margin-top:8px'><button id='bInst'>📲 Instalar la app</button></div>";
+  if(wErr&&h&&!(IOS&&!STANDALONE))h="<div style='margin-bottom:6px;color:#b3261e'>⚠️ "+MOTIVO()+"</div>"+h;
   n.hidden=!h;n.innerHTML=h;
   const a=$("#bAct");if(a)a.onclick=activaWeb;
   const i=$("#bInst");if(i)i.onclick=async()=>{try{instEv.prompt();await instEv.userChoice}catch(e){}instEv=null;avisoWeb()};
@@ -279,7 +288,7 @@ async function aviso(id,on){
   const f=FM();
   if(!f){av=on?[...new Set([...av,id])]:av.filter(x=>x!==id);LS.set("jb_av",JSON.stringify(av));LS.set("jb_wpall","0");
     if(!WEBOK()){toast(IOS&&!STANDALONE?"En iPhone, añade la web a la pantalla de inicio para recibir avisos.":"Este navegador no admite avisos.");return true}
-    if(!(await webSync(true))){toast("Tu elección se ha guardado, pero faltan los permisos de notificación.");avisoWeb();return false}
+    if(!(await webSync(true))){toast("Tu elección se ha guardado. "+MOTIVO());$("#sh").classList.remove("on");avisoWeb();scrollTo({top:0,behavior:"smooth"});return false}
     avisoWeb();return true}
   try{
     if(on){

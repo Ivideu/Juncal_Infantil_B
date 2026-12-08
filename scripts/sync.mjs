@@ -196,7 +196,7 @@ async function avisar() {
     const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST",
       headers: { Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
       body: JSON.stringify({ message: { condition: "'juncal' in topics || 'juncal-infantil-b' in topics", notification: { title, body: text },
-        data: { jornada: String(x.jor), rival }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
+        data: { jornada: String(x.jor), rival }, webpush: { notification: { icon: "https://torrejonjuncal.es/Images/icon-192.png" }, fcm_options: { link: "https://torrejonjuncal.es/app.html" } }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
     console.log("Aviso push", r.ok ? "enviado:" : "ERROR " + r.status + " " + await r.text(), title, "|", text);
   } catch (e) { console.error("No se pudo enviar el aviso push:", String(e)); }
 }

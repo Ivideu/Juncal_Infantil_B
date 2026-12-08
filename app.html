@@ -228,10 +228,59 @@ function pinta(){
   const opt=c=>`<label class="opt"><input type="checkbox" data-id="${c[0]}" ${av.includes(c[0])?"checked":""}> ${esc(c[1])}</label>`;
   $("#ops").innerHTML=`<div class="grp">Federados</div>`+CATS.map(opt).join("")+`<div class="grp">Competición local</div>`+LOCAL.map(c=>opt([c[0],c[1]+" · "+c[3]])).join("");
 }
+/* ---- Avisos en la web / PWA (Firebase Cloud Messaging web) ---- */
+const VAPID="BCQJSUE467INsfYx96QusQaW7Js5wgLm1CQJjWu4s01J566H4voT1dM0sot71N2mwoQZZzljfcbA66Xkc-Uawlc";
+const FBCFG={apiKey:"AIzaSyDXqBUkie30z_Cmyj__ayhzGYyYxZMrB3Q",projectId:"juncal-f0b64",messagingSenderId:"511933624372",appId:"1:511933624372:web:9b832e6103f4465e0f5a61"};
+const WEBOK=()=>!FM()&&"Notification"in window&&"serviceWorker"in navigator&&"PushManager"in window&&/^https?:$/.test(location.protocol);
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const STANDALONE=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const jsLoad=u=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+let wTok=null;
+async function webToken(pedir){
+  if(!WEBOK()||Notification.permission==="denied")return null;
+  if(Notification.permission!=="granted"){if(!pedir)return null;if(await Notification.requestPermission()!=="granted")return null}
+  if(!window.firebase||!firebase.messaging){
+    await jsLoad("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+    await jsLoad("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js")}
+  if(!firebase.apps.length)firebase.initializeApp(FBCFG);
+  const reg=await navigator.serviceWorker.register("sw-app.js");await navigator.serviceWorker.ready;
+  return wTok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
+}
+/* Guarda en la base de datos qué equipos quiere este dispositivo; un paso de las sincronizaciones lo suscribe a los temas */
+async function webSync(pedir){
+  try{
+    const t=await webToken(pedir);if(!t)return false;
+    if(LS.get("jb_wpall")==="1"){av=TODOS();LS.set("jb_av",JSON.stringify(av))}
+    const r=await fetch(FB+"/webpush/"+encodeURIComponent(t)+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:av.join(","),ts:Date.now()})});
+    if(r.ok)LS.set("jb_wp","1");return r.ok;
+  }catch(e){return false}
+}
+async function activaWeb(){
+  if(!LS.get("jb_av")){LS.set("jb_wpall","1");av=TODOS()}
+  const ok=await webSync(true);
+  if(ok){toast("¡Listo! Recibirás avisos de horarios y resultados. Con 🔔 eliges equipos.");pinta()}
+  else toast(Notification.permission==="denied"?"Las notificaciones están bloqueadas. Permítelas en los ajustes del navegador para esta web.":"No se pudieron activar los avisos. Inténtalo de nuevo.");
+  avisoWeb();
+}
+let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;avisoWeb()});
+function avisoWeb(){
+  const n=$("#inf");if(FM()){n.hidden=true;return}
+  let h="";
+  if(IOS&&!STANDALONE)h="📲 Para recibir <b>avisos</b> en iPhone: pulsa <b>Compartir</b> <span aria-hidden='true'>⬆️</span> → <b>Añadir a pantalla de inicio</b> y abre la app desde ahí.";
+  else if(!WEBOK())h="Este navegador no admite avisos. Prueba con Chrome o instala la app.";
+  else if(Notification.permission==="denied")h="🔕 Las notificaciones están bloqueadas para esta web. Actívalas en los ajustes del navegador para recibir avisos.";
+  else if(Notification.permission!=="granted"||!LS.get("jb_wp"))h="<b>🔔 Avisos de partidos</b>: te avisamos cuando haya horario o resultado.<div class='btns' style='margin-top:8px'><button id='bAct' style='background:var(--ye);color:#1b2440;border:0'>Activar avisos</button></div>";
+  if(instEv&&!STANDALONE)h+=(h?"<br>":"")+"<div class='btns' style='margin-top:8px'><button id='bInst'>📲 Instalar la app</button></div>";
+  n.hidden=!h;n.innerHTML=h;
+  const a=$("#bAct");if(a)a.onclick=activaWeb;
+  const i=$("#bInst");if(i)i.onclick=async()=>{try{instEv.prompt();await instEv.userChoice}catch(e){}instEv=null;avisoWeb()};
+}
 async function aviso(id,on){
   const f=FM();
-  if(!f){av=on?[...new Set([...av,id])]:av.filter(x=>x!==id);LS.set("jb_av",JSON.stringify(av));
-    toast("Tu elección se ha guardado, pero los avisos solo funcionan en la app de Android.");return true}
+  if(!f){av=on?[...new Set([...av,id])]:av.filter(x=>x!==id);LS.set("jb_av",JSON.stringify(av));LS.set("jb_wpall","0");
+    if(!WEBOK()){toast(IOS&&!STANDALONE?"En iPhone, añade la web a la pantalla de inicio para recibir avisos.":"Este navegador no admite avisos.");return true}
+    if(!(await webSync(true))){toast("Tu elección se ha guardado, pero faltan los permisos de notificación.");avisoWeb();return false}
+    avisoWeb();return true}
   try{
     if(on){
       let p=await f.checkPermissions();
@@ -269,7 +318,7 @@ async function carga(){
   }catch(e){
     try{const c=JSON.parse(LS.get("jb_px")||"null");if(c){px=c.p;$("#upd").textContent="Sin conexión · datos guardados"}else $("#upd").textContent="Sin conexión"}catch(_){$("#upd").textContent="Sin conexión"}
   }
-  if(!FM()){const n=$("#inf");n.hidden=false;n.innerHTML="Estás viendo la web. Los <b>avisos</b> solo llegan si usas la <b>app de Android</b>."}
+  avisoWeb();
   pinta();
 }
 function armaLocal(){
@@ -288,7 +337,7 @@ async function cargaLocal(){
 }
 // Si la app ya tenía avisos elegidos, se reafirman las suscripciones (por si el móvil las perdió al reinstalar)
 (async()=>{const f=FM();if(!f||!av.length)return;try{const p=await f.checkPermissions();if(p.receive==="granted")for(const id of av)await f.subscribeToTopic({topic:"juncal-"+id})}catch(e){}})();
-carga();cargaLocal();
+carga();cargaLocal().then(()=>{if(!FM()&&LS.get("jb_wp"))webSync(false)});
 setInterval(carga,5*60*1000);setInterval(cargaLocal,10*60*1000);
 /* PWA: instalable desde el navegador (en la app nativa de Capacitor no se registra) */
 if("serviceWorker"in navigator&&!window.Capacitor&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw-app.js").catch(()=>{})}

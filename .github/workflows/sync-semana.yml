@@ -37,6 +37,12 @@ jobs:
         with:
           node-version: 20
 
+      - name: Suscribir dispositivos web (PWA) a los avisos
+        continue-on-error: true
+        env:
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+        run: node scripts/webpush-suscribir.mjs
+
       - name: Sincronizar categorías
         id: categorias
         continue-on-error: true

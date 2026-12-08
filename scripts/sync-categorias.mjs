@@ -271,7 +271,7 @@ async function avisar(cat, S, lista) {
       const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST",
         headers: { Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
         body: JSON.stringify({ message: { ...(cat.avisoGeneral ? { condition: `'juncal' in topics || 'juncal-${cat.id}' in topics` } : { topic: "juncal-" + cat.id }), notification: { title, body: text },
-          data: { categoria: cat.id, jornada: String(x.jor) }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
+          data: { categoria: cat.id, jornada: String(x.jor) }, webpush: { notification: { icon: "https://torrejonjuncal.es/Images/icon-192.png" }, fcm_options: { link: "https://torrejonjuncal.es/app.html" } }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
       console.log(`[${cat.id}] aviso push`, r.ok ? "enviado:" : "ERROR " + r.status + " " + await r.text(), title, "|", text);
     }
   } catch (e) { console.error(`[${cat.id}] no se pudo enviar el aviso push:`, String(e)); }

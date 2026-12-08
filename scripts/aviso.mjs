@@ -19,6 +19,6 @@ if (!d.access_token) { console.error("OAuth FCM:", JSON.stringify(d)); process.e
 const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST",
   headers: { Authorization: `Bearer ${d.access_token}`, "Content-Type": "application/json" },
   body: JSON.stringify({ message: { topic: TEMA, notification: { title: TITULO, body: TEXTO || "" },
-    android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
+    webpush: { notification: { icon: "https://torrejonjuncal.es/Images/icon-192.png" }, fcm_options: { link: "https://torrejonjuncal.es/app.html" } }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
 console.log(r.ok ? "Aviso enviado a «" + TEMA + "»:" : "ERROR " + r.status + " " + await r.text(), TITULO, "|", TEXTO);
 if (!r.ok) process.exit(1);

@@ -64,7 +64,7 @@ if (avisos.length) {
         for (const eq of x.eqs) {
           const topic = `juncal-local-${x.cat}-${nrm(eq)}`;
           const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: `Bearer ${o.access_token}`, "Content-Type": "application/json" },
-            body: JSON.stringify({ message: { topic, notification: { title, body: text }, data: { competicion: "local", categoria: x.cat, jornada: String(x.j) }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
+            body: JSON.stringify({ message: { topic, notification: { title, body: text }, data: { competicion: "local", categoria: x.cat, jornada: String(x.j) }, webpush: { notification: { icon: "https://torrejonjuncal.es/Images/icon-192.png" }, fcm_options: { link: "https://torrejonjuncal.es/app.html" } }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
           console.log(res.ok ? "enviado" : "ERROR " + res.status + " " + await res.text(), topic, "|", title, "|", text);
           if (!res.ok) ok = false;
         }

@@ -11,7 +11,7 @@
 <meta property="og:description" content="Prebenjamín en la competición local de fútbol sala de Torrejón de Ardoz: jornadas, resultados, horarios, pabellones y clasificación. Torrejón Juncal, temporada 2026-27.">
 <meta property="og:url" content="https://torrejonjuncal.es/Categorias/Locales/Prebenjamin.html">
 <meta property="og:image" content="https://torrejonjuncal.es/Images/og-juncal.jpg">
-<style>.cbn{margin-top:10px;background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:8px 12px;color:#78350f;display:flex;flex-direction:column;gap:2px;font-size:.95rem}.cbn b{font-weight:800}.cbn span{font-size:1.05rem}.cbn s{opacity:.8;text-decoration-thickness:2px}.cbn small{font-size:.8rem;opacity:.85}.cnt{margin:12px 4px;background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:10px 12px;color:#78350f;font-size:.92rem}#app table{font-size:.84rem}#app th,#app td{padding:9px 5px}#app td:nth-child(2){padding-left:8px}</style>
+<style>.cbn{margin-top:10px;background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:8px 12px;color:#78350f;display:flex;flex-direction:column;gap:2px;font-size:.95rem}.cbn b{font-weight:800}.cbn span{font-size:1.05rem}.cbn small{font-size:.8rem;opacity:.85}.cnt{margin:12px 4px;background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:10px 12px;color:#78350f;font-size:.92rem}#app table{font-size:.84rem}#app th,#app td{padding:9px 5px}#app td:nth-child(2){padding-left:8px}</style>
 <meta property="og:image" content="https://torrejonjuncal.es/Images/og-juncal.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="../../Images/icon-192.png">
 <link rel="apple-touch-icon" href="../../Images/apple-touch-icon.png">
@@ -741,7 +741,7 @@ function card(p,n,i){
  const mid=pl?`${p.ga} - ${p.gb}`:(p.hora||"–:–");
  return`<div class="card ${me?"me":""} ${rc}" style="--i:${Math.min(i,12)}"><div class="top"><span>${me?`<b>Jornada ${n}</b> · <span class="dt">${fmt(p.fecha)}${p.hora?" · "+esc(p.hora)+" h":""}</span>`:fmt(p.fecha)+(p.hora?" · "+esc(p.hora)+" h":"")}</span>${pill}</div>`+
  `<div class="mt"><div class="tm">${bd(p.local)}${esc(p.local)}</div><div class="sc ${pl?"":"t"}">${mid}</div><div class="tm r">${bd(p.visitante)}${esc(p.visitante)}</div></div>`+
- `${p.man===2?`<div class="cbn"><b>⚠️ Resultado corregido con el acta del club</b><span>Ayuntamiento publicó: <s>${p.ig[0]} - ${p.ig[1]}</s> &nbsp;→&nbsp; Acta: <b>${p.ga} - ${p.gb}</b></span><small>Se retira sola cuando el Ayuntamiento cambie su resultado.</small></div>`:""}<div class="meta">${p.campo?`<span>📍 <a target="_blank" rel="noopener" href="${campoUrl(p.campo)}">${esc(campoTxt(p.campo))}</a></span>`:""}${!p.hora&&!pl?"<span>⏳ Hora por confirmar</span>":""}${p.man===2?"":p.man?`<span title="Resultado anotado por el club; se sustituye por el oficial cuando el Ayuntamiento lo publique">✍️ Anotado por el club</span>`:""}</div>`+
+ `${p.man===2?`<div class="cbn"><b>⚠️ Resultado corregido con el acta del club</b><span>Ayuntamiento publicó: <b>${p.ig[0]} - ${p.ig[1]}</b> &nbsp;→&nbsp; Acta: <b>${p.ga} - ${p.gb}</b></span><small>Se retira sola cuando el Ayuntamiento cambie su resultado.</small></div>`:""}<div class="meta">${p.campo?`<span>📍 <a target="_blank" rel="noopener" href="${campoUrl(p.campo)}">${esc(campoTxt(p.campo))}</a></span>`:""}${!p.hora&&!pl?"<span>⏳ Hora por confirmar</span>":""}${p.man===2?"":p.man?`<span title="Resultado anotado por el club; se sustituye por el oficial cuando el Ayuntamiento lo publique">✍️ Anotado por el club</span>`:""}</div>`+
  `${editor(p,n)}</div>`}
 
 function descanso(j){
@@ -764,7 +764,7 @@ function vistaCla(){
  if(!C.length)return`<div class="empty">La clasificación todavía no está publicada para esta categoría.</div>`;
  const R=window.LM&&LM.clas?LM.clas(D):{filas:C,ajustes:[]};
  return`<table><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>${R.filas.map(f=>`<tr class="${esJuncal(f.equipo)?"me":""}"><td>${f.pos}</td><td>${esc(f.equipo)}${f.aj?" *":""}</td><td>${f.pj}</td><td>${f.g}</td><td>${f.e}</td><td>${f.p}</td><td>${f.gf}</td><td>${f.gc}</td><td>${f.dg>0?"+":""}${f.dg}</td><td><b>${f.pts}</b></td></tr>`).join("")}</table>`+
- (R.ajustes.length?`<div class="cnt"><b>⚠️ Clasificación ajustada por el club con el acta</b><br>${R.ajustes.map(a=>`Jornada ${a.j}: ${esc(a.local)} ${a.club[0]}-${a.club[1]} ${esc(a.visitante)} · el Ayuntamiento publicó <s>${a.of[0]}-${a.of[1]}</s>`).join("<br>")}<br><small>Las filas con * están ajustadas. Se corrige sola cuando el Ayuntamiento cambie ese resultado.</small></div>`:"")}
+ (R.ajustes.length?`<div class="cnt"><b>⚠️ Clasificación ajustada por el club con el acta</b><br>${R.ajustes.map(a=>`Jornada ${a.j}: ${esc(a.local)} ${a.club[0]}-${a.club[1]} ${esc(a.visitante)} · el Ayuntamiento publicó <b>${a.of[0]}-${a.of[1]}</b>`).join("<br>")}<br><small>Las filas con * están ajustadas. Se corrige sola cuando el Ayuntamiento cambie ese resultado.</small></div>`:"")}
 
 function setTb(){const tb=document.getElementById("topbar"),sp=document.getElementById("tbsp");if(tb&&sp&&tb.offsetHeight>0)sp.style.height=(tb.offsetHeight+4)+"px"}
 function render(){

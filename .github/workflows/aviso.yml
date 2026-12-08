@@ -12,6 +12,10 @@ on:
         description: "juncal = todas las familias · pruebas = solo dispositivos del entrenador"
         required: false
         default: "pruebas"
+      cat:
+        description: "Id de la categoría (ej. cadete-a). Con tema juncal, llega a quien tenga ese equipo activado"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -28,3 +32,4 @@ jobs:
           TITULO: ${{ inputs.titulo }}
           TEXTO: ${{ inputs.texto }}
           TEMA: ${{ inputs.tema }}
+          CAT: ${{ inputs.cat }}

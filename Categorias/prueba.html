@@ -1012,7 +1012,7 @@ async function avisoPush(j,h,a){
   const u=GH_USER,r=GH_REPO;
   let tk="";try{tk=localStorage.getItem("ghtk")||""}catch(e){}
   if(!tk){tk=(prompt("Para enviar los avisos de descanso y final, pega tu token de GitHub (solo se guarda en este dispositivo):")||"").trim();if(!tk){setSt("⚠ Aviso no enviado: falta el token de GitHub");return}}
-  const x=await fetch(`https://api.github.com/repos/${u}/${r}/actions/workflows/aviso.yml/dispatches`,{method:"POST",headers:{Authorization:"Bearer "+tk,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({ref:"main",inputs:{titulo,texto:sc,tema}})});
+  const x=await fetch(`https://api.github.com/repos/${u}/${r}/actions/workflows/aviso.yml/dispatches`,{method:"POST",headers:{Authorization:"Bearer "+tk,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({ref:"main",inputs:{titulo,texto:sc,tema,cat:(typeof CATK=="string"?CATK:"")}})});
   if(x.status===204){try{localStorage.setItem("ghtk",tk)}catch(e){}setSt("✓ Aviso enviado: "+titulo);setTimeout(()=>setSt(""),15000)}
   else{if([401,403,404].includes(x.status)){try{localStorage.removeItem("ghtk")}catch(e){}}setSt("⚠ Aviso no enviado (GitHub "+x.status+")")}
  }catch(e){setSt("⚠ Aviso no enviado")}}

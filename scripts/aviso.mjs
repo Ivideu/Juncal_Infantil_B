@@ -2,6 +2,7 @@
 // Lo lanza el workflow aviso.yml cuando pulsas "Fin 1ª parte" o "Final" en el directo.
 const { FCM_SERVICE_ACCOUNT, TITULO, TEXTO } = process.env;
 const TEMA = ["juncal", "pruebas"].includes(process.env.TEMA) ? process.env.TEMA : "juncal";   // "pruebas" = solo dispositivos del entrenador
+const CAT = /^[a-z0-9-]{1,40}$/.test(process.env.CAT || "") ? process.env.CAT : "";   // categoría: llega a «juncal» (apps antiguas) y a quien tenga «juncal-<cat>» activado
 if (!FCM_SERVICE_ACCOUNT || !TITULO) { console.error("Falta FCM_SERVICE_ACCOUNT o TITULO"); process.exit(1); }
 const b64u = b => Buffer.from(b).toString("base64url");
 const { createSign } = await import("node:crypto");
@@ -18,7 +19,7 @@ const d = await o.json();
 if (!d.access_token) { console.error("OAuth FCM:", JSON.stringify(d)); process.exit(1); }
 const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST",
   headers: { Authorization: `Bearer ${d.access_token}`, "Content-Type": "application/json" },
-  body: JSON.stringify({ message: { topic: TEMA, notification: { title: TITULO, body: TEXTO || "" },
+  body: JSON.stringify({ message: { ...(TEMA === "juncal" && CAT ? { condition: `'juncal' in topics || 'juncal-${CAT}' in topics` } : { topic: TEMA }), notification: { title: TITULO, body: TEXTO || "" },
     webpush: { notification: { icon: "https://torrejonjuncal.es/Images/icon-192.png" }, fcm_options: { link: "https://torrejonjuncal.es/app.html" } }, android: { priority: "HIGH", notification: { channel_id: "default" } } } }) });
 console.log(r.ok ? "Aviso enviado a «" + TEMA + "»:" : "ERROR " + r.status + " " + await r.text(), TITULO, "|", TEXTO);
 if (!r.ok) process.exit(1);

@@ -306,11 +306,11 @@ $("#bNing").onclick=()=>cambiar(TODOS(),false);
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;tab=b.dataset.t;LS.set("jb_tab",tab);pinta();scrollTo({top:0})});
 
 /* Ninguna petición se queda colgada: a los 12 s se da por fallida y se usan los datos guardados */
-const TO=()=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(12000):undefined;
+const TO=()=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(7000):undefined;
 async function carga(){
   let d=null;
   try{
-    const r=await fetch(FB+"/juncal.json",{cache:"no-store",signal:TO()});
+    const r=await fetch(FB+"/juncal.json",{cache:"no-store",signal:TO()}).catch(()=>fetch(FB+"/juncal.json",{cache:"no-store",signal:TO()}));
     if(!r.ok)throw 0;
     let raw=await r.json();d=typeof raw==="string"?JSON.parse(raw):(raw||{});
     const px0=d.px||{};LS.set("jb_px",JSON.stringify({a:px0.actualizado||"",p:px0.partidos||[]}));
@@ -337,6 +337,10 @@ async function cargaLocal(){
 }
 // Si la app ya tenía avisos elegidos, se reafirman las suscripciones (por si el móvil las perdió al reinstalar)
 (async()=>{const f=FM();if(!f||!av.length)return;try{const p=await f.checkPermissions();if(p.receive==="granted")for(const id of av)await f.subscribeToTopic({topic:"juncal-"+id})}catch(e){}})();
+/* Pintado inmediato con los datos guardados (no se espera a la red); después se actualiza */
+try{const c=JSON.parse(LS.get("jb_px")||"null");if(c){px=c.p||[]}}catch(e){}
+LCATS.forEach(c=>{try{const x=JSON.parse(LS.get("jb_loc_"+c[0])||"null");if(x)LD[c[0]]=x}catch(e){}});
+armaLocal();pinta();
 carga();cargaLocal().then(()=>{if(!FM()&&LS.get("jb_wp"))webSync(false)});
 setInterval(carga,5*60*1000);setInterval(cargaLocal,10*60*1000);
 /* PWA: instalable desde el navegador (en la app nativa de Capacitor no se registra) */

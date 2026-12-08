@@ -4,7 +4,7 @@
 Reutiliza el aspecto de las páginas de federados (cabecera, CSS, tarjetas, tabla, menú de categorías, acceso de
 entrenadores) tomándolo de Categorias/InfantilA.html, pero con los datos de datos-local/<id>.json (Ayuntamiento)
 y los resultados anotados por los entrenadores (local_res, scripts/local-manual.js).
-Solo tiene Jornadas, Clasificación y Entrenadores. De momento nada enlaza a estas páginas y llevan noindex.
+Solo tiene Jornadas, Clasificación y Entrenadores. Están enlazadas desde local.html, app.html y la página de la escuela, y en el sitemap.
 
 Uso:  python3 scripts/generar_locales.py
 """
@@ -174,7 +174,11 @@ for cid, fichero, nombre in CATS:
     head = list(cab)
     # <title> y robots justo tras el charset (no se indexan por ahora)
     k = next(i for i, x in enumerate(head) if 'name="viewport"' in x)
-    head[k + 1:k + 1] = ["<title>%s</title>" % titulo, '<meta name="robots" content="noindex,nofollow">', "<style>#app table{font-size:.84rem}#app th,#app td{padding:9px 5px}#app td:nth-child(2){padding-left:8px}</style>"]
+    url = "https://torrejonjuncal.es/Categorias/Locales/%s.html" % fichero
+    desc = "%s en la competición local de fútbol sala de Torrejón de Ardoz: jornadas, resultados, horarios, pabellones y clasificación. Torrejón Juncal, temporada 2026-27." % nombre
+    head[k + 1:k + 1] = ["<title>%s</title>" % titulo, '<meta name="description" content="%s">' % desc, '<link rel="canonical" href="%s">' % url,
+                         '<meta property="og:title" content="%s">' % titulo, '<meta property="og:description" content="%s">' % desc, '<meta property="og:url" content="%s">' % url,
+                         '<meta property="og:image" content="https://torrejonjuncal.es/Images/og-juncal.jpg">', "<style>#app table{font-size:.84rem}#app th,#app td{padding:9px 5px}#app td:nth-child(2){padding-left:8px}</style>"]
     topbar = ('<div id="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n<div id="topbar">\n <div class="dock">\n'
               '  <div id="tt" class="brand" aria-label="Torrejón Juncal %s local. Pulsa para cambiar de categoría">\n'
               '   <img class="logo" src="../../Images/escudo.png" alt="Torrejón Juncal">\n'

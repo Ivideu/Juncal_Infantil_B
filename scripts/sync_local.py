@@ -3,7 +3,7 @@
 
 Fuente: https://deportes.ayto-torrejon.es/campeonatos-locales  (PDF del Ayuntamiento, se renuevan cada semana)
 Salida:
-  datos-local/<id>.json        una por categoría (lo lee local-categoria.html)
+  datos-local/<id>.json        una por categoría (lo leen Categorias/Locales/*.html)
   datos-local/index.json       resumen de todas las categorías (lo lee local.html)
   datos-local/raw/<id>-*.txt   texto en bruto de cada PDF, para depurar si algo no se lee bien
 

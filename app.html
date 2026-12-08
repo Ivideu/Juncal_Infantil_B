@@ -203,7 +203,7 @@ function cardL(c){
   }
   return `<section class="card loc2"><div class="ch"><h2>${esc(nombre)}<small>${esc(eq)} · Competición local</small></h2>
    <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)} local, ${esc(eq)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${body}
-   <div class="row"><a class="p" href="local-categoria.html?c=${cat}">Jornadas y clasificación</a></div></section>`;
+   <div class="row"><a class="p" href="Categorias/Locales/${cat.charAt(0).toUpperCase()+cat.slice(1)}.html">Jornadas y clasificación</a></div></section>`;
 }
 function card(c){
   const [id,nombre,file]=c,p=px.find(x=>x.id===id),on=av.includes(id);

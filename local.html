@@ -203,7 +203,7 @@ function pintar(idx) {
   $("#catGrid").innerHTML = GRUPOS.map(g => `<h3 class="grp">${g.t}</h3><div class="cats ${g.cls}">${g.c.map(([id, nombre]) => {
     const d = idx[id];
     const info = g.t + (d && d.equipos ? ` · ${d.equipos} equipos` : "") + (d && d.juncal ? " · Juncal" : "");
-    return `<a class="cat" data-l="" style="--i:${i++}" href="local-categoria.html?c=${esc(id)}" aria-label="${esc(nombre)}"><span class="age">${esc(info)}</span><h3>${esc(nombre)}</h3><span class="go" aria-hidden="true">→</span></a>`;
+    return `<a class="cat" data-l="" style="--i:${i++}" href="Categorias/Locales/${esc(id.charAt(0).toUpperCase()+id.slice(1))}.html" aria-label="${esc(nombre)}"><span class="age">${esc(info)}</span><h3>${esc(nombre)}</h3><span class="go" aria-hidden="true">→</span></a>`;
   }).join("")}</div>`).join("");
 }
 pintar({});

@@ -238,6 +238,7 @@ const jsLoad=u=>new Promise((ok,ko)=>{const s=document.createElement("script");s
 let wTok=null;
 async function webToken(pedir){
   if(!WEBOK()||Notification.permission==="denied")return null;
+  if(wTok&&Notification.permission==="granted")return wTok;
   if(Notification.permission!=="granted"){if(!pedir)return null;if(await Notification.requestPermission()!=="granted")return null}
   if(!window.firebase||!firebase.messaging){
     await jsLoad("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
@@ -247,8 +248,14 @@ async function webToken(pedir){
   return wTok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
 }
 /* Guarda en la base de datos qué equipos quiere este dispositivo; un paso de las sincronizaciones lo suscribe a los temas */
-let wErr="";
-async function webSync(pedir){
+let wErr="",wBusy=null,wDirty=false;
+/* Una sola sincronización a la vez: si se tocan varias campanas seguidas, se agrupan en una */
+function webSync(pedir){
+  if(wBusy){wDirty=true;return wBusy}
+  wBusy=(async()=>{let ok;do{wDirty=false;ok=await webSync1(pedir)}while(wDirty);return ok})().finally(()=>{wBusy=null});
+  return wBusy;
+}
+async function webSync1(pedir){
   wErr="";
   try{
     const t=await webToken(pedir);

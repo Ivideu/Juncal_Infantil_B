@@ -1,0 +1,112 @@
+{
+  "rules": {
+    "juncal": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.email == 'ivanblasco81@hotmail.com')"
+    },
+    "cat-aficionado-a": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-aficionado-a@torrejonjuncal.es'"
+    },
+    "cat-aficionado-b": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-aficionado-b@torrejonjuncal.es'"
+    },
+    "cat-juvenil-a": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-juvenil-a@torrejonjuncal.es'"
+    },
+    "cat-juvenil-b": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-juvenil-b@torrejonjuncal.es'"
+    },
+    "cat-cadete-a": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-cadete-a@torrejonjuncal.es'"
+    },
+    "cat-cadete-b": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-cadete-b@torrejonjuncal.es'"
+    },
+    "cat-infantil-a": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-infantil-a@torrejonjuncal.es'"
+    },
+    "cat-alevin-a": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-alevin-a@torrejonjuncal.es'"
+    },
+    "cat-alevin-b": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'cat-alevin-b@torrejonjuncal.es'"
+    },
+    "pizarra": {
+      ".read": true,
+      "$cat": {
+        ".write": "auth != null && auth.token.email == $cat + '@torrejonjuncal.es'"
+      }
+    },
+    "equipos": {
+      "$eq": {
+        ".read": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')",
+        ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
+      }
+    },
+    "entrenos": {
+      "$eq": {
+        ".read": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')",
+        ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
+      }
+    },
+    "convocatoria": {
+      ".read": true,
+      "$eq": {
+        ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
+      }
+    },
+    "estadisticas": {
+      ".read": true,
+      "$eq": {
+        ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
+      }
+    },
+    "pizarra_cola": {
+      "$eq": {
+        ".read": "auth != null && (auth.token.email == 'publicador@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')",
+        ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'publicador@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')",
+        "$k": {
+          ".read": true,
+          ".validate": "newData.hasChildren(['titulo','ext','video']) && newData.child('video').val().length < 11000000"
+        }
+      }
+    },
+    "pizarra_meta": {
+      "$eq": {
+        ".read": true,
+        ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'publicador@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
+      }
+    },
+    "pizarra_borrar": {
+      "$eq": {
+        ".read": true,
+        ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'publicador@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
+      }
+    },
+    "webpush": {
+      ".read": false,
+      "$tok": {
+        ".write": true,
+        ".validate": "!newData.exists() || (newData.hasChildren(['t','ts']) && newData.child('t').isString() && newData.child('t').val().length < 1500 && newData.child('ts').isNumber())"
+      }
+    },
+    "local_res": {
+      ".read": true,
+      "$cat": {
+        "$k": {
+          ".write": "auth != null && (auth.token.email.matches(/.*@torrejonjuncal\\.es$/) || auth.token.email == 'ivanblasco81@hotmail.com')",
+          ".validate": "newData.hasChildren(['ga','gb']) && newData.child('ga').isNumber() && newData.child('gb').isNumber() && newData.child('ga').val() >= 0 && newData.child('ga').val() <= 99 && newData.child('gb').val() >= 0 && newData.child('gb').val() <= 99"
+        }
+      }
+    }
+  }
+}

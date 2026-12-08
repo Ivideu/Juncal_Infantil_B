@@ -6,39 +6,39 @@
     },
     "cat-aficionado-a": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-aficionado-a@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'aficionado-a@torrejonjuncal.es' || auth.token.email == 'cat-aficionado-a@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-aficionado-b": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-aficionado-b@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'aficionado-b@torrejonjuncal.es' || auth.token.email == 'cat-aficionado-b@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-juvenil-a": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-juvenil-a@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'juvenil-a@torrejonjuncal.es' || auth.token.email == 'cat-juvenil-a@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-juvenil-b": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-juvenil-b@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'juvenil-b@torrejonjuncal.es' || auth.token.email == 'cat-juvenil-b@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-cadete-a": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-cadete-a@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'cadete-a@torrejonjuncal.es' || auth.token.email == 'cat-cadete-a@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-cadete-b": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-cadete-b@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'cadete-b@torrejonjuncal.es' || auth.token.email == 'cat-cadete-b@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-infantil-a": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-infantil-a@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'infantil-a@torrejonjuncal.es' || auth.token.email == 'cat-infantil-a@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-alevin-a": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-alevin-a@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'alevin-a@torrejonjuncal.es' || auth.token.email == 'cat-alevin-a@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-alevin-b": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'cat-alevin-b@torrejonjuncal.es'"
+      ".write": "auth != null && (auth.token.email == 'alevin-b@torrejonjuncal.es' || auth.token.email == 'cat-alevin-b@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "pizarra": {
       ".read": true,

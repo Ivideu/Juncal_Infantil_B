@@ -2,7 +2,7 @@
   "rules": {
     "juncal": {
       ".read": true,
-      ".write": "auth != null && (auth.token.email == 'ivanblasco81@hotmail.com')"
+      ".write": "auth != null && (auth.token.email == 'infantil-b@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
     },
     "cat-aficionado-a": {
       ".read": true,

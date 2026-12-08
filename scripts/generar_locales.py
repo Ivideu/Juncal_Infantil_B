@@ -165,7 +165,8 @@ PIE_MENU = menu
 # menú de categorías: solo las 5 páginas locales y «Ir al inicio» a la portada
 L_LIST = "[" + ",".join('["%s","%s"]' % (f, n) for _, f, n in CATS) + "]"
 PIE_MENU = re.sub(r"const L=\[.*?\];", "const L=" + L_LIST + ";", PIE_MENU, count=1, flags=re.S)
-PIE_MENU = PIE_MENU.replace("volverTop()", 'location.href="../../index.html"')
+ESMOVIL = 'const esMovil=()=>{try{const u=navigator.userAgentData;if(u&&typeof u.mobile==="boolean")return u.mobile}catch(e){}return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)};\n'
+PIE_MENU = ESMOVIL + PIE_MENU.replace("volverTop()", 'location.href=(esMovil()||localStorage.getItem("jb_app")==="1")?"../../app.html":"../../index.html"')
 PIE_MENU = PIE_MENU.replace('"Cambiar de categoría"', '"Cambiar de categoría local"')
 
 SALIDA.mkdir(parents=True, exist_ok=True)

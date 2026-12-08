@@ -814,6 +814,7 @@ fetch("../../datos-local/"+CATL.id+".json",{cache:"no-cache"}).then(r=>{if(!r.ok
  try{LM.onchange=()=>render();LM.load().then(()=>{LM.apply(CATL.id,D.jornadas);render()}).catch(()=>{});LM.restore().then(()=>render()).catch(()=>{})}catch(e){}
 }).catch(()=>{MSG="Los datos de esta categoría todavía no se han cargado.";render()});
 
+const esMovil=()=>{try{const u=navigator.userAgentData;if(u&&typeof u.mobile==="boolean")return u.mobile}catch(e){}return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)};
 (function(){const tt=document.getElementById("tt");if(!tt)return;
  const L=[["Cadete","Cadete"],["Infantil","Infantil"],["Alevin","Alevín"],["Benjamin","Benjamín"],["Prebenjamin","Prebenjamín"]];
  const cur=decodeURIComponent((location.pathname.split("/").pop()||"")).replace(/\.html$/i,"");
@@ -827,7 +828,7 @@ fetch("../../datos-local/"+CATL.id+".json",{cache:"no-cache"}).then(r=>{if(!r.ok
  m.innerHTML='<button type="button" class="cm-home" role="menuitem"><span aria-hidden="true" style="font-size:1.25em">🏠</span> Ir al inicio <span aria-hidden="true">›</span></button><div class="cm-g">'+L.map(([f,n])=>'<a role="menuitem" href="./'+f+'.html"'+(f===cur?' class="on" aria-current="page"':'')+'>'+n+'</a>').join("")+'</div>';
  document.body.appendChild(m);
  tt.setAttribute("role","button");tt.tabIndex=0;tt.setAttribute("aria-haspopup","menu");tt.setAttribute("aria-expanded","false");tt.setAttribute("aria-label","Cambiar de categoría local");tt.title="Cambiar de categoría local";
- m.querySelector(".cm-home").onclick=()=>{m.hidden=true;location.href="../../index.html"};
+ m.querySelector(".cm-home").onclick=()=>{m.hidden=true;location.href=(esMovil()||localStorage.getItem("jb_app")==="1")?"../../app.html":"../../index.html"};
  const close=()=>{m.hidden=true;tt.setAttribute("aria-expanded","false")};
  const open=()=>{m.hidden=false;const r=tt.getBoundingClientRect();m.style.top=Math.max(8,r.bottom+8)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left+r.width/2-m.offsetWidth/2))+"px";tt.setAttribute("aria-expanded","true");const a=m.querySelector("a.on")||m.querySelector(".cm-g a");if(a)a.focus({preventScroll:true})};
  tt.onclick=e=>{e.stopPropagation();m.hidden?open():close()};

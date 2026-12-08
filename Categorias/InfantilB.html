@@ -1684,7 +1684,9 @@ if(API||FB)document.querySelector("#adm .on").remove();
  ap()})();
 /* Volver a la página anterior (si se abrió esta página directamente, va al inicio) */
 /* Volver al inicio: en la app Android va a app.html y en la web a index.html */
-const enApp=()=>{try{return !!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.Plugins&&Capacitor.Plugins.FirebaseMessaging)))||localStorage.getItem("jb_app")==="1"}catch(e){return false}};
+/* Móvil (aunque sea navegador o app instalada) → app.html; ordenador o «modo escritorio» del móvil → index.html */
+const esMovil=()=>{try{const u=navigator.userAgentData;if(u&&typeof u.mobile==="boolean")return u.mobile}catch(e){}return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)};
+const enApp=()=>{try{return !!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.Plugins&&Capacitor.Plugins.FirebaseMessaging)))||localStorage.getItem("jb_app")==="1"||esMovil()}catch(e){return false}};
 function volver(){location.href=enApp()?"../app.html":"../index.html"}
 function volverTop(){if(E())setEdit(false);volver()}
 render();setInterval(tick,1000);

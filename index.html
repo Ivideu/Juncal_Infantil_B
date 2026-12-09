@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Visitantes con móvil → app.html (la app del club). Nunca para buscadores/robots (siguen viendo esta página, que es la canónica),
+   ni cuando se llega desde otra página del propio sitio (p. ej. «Visita la web del club» en la app), ni con ?web. Sin historial extra. */
+(function(){try{
+ var ua=navigator.userAgent||"";
+ if(/bot|crawl|spider|slurp|bing|google|yandex|baidu|duckduck|facebookexternalhit|whatsapp|telegram|preview|lighthouse|pagespeed|headless/i.test(ua))return;
+ if(!/Android.+Mobile|iPhone|iPod/i.test(ua))return;
+ if(/[?&]web\b/.test(location.search))return;
+ if(sessionStorage.getItem("jb_web"))return;
+ var r=document.referrer;if(r&&r.indexOf(location.origin)===0){sessionStorage.setItem("jb_web","1");return}
+ location.replace("app.html");
+}catch(e){}})();
+</script>
 <link rel="icon" href="./Images/escudo.png">
 <title>Torrejón Juncal - Escuela de Fútbol Sala en Torrejón de Ardoz</title>
 <meta name="description" content="Escuela de fútbol sala en Torrejón de Ardoz desde 2005. Equipos de prebenjamín a aficionado, ligas local y federada, partidos, resultados y clasificaciones. Apúntate.">

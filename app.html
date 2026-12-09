@@ -33,6 +33,18 @@ main{max-width:720px;margin:auto;padding:14px 16px}
 .note{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.92rem;color:var(--mu)}
 .note b{color:var(--tx)}
 .card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 8px rgba(8,18,53,.22)}
+.card{padding:0;overflow:hidden;position:relative}
+.hd{position:relative;padding:14px 14px 30px}
+.hd>*{position:relative;z-index:1}
+.hd::after{content:"";position:absolute;right:0;top:0;bottom:0;width:48%;background:url(Images/lobo-card.webp) right center/auto 100% no-repeat;opacity:.17;z-index:0;pointer-events:none}
+.bd{padding:0 14px}
+.card .row{margin:12px 14px 14px}
+.fed .hd{background:linear-gradient(180deg,#0a1f55 0%,#1b46c4 76%,#fff 100%);color:#fff}
+.fed .hd .ch h2,.fed .hd .vs .cn,.fed .hd .mid,.fed .hd .mid.sc{color:#fff}
+.fed .hd .ch h2 small{color:rgba(255,255,255,.8)}
+.loc2 .hd{background:linear-gradient(180deg,#ffd23f 0%,#ffe98f 62%,#fff 100%)}
+.loc2 .hd::after{opacity:.12}
+.card>.empty,.card>.rest2{padding:0 14px}
 .ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .ch h2{font-size:1.35rem;flex:1;line-height:1.1}
 .ch h2 small{display:block;font:500 .78rem Barlow,sans-serif;color:var(--mu);letter-spacing:0}
@@ -59,7 +71,7 @@ main{max-width:720px;margin:auto;padding:14px 16px}
 .tabs button{flex:1;background:transparent;color:var(--mu);padding:9px 8px;font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;letter-spacing:.03em}
 .tabs button.on{background:var(--nv);color:#fff}
 .tabs button .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--ye);color:#1b2440;font:800 .75rem Barlow,sans-serif}
-.card.loc2{border-left:6px solid var(--ye)}
+.card.loc2{border-color:#e9c43a}
 .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;font-size:.74rem;background:var(--ye);color:#1b2440;margin-left:6px;vertical-align:middle}
 .pend{text-align:center;margin-top:10px;background:#fff7d6;border:1px dashed #e0b400;border-radius:12px;padding:8px 10px;font-weight:600;color:#6b5600}
 .pend small{display:block;font-weight:500;opacity:.85}
@@ -183,7 +195,7 @@ const midR=(gl,gv)=>`<div class="mid sc">${gl} - ${gv}</div>`;
 const pillR=(mio,rv)=>{const k=mio>rv?"w":mio<rv?"l":"d";return `<div class="when"><span class="pill ${k}" style="font-size:.95rem;padding:3px 14px">${k==="w"?"Victoria":k==="l"?"Derrota":"Empate"} · Finalizado</span></div>`};
 function cardL(c){
   const [id,nombre,cat,eq]=c,on=av.includes(id),js=jornadasL(cat),EQ=n=>n===eq;
-  let body="";
+  let body="",vs="";
   if(!js)body=`<p class="empty">Cargando…</p>`;
   else{
     const hoy=hoyISO();
@@ -195,28 +207,28 @@ function cardL(c){
       body=`<div class="rest2"><span>😴</span>${esc(eq)} descansa en la jornada ${desc.n}<div class="loc">${esc(fecha(desc.partidos.find(p=>p.fecha).fecha,""))}</div></div>`;
     else if(prox){
       const lleno=prox.hora&&prox.campo,fin=prox.ga!=null&&prox.gb!=null;
-      body=`<div class="vs"><div>${escL(prox.local)}<div class="cn">${esc(prox.local)}</div></div>${fin?midR(prox.ga,prox.gb):'<div class="mid">VS</div>'}<div>${escL(prox.visitante)}<div class="cn">${esc(prox.visitante)}</div></div></div>
-      ${fin?pillR(EQ(prox.local)?prox.ga:prox.gb,EQ(prox.local)?prox.gb:prox.ga):""}<div class="when"><span>${esc(fecha(prox.fecha,prox.hora))}</span></div>
+      vs=`<div class="vs"><div>${escL(prox.local)}<div class="cn">${esc(prox.local)}</div></div>${fin?midR(prox.ga,prox.gb):'<div class="mid">VS</div>'}<div>${escL(prox.visitante)}<div class="cn">${esc(prox.visitante)}</div></div></div>`;
+      body=`${fin?pillR(EQ(prox.local)?prox.ga:prox.gb,EQ(prox.local)?prox.gb:prox.ga):""}<div class="when"><span>${esc(fecha(prox.fecha,prox.hora))}</span></div>
       <div class="loc">Jornada ${prox.n}${prox.campo?` · <a href="${campoUrl(prox.campo)}" target="_blank" rel="noopener">📍 ${esc(campoTxt(prox.campo))}</a>`:""}</div>`
       +(lleno||fin?"":`<div class="pend">⏳ Pendiente de ${!prox.hora&&!prox.campo?"hora y pabellón":!prox.hora?"hora":"pabellón"}<small>Te avisaremos en cuanto el Ayuntamiento lo publique</small></div>`);
     }else body=`<p class="empty">Sin próximos partidos por ahora</p>`;
   }
-  return `<section class="card loc2"><div class="ch"><h2>${esc(nombre)}<small>${esc(eq)} · Competición local</small></h2>
-   <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)} local, ${esc(eq)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${body}
+  return `<section class="card loc2"><div class="hd"><div class="ch"><h2>${esc(nombre)}<small>${esc(eq)} · Competición local</small></h2>
+   <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)} local, ${esc(eq)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${vs}</div><div class="bd">${body}</div>
    <div class="row"><a class="p" href="Categorias/Locales/${cat.charAt(0).toUpperCase()+cat.slice(1)}.html">Jornadas y clasificación</a></div></section>`;
 }
 function card(c){
   const [id,nombre,file]=c,p=px.find(x=>x.id===id),on=av.includes(id);
-  let body;
+  let body,vs="";
   if(!p)body=`<p class="empty">Sin próximos partidos por ahora</p>`;
   else{
     const own=p.casa?"L":"V";
-    body=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div>${p.resultado?midR(p.resultado.gl,p.resultado.gv):'<div class="mid">VS</div>'}<div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>
-    ${p.resultado?pillR(p.casa?p.resultado.gl:p.resultado.gv,p.casa?p.resultado.gv:p.resultado.gl):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
+    vs=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div>${p.resultado?midR(p.resultado.gl,p.resultado.gv):'<div class="mid">VS</div>'}<div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>`;
+    body=`${p.resultado?pillR(p.casa?p.resultado.gl:p.resultado.gv,p.casa?p.resultado.gv:p.resultado.gl):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
     <div class="loc">Jornada ${p.jornada} · ${p.casa?"Juegas en casa":"Juegas fuera"}${p.campo?` · <a href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(p.campo)}</a>`:""}</div>`;
   }
-  return `<section class="card"><div class="ch"><h2>${esc(nombre)}<small>${p?esc(p.liga||""):"Escuela Torrejón Juncal"}</small></h2>
-   <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${body}
+  return `<section class="card fed"><div class="hd"><div class="ch"><h2>${esc(nombre)}<small>${p?esc(p.liga||""):"Escuela Torrejón Juncal"}</small></h2>
+   <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${vs}</div><div class="bd">${body}</div>
    <div class="row"><a class="p" href="Categorias/${file}.html">Partidos y clasificación</a></div></section>`;
 }
 function pinta(){

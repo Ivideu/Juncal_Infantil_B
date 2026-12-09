@@ -91,13 +91,9 @@
       const duracion = Math.max(12, Math.round((anchoGrupo * n) / vel));
       pista.style.setProperty("--dur", `${duracion}s`);
 
-      /* Recalcula cuando terminen de cargar las imágenes para evitar anchos provisionales */
-      pista.querySelectorAll("img").forEach(img => {
-        if (!img.complete) {
-          img.addEventListener("load", montar, { once: true });
-          img.addEventListener("error", montar, { once: true });
-        }
-      });
+      /* Las imágenes llevan width/height: el ancho se conoce sin esperar a que carguen.
+         (Antes se volvía a montar en cada «load»; en iPhone cada montaje creaba imágenes nuevas cuyo «load»
+         disparaba otro montaje, y la página se quedaba a medias.) */
     }
 
     montar();

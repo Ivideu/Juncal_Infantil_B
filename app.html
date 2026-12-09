@@ -34,6 +34,9 @@ main{max-width:720px;margin:auto;padding:14px 16px}
 .note b{color:var(--tx)}
 .card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 8px rgba(8,18,53,.22)}
 .card{padding:0;overflow:hidden;position:relative}
+.lvb{display:inline-flex;align-items:center;gap:7px;background:#dc2626;color:#fff;border-radius:999px;padding:3px 12px;font-size:.9rem;font-weight:700}
+.lvb .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:lvp 1.2s infinite}
+@keyframes lvp{50%{opacity:.25}}
 .hd{position:relative;padding:14px 14px 30px}
 .hd>*{position:relative;z-index:1}
 .hd::after{content:"";position:absolute;right:0;top:0;bottom:0;width:48%;background:url(Images/lobo-card.webp) right center/auto 100% no-repeat;opacity:.17;z-index:0;pointer-events:none}
@@ -183,6 +186,24 @@ const escL=(n)=>ESJ(n)?`<img class="sh" alt="" src="Images/escudo.png">`:sgen(n)
 const campoTxt=c=>{const m=String(c||"").match(/nuria[^\d]*(\d)/i);return /nuria/i.test(c||"")?"Nuria Fernández"+(m?" · Pab. "+m[1]:""):String(c||"")};
 const campoUrl=c=>/nuria/i.test(c||"")?mapa("TORREJON DE ARDOZ - P.M. NURIA FERNANDEZ"):mapa(c);
 const hoyISO=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
+const isoDe=ms=>new Date(ms).toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
+/* Último domingo ya cerrado (a las 23:50, hora de Madrid): los partidos de la semana en curso se mantienen en la ficha, jugados o no, hasta entonces */
+function ultDom(){const n=new Date(),f=hoyISO(),h=n.toLocaleTimeString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"}),dw=new Date(f+"T12:00:00Z").getUTCDay();
+  if(dw===0&&h>="23:50")return f;const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-(dw===0?7:dw));return d.toISOString().slice(0,10)}
+/* Marcador en directo que publica el panel del entrenador (nodo «live») */
+let LV={},lvRaw="";
+const lvAct=l=>!l.fin&&Date.now()-l.t<6*36e5;
+const lvSem=l=>l.fin&&isoDe(l.fin)>ultDom();
+const lvFor=(id,p)=>{const l=LV[id];if(!l||l.p)return null;if(p&&p.jornada!=null&&l.j!=null&&+l.j!==+p.jornada)return null;return lvAct(l)||lvSem(l)?l:null};
+function lvBadge(l){if(l.fin)return"";const ph=l.ph,t={0:"A punto de empezar",1:"1ª parte",HT:"Descanso",2:"2ª parte"}[ph]||"",mn=(ph==1||ph==2)?(ph==2?25:0)+Math.floor(((l.base||0)+(l.run?Date.now()-l.since:0))/6e4)+1:0;
+  return `<div class="when"><span class="lvb"><i class="dot"></i>EN DIRECTO · ${t}${mn?` · ${mn}'`:""}</span></div>`}
+async function cargaLive(){try{const r=await fetch(FB+"/live.json",{cache:"no-store",signal:TO()});if(!r.ok)return;const t=await r.text();const d=JSON.parse(t)||{};
+  const act=Object.values(d).some(l=>l&&lvAct(l));if(t!==lvRaw||act){lvRaw=t;LV=d;pinta()}}catch(e){}}
+function cardT(){const l=LV.pruebas;if(!LS.get("jb_test")||!l||(!lvAct(l)&&!lvSem(l)))return"";
+  const sh=n=>/jun?cal/i.test(n)?`<img class="sh" alt="" src="Images/escudo.png" width="54" height="54">`:`<img class="sh" alt="" src="${NEUTRO}" width="54" height="54">`;
+  return `<section class="card fed"><div class="hd"><div class="ch"><h2>🧪 Partido de prueba<small>${esc(l.n||"")} · solo lo ves tú</small></h2></div>
+  <div class="vs"><div>${sh(l.l)}<div class="cn">${esc(l.l)}</div></div>${midR(l.gl,l.gv)}<div>${sh(l.v)}<div class="cn">${esc(l.v)}</div></div></div></div>
+  <div class="bd">${l.fin?`<div class="when"><span class="pill d" style="font-size:.95rem;padding:3px 14px">Finalizado</span></div>`:lvBadge(l)}</div><div style="height:14px"></div></section>`}
 // Resultado manual de entrenadores (solo si el Ayuntamiento no lo ha publicado)
 function jornadasL(cat){
   const d=LD[cat];if(!d)return null;const m=LR[cat]||{};
@@ -198,11 +219,11 @@ function cardL(c){
   let body="",vs="";
   if(!js)body=`<p class="empty">Cargando…</p>`;
   else{
-    const hoy=hoyISO();
+    const hoy=hoyISO(),ud=ultDom();
     // partidos del Juncal con fecha; el siguiente = primero cuya fecha es hoy o futura y aún sin resultado; el último = último con resultado
     const mios=[];js.forEach(j=>(j.partidos||[]).forEach(p=>{if(EQ(p.local)||EQ(p.visitante))mios.push({...p,n:j.n})}));
-    const jug=mios.filter(p=>p.ga!=null),prox=mios.filter(p=>p.fecha&&p.fecha>=hoy).sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")))[0];
-    const desc=js.find(j=>EQ(j.descansa)&&(j.partidos||[]).some(p=>p.fecha>=hoy)&&(!prox||j.partidos.find(p=>p.fecha).fecha<=prox.fecha));
+    const jug=mios.filter(p=>p.ga!=null),prox=mios.filter(p=>p.fecha&&p.fecha>ud).sort((a,b)=>(a.fecha+(a.hora||"99")).localeCompare(b.fecha+(b.hora||"99")))[0];
+    const desc=js.find(j=>EQ(j.descansa)&&(j.partidos||[]).some(p=>p.fecha>ud)&&(!prox||j.partidos.find(p=>p.fecha).fecha<=prox.fecha));
     if(desc&&(!prox||desc.partidos.find(p=>p.fecha).fecha<prox.fecha))
       body=`<div class="rest2"><span>😴</span>${esc(eq)} descansa en la jornada ${desc.n}<div class="loc">${esc(fecha(desc.partidos.find(p=>p.fecha).fecha,""))}</div></div>`;
     else if(prox){
@@ -222,9 +243,9 @@ function card(c){
   let body,vs="";
   if(!p)body=`<p class="empty">Sin próximos partidos por ahora</p>`;
   else{
-    const own=p.casa?"L":"V";
-    vs=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div>${p.resultado?midR(p.resultado.gl,p.resultado.gv):'<div class="mid">VS</div>'}<div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>`;
-    body=`${p.resultado?pillR(p.casa?p.resultado.gl:p.resultado.gv,p.casa?p.resultado.gv:p.resultado.gl):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
+    const own=p.casa?"L":"V",lv=lvFor(id,p),lva=lv&&lvAct(lv),sc=lva?{gl:lv.gl,gv:lv.gv}:p.resultado||(lv&&lv.fin?{gl:lv.gl,gv:lv.gv}:null);
+    vs=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div>${sc?midR(sc.gl,sc.gv):'<div class="mid">VS</div>'}<div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>`;
+    body=`${lva?lvBadge(lv):sc?pillR(p.casa?sc.gl:sc.gv,p.casa?sc.gv:sc.gl):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
     <div class="loc">Jornada ${p.jornada} · ${p.casa?"Juegas en casa":"Juegas fuera"}${p.campo?` · <a href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(p.campo)}</a>`:""}</div>`;
   }
   return `<section class="card fed"><div class="hd"><div class="ch"><h2>${esc(nombre)}<small>${p?esc(p.liga||""):"Escuela Torrejón Juncal"}</small></h2>
@@ -236,7 +257,7 @@ function pinta(){
   const o=CATS.slice().sort((a,b)=>(av.includes(b[0])-av.includes(a[0])));
   const nF=CATS.filter(c=>av.includes(c[0])).length,nL=LOCAL.filter(c=>av.includes(c[0])).length;
   $("#tabs").innerHTML=`<button data-t="fed" class="${tab==="fed"?"on":""}">🏆 Federados${nF?`<span class="n">${nF}</span>`:""}</button><button data-t="loc" class="${tab==="loc"?"on":""}">⚽ Local${nL?`<span class="n">${nL}</span>`:""}</button>`;
-  $("#lista").innerHTML=tab==="fed"?o.map(card).join(""):(LOCAL.length?LOCAL.slice().sort((a,b)=>(av.includes(b[0])-av.includes(a[0]))).map(cardL).join(""):`<p class="empty" style="color:#fff">Cargando competición local…</p>`);
+  $("#lista").innerHTML=tab==="fed"?cardT()+o.map(card).join(""):(LOCAL.length?LOCAL.slice().sort((a,b)=>(av.includes(b[0])-av.includes(a[0]))).map(cardL).join(""):`<p class="empty" style="color:#fff">Cargando competición local…</p>`);
   const opt=c=>`<label class="opt"><input type="checkbox" data-id="${c[0]}" ${av.includes(c[0])?"checked":""}> ${esc(c[1])}</label>`;
   $("#ops").innerHTML=`<div class="grp">Federados</div>`+CATS.map(opt).join("")+`<div class="grp">Competición local</div>`+LOCAL.map(c=>opt([c[0],c[1]+" · "+c[3]])).join("");
 }
@@ -372,6 +393,7 @@ try{const q=new URLSearchParams(location.search).get("pruebas");if(q==="1"||q===
 try{const c=JSON.parse(LS.get("jb_px")||"null");if(c){px=c.p||[]}}catch(e){}
 LCATS.forEach(c=>{try{const x=JSON.parse(LS.get("jb_loc_"+c[0])||"null");if(x)LD[c[0]]=x}catch(e){}});
 armaLocal();pinta();
+cargaLive();setInterval(()=>{if(document.visibilityState!=="hidden")cargaLive()},20000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")cargaLive()});
 carga();cargaLocal().then(()=>{if(!FM()&&LS.get("jb_wp"))webSync(false)});
 setInterval(carga,5*60*1000);setInterval(cargaLocal,10*60*1000);
 /* PWA: instalable desde el navegador (en la app nativa de Capacitor no se registra) */

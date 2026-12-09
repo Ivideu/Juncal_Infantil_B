@@ -774,12 +774,28 @@ const MS=j=>j===0?TS.m:S.m;
 const M=(j,h)=>MS(j)[j+"_"+h]||{};
 const TX=()=>({r:{n:0,d:new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"}),p:[[ME,99]]},h:ME,a:99});
 const newTest=()=>({c:{ph:0,run:false,base:0,s:Date.now()}});
-function toggleTest(){if(!E())return;TS.on=!TS.on;if(TS.on&&!TS.m["0_"+ME])TS.m["0_"+ME]=newTest();render()}
-function resetTest(){if(!confirm("¿Vaciar el partido de prueba?"))return;TS.m={};TS.m["0_"+ME]=newTest();render()}
+function toggleTest(){if(!E())return;const was=TS.on;TS.on=!TS.on;if(TS.on&&!TS.m["0_"+ME])TS.m["0_"+ME]=newTest();render();if(was&&!TS.on)lvOff();else lvPub()}
+function resetTest(){if(!confirm("¿Vaciar el partido de prueba?"))return;TS.m={};TS.m["0_"+ME]=newTest();render();lvPub()}
 const done=m=>m.h!==undefined&&m.h!==""&&m.a!==undefined&&m.a!=="";
 const bd=id=>{if(!id||!T[id]||/^descansa/i.test(T[id][0]))return`<span class="b zz" title="Descansa"><svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>`;const n=T[id][0].split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();return`<span class="b" style="background:${id==ME?'#2f7bff':`hsl(${id*47%360} 55% 38%)`}">${n}${(COD[id]||id==ME)?`<img src="${id==ME?"../Images/escudo.png":"../Escudos/"+COD[id]+".png"}" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">`:""}</span>`};
 const nm=id=>!id||!T[id]||/^descansa/i.test(T[id][0])?"Descansa":id==ME&&CAT.nombre?CAT.nombre:T[id][0];
-function save(t){if(t){render();return}S.u=Date.now();try{localStorage.setItem("juncal_"+CAT.node,JSON.stringify(S))}catch(e){}if((API||FB)&&(PW||RT))push();render()}
+function save(t){if(t){render();lvPub();return}S.u=Date.now();try{localStorage.setItem("juncal_"+CAT.node,JSON.stringify(S))}catch(e){}if((API||FB)&&(PW||RT))push();render();lvPub()}
+/* Marcador en directo para app.html: publica en Firebase (nodo «live», pequeño) el partido en curso o recién acabado; el partido de prueba va a live/pruebas */
+let lvLast="",lvOn2=false;
+async function lvPub(force){
+ try{
+  if(!FB||!E())return;
+  const test=!!TS.on,x=test?TX():liveM(true),key=test?"pruebas":CATK;
+  if(!x){if(lvOn2){lvOn2=false;lvLast="";const t=await fbTok();await fetch(FB+"/live/"+key+".json?auth="+t,{method:"DELETE"})}return}
+  const m=M(x.r.n,x.h),c=m.c||{},o=done(m),pl={cat:CATK,n:CAT_NAME,l:nm(x.h),v:nm(x.a),gl:o?+m.h:0,gv:o?+m.a:0,ph:c.ph||0,run:c.run?1:0,base:c.base||0,since:c.since||0,fin:c.fin||0,j:x.r.n,p:test?1:0},raw=JSON.stringify(pl);
+  if(raw===lvLast&&!force)return;
+  lvLast=raw;lvOn2=true;pl.t=Date.now();
+  const t=await fbTok();await fetch(FB+"/live/"+key+".json?auth="+t,{method:"PUT",body:JSON.stringify(pl)});
+ }catch(e){}
+}
+setInterval(()=>{if(lvOn2)lvPub(true)},120000);
+async function lvOff(){try{if(!FB||!E())return;const t=await fbTok();await fetch(FB+"/live/pruebas.json?auth="+t,{method:"DELETE"});lvLast="";lvOn2=false}catch(e){}}
+
 function ed(j,h,f,v){const m=S.m[j+"_"+h]||(S.m[j+"_"+h]={});if(v==="")delete m[f];else m[f]=v;save()}
 function addG(j,h){const n=document.getElementById("sel"+j).value,m=S.m[j+"_"+h]||(S.m[j+"_"+h]={});m.g=m.g||{};m.g[n]=(m.g[n]||0)+1;const mi=document.getElementById("min"+j).value;if(mi!=="")addMin(m,n,+mi);save()}
 function eg(j,h,k){const m=S.m[j+"_"+h],e=evs(m)[k];if(!e)return;const q=prompt("Minuto del gol de "+pn(e.n).name+" (número). Escribe 0 para borrar el gol:",e.t||"");if(q===null||q.trim()==="")return;const t=Math.floor(+q);if(isNaN(t)||t<0)return;const a=(m.gm&&m.gm[e.n])||[];

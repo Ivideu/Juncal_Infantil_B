@@ -92,6 +92,13 @@
         ".write": "auth != null && (auth.token.email == $eq + '@torrejonjuncal.es' || auth.token.email == 'publicador@torrejonjuncal.es' || auth.token.email == 'ivanblasco81@hotmail.com')"
       }
     },
+    "live": {
+      ".read": true,
+      "$k": {
+        ".write": "auth != null && (auth.token.email.matches(/.*@torrejonjuncal\\.es$/) || auth.token.email == 'ivanblasco81@hotmail.com')",
+        ".validate": "!newData.exists() || (newData.hasChildren(['l','v','gl','gv','t']) && newData.child('l').val().length < 80 && newData.child('v').val().length < 80)"
+      }
+    },
     "webpush": {
       ".read": false,
       "$tok": {

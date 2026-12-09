@@ -35,7 +35,7 @@ async function lote(op, id, tokens) {
     const part = tokens.slice(i, i + 1000);
     const r = await fetch(`https://iid.googleapis.com/iid/v1:${op}`, { method: "POST",
       headers: { Authorization: `Bearer ${T}`, "Content-Type": "application/json", access_token_auth: "true" },
-      body: JSON.stringify({ to: "/topics/juncal-" + id, registration_tokens: part }) });
+      body: JSON.stringify({ to: "/topics/" + (id === "pruebas" ? "pruebas" : "juncal-" + id), registration_tokens: part }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { console.error(op, id, r.status, JSON.stringify(j)); continue; }
     (j.results || []).forEach((x, n) => { if (x && x.error) { if (/NOT_FOUND|INVALID/.test(x.error)) invalidos.add(part[n]); else console.error(op, id, x.error); } });

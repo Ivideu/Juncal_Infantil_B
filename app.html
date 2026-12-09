@@ -273,7 +273,7 @@ async function webSync1(pedir){
     const t=await webToken(pedir);
     if(!t){wErr=Notification.permission==="denied"?"bloq":"perm";return false}
     if(LS.get("jb_wpall")==="1"){av=TODOS();LS.set("jb_av",JSON.stringify(av))}
-    const r=await fetch(FB+"/webpush/"+encodeURIComponent(t)+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:av.join(","),ts:Date.now()})});
+    const r=await fetch(FB+"/webpush/"+encodeURIComponent(t)+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:av.concat(LS.get("jb_test")?["pruebas"]:[]).join(","),ts:Date.now()})});
     if(r.ok)LS.set("jb_wp","1");else wErr="db"+r.status;
     return r.ok;
   }catch(e){wErr="tok:"+String(e&&e.message||e).slice(0,80);return false}
@@ -365,6 +365,9 @@ async function cargaLocal(){
 }
 // Si la app ya tenía avisos elegidos, se reafirman las suscripciones (por si el móvil las perdió al reinstalar)
 (async()=>{const f=FM();if(!f||!av.length)return;try{const p=await f.checkPermissions();if(p.receive==="granted")for(const id of av)await f.subscribeToTopic({topic:"juncal-"+id})}catch(e){}})();
+/* Modo pruebas del entrenador: app.html?pruebas=1 recibe los avisos del partido de prueba; ?pruebas=0 lo desactiva */
+try{const q=new URLSearchParams(location.search).get("pruebas");if(q==="1"||q==="0"){q==="1"?LS.set("jb_test","1"):localStorage.removeItem("jb_test");
+  setTimeout(()=>{toast(q==="1"?"Modo pruebas activado: recibirás los avisos del partido de prueba.":"Modo pruebas desactivado.");if(!FM())webSync(true)},800)}}catch(e){}
 /* Pintado inmediato con los datos guardados (no se espera a la red); después se actualiza */
 try{const c=JSON.parse(LS.get("jb_px")||"null");if(c){px=c.p||[]}}catch(e){}
 LCATS.forEach(c=>{try{const x=JSON.parse(LS.get("jb_loc_"+c[0])||"null");if(x)LD[c[0]]=x}catch(e){}});

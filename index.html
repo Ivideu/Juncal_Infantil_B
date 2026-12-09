@@ -3,19 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-/* Visitantes con móvil → app.html (la app del club). Nunca para buscadores/robots (siguen viendo esta página, que es la canónica),
-   ni cuando se llega desde otra página del propio sitio (p. ej. «Visita la web del club» en la app), ni con ?web. Sin historial extra. */
-(function(){try{
- var ua=navigator.userAgent||"";
- if(/bot|crawl|spider|slurp|bing|google|yandex|baidu|duckduck|facebookexternalhit|whatsapp|telegram|preview|lighthouse|pagespeed|headless/i.test(ua))return;
- if(!/Android.+Mobile|iPhone|iPod/i.test(ua))return;
- if(/[?&]web\b/.test(location.search))return;
- if(sessionStorage.getItem("jb_web"))return;
- var r=document.referrer;if(r&&r.indexOf(location.origin)===0){sessionStorage.setItem("jb_web","1");return}
- location.replace("app.html");
-}catch(e){}})();
-</script>
 <link rel="icon" href="./Images/escudo.png">
 <title>Torrejón Juncal - Escuela de Fútbol Sala en Torrejón de Ardoz</title>
 <meta name="description" content="Escuela de fútbol sala en Torrejón de Ardoz desde 2005. Equipos de prebenjamín a aficionado, ligas local y federada, partidos, resultados y clasificaciones. Apúntate.">
@@ -364,10 +351,21 @@ footer a{color:var(--ye);font-weight:700}
 </style>
 <link rel="stylesheet" href="css/menu-equipos.css">
 <link rel="stylesheet" href="css/patrocinadores.css">
+<style>
+/* Aviso para móviles (solo CSS, el mismo HTML para todos): enlaza a la app, sin redirigir a nadie */
+#appBn{display:none}
+@media(max-width:700px){#appBn{display:flex;align-items:center;gap:10px;position:fixed;left:12px;right:12px;bottom:60px;z-index:55;background:#0a1f55;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 18px rgba(8,18,53,.4);font:600 .9rem Barlow,system-ui,sans-serif}
+#appBn a{flex:1;color:#fff;text-decoration:none}
+#appBn a b{background:#ffd23f;color:#1b2440;border-radius:999px;padding:6px 12px;margin-left:6px;white-space:nowrap}
+#appBn button{border:0;background:transparent;color:#fff;font-size:1.1rem;width:32px;height:32px;cursor:pointer}}
+@media(display-mode:standalone){#appBn{display:none!important}}
+</style>
 </head>
 <body>
 
 <div id="bg" aria-hidden="true"></div>
+<div id="appBn" hidden><a href="app.html">📲 Descarga la app del club <b>Abrir</b></a><button type="button" aria-label="Cerrar" id="appBnX">✕</button></div>
+<script>(function(){var b=document.getElementById("appBn");try{if(localStorage.getItem("jb_bn"))return}catch(e){}b.hidden=false;document.getElementById("appBnX").onclick=function(){b.hidden=true;try{localStorage.setItem("jb_bn","1")}catch(e){}}})()</script>
 
 <!-- CABECERA / MENÚ -->
 <header id="hd">

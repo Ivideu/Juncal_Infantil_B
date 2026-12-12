@@ -124,6 +124,7 @@ body.adm-c #adm{transform:translateY(100%)}
 #admT span{display:inline-block;transition:transform .25s}
 body.adm-c #admT span{transform:rotate(180deg)}
 select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 8px}.gc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;width:100%}.gc button{padding:3px 10px;font-size:.85rem}
+.lsrc{margin-top:6px;font-size:.78rem;color:rgba(255,255,255,.78);text-align:center}
 .live{text-align:center}.lt{font:700 1.15rem 'Barlow Condensed';letter-spacing:.06em;color:var(--ye)}
 .lb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0}.lb .cn{font-size:clamp(1rem,3.6vw,1.7rem);font-weight:700}
 .big{font:800 clamp(3.2rem,15vw,6.5rem)/1 'Barlow Condensed';background:#0a1f5a73;border-radius:18px;padding:4px 22px;white-space:nowrap}
@@ -1134,7 +1135,11 @@ function goalBy(j,h,f,pl){
   if(j!==0&&!S.pl.includes(n)){S.pl.push(n);S.pl.sort((a,b)=>a.localeCompare(b));S.dn[n]=c.num}}
  lg(j,h,"me",1,n)}
 function startLive(j,h){const m=MS(j)[j+"_"+h]||(MS(j)[j+"_"+h]={});m.c={ph:0,run:false,base:0,s:Date.now()};save(j===0)}
-function liveHero(x){const m=M(x.r.n,x.h),c=m.c||{ph:0},ph=c.ph||0,ok=done(m),ev=evs(m),gr=ev.length<=6?[2,1]:ev.length<=12?[3,.75]:ev.length<=20?[4,.6]:[5,.5];
+/* Tras el partido, en cuanto llega el acta oficial (RFFM) sus goles sustituyen a los apuntados por el entrenador (el resultado ya lo sustituye la sincronización) */
+function ofEv(m,x){const c=m.ac;if(!c||!Array.isArray(c.g))return evs(m);const own=x.h==ME?"l":"v",o=[];
+ c.g.forEach(g=>{if(g[0]===own&&!g[3])o.push({t:g[2]&&g[2]<999?+g[2]:0,n:g[1]});else if(g[0]!==own&&g[3])o.push({t:g[2]&&g[2]<999?+g[2]:0,n:"Propia puerta (rival)"})});
+ return o.sort((p,q)=>p.t-q.t)}
+function liveHero(x){const m=M(x.r.n,x.h),c=m.c||{ph:0},ph=c.ph||0,ok=done(m),ev=ofEv(m,x),gr=ev.length<=6?[2,1]:ev.length<=12?[3,.75]:ev.length<=20?[4,.6]:[5,.5];
  const L={0:"A PUNTO DE EMPEZAR",1:'<span class="dot">🔴</span> EN DIRECTO · 1ª PARTE',HT:"☕ DESCANSO",2:'<span class="dot">🔴</span> EN DIRECTO · 2ª PARTE',FT:"🏁 FINAL DEL PARTIDO"}[ph];
  const B=(a,l)=>`<button onclick="clk(${x.r.n},${x.h},'${a}')">${l}</button>`;
  let ad="";if(E())ad=`<div class="ctl">${ph==0?B("go1","▶ Iniciar 1ª parte"):""}${(ph==1||ph==2)?(c.run?B("pause","⏸ Pausar"):B("resume","▶ Reanudar")):""}${ph==1?B("ht","🔔 Fin 1ª parte"):""}${ph=="HT"?B("go2","▶ Iniciar 2ª parte"):""}${ph==2?B("ft","🏁 Final"):""}${ph=="FT"?B("reopen","↩ Reabrir partido"):""}${B("reset","↺ Reiniciar")}</div>`;
@@ -1142,7 +1147,7 @@ function liveHero(x){const m=M(x.r.n,x.h),c=m.c||{ph:0},ph=c.ph||0,ok=done(m),ev
  const sc=`${ok?m.h:0} - ${ok?m.a:0}`;
  return`<div class="live"><div class="lt">${L} · ${x.r.n===0?"JORNADA "+(nextL()||{r:{n:J.length}}).r.n:lab(x.r).toUpperCase()}</div><p class="loc" style="margin:8px 0 0">${loc(x.h,m)}</p>
  <div class="lb">${side(x.h,"")}<div class="big${sc.length>5?" s":""}">${sc}</div>${side(x.a,"r")}</div>
- ${ph=="FT"?`<div class="lfin">🏁 FIN PARTIDO</div>`:`<div class="lclk" id="lc" data-ph="${ph}" data-run="${c.run?1:0}" data-base="${c.base||0}" data-since="${c.since||0}">00:00</div>
+ ${ph=="FT"?`<div class="lfin">🏁 FIN PARTIDO</div><div class="lsrc">${m.ac?"✔ Resultado y goles del acta oficial":"Provisional del entrenador · se sustituirá por el acta oficial"}</div>`:`<div class="lclk" id="lc" data-ph="${ph}" data-run="${c.run?1:0}" data-base="${c.base||0}" data-since="${c.since||0}">00:00</div>
  <div class="pb"><div><i id="p1"></i></div><div><i id="p2"></i></div></div>
  <div class="pb pbl" style="font-size:.75rem;color:var(--mu);margin-top:4px"><span style="flex:1">1ª parte · 25'</span><span style="flex:1">2ª parte · 25'</span></div>`}
  ${ph==0&&x.r.n&&Date.now()<when(x)?`<div class="lt" style="margin:18px 0 8px">EMPIEZA EN</div><div class="cd" id="cd" data-t="${when(x).getTime()}"></div>`:""}

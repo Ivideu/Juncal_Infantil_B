@@ -86,11 +86,11 @@ async function siguiente(c, previo) {
   // Se empieza una jornada antes de la más baja que aún tenía partido pendiente (un partido aplazado puede estar en una jornada anterior)
   const base = previo && previo.jornada ? Math.min(previo.jornada, previo.pj || previo.jornada) : 1;
   const ini = Math.max(1, base - 1);
-  let seguidos = 0, leidas = 0, ult = null, mejor = null, pj = 0;
+  let seguidos = 0, leidas = 0, ult = null, mejor = null, pj = 0, fallo = false;
   const ent = v => /^\d+$/.test(String(v ?? "").trim()) ? +v : null;
   for (let r = ini; r < ini + 45; r++) {
     const d = await rffm(c.grupo, r);
-    if (!d) { if (++seguidos >= 2) return leidas ? null : { error: true }; continue; }
+    if (!d) { if (++seguidos >= 2) { fallo = true; break; } continue; }   // la RFFM no responde: NO es «no quedan partidos»
     seguidos = 0;
     if (!d.partidos.length) break;
     leidas++;
@@ -123,7 +123,7 @@ async function siguiente(c, previo) {
     if (fechas.length && fechas[0] > mejor.fecha) break;
     await sleep(1200);
   }
-  if (!mejor) return null;
+  if (!mejor) return fallo ? { error: true } : null;   // con la RFFM caída se conserva el dato anterior (antes la ficha quedaba vacía)
   const { r, p, fecha, hora, res } = mejor, casa = esLocal(c, p);
   console.log(`  ${c.nombre}: jornada ${r}, ${p.Nombre_equipo_local} - ${p.Nombre_equipo_visitante}, ${fecha} ${hora}`);
   return { partido: {

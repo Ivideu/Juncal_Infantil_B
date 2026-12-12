@@ -208,14 +208,25 @@ async function traerActas(cat, S, lectura) {
   const act = {};
   const conocidas = new Set(Object.values((S && S.m) || {}).map(m => m && m.ac && m.ac.c).filter(Boolean));
   let n = 0;
+  const fallidas = [];
   for (const { partidos } of lectura.rondas)
     for (const p of partidos) {
       if (String(p.acta_cerrada) !== "1" || !p.codacta || conocidas.has(String(p.codacta))) continue;
       if (n >= MAXACTAS) { console.log(`[${cat.id}] actas pendientes para la siguiente ejecución`); return act; }
       const ac = await leerActa(p.codacta, cat.grupo); n++;
-      if (ac) act[String(p.codacta)] = ac; else console.warn(`[${cat.id}] no se pudo leer el acta ${p.codacta}`);
+      if (ac) act[String(p.codacta)] = ac; else fallidas.push(p.codacta);
       await sleep(800);
     }
+  // La RFFM tira abajo a menudo las peticiones seguidas: las que han fallado se reintentan una vez al final, tras una pausa
+  if (fallidas.length) {
+    await sleep(20000);
+    for (const cod of fallidas) {
+      const ac = await leerActa(cod, cat.grupo);
+      if (ac) act[String(cod)] = ac; else console.warn(`[${cat.id}] no se pudo leer el acta ${cod}`);
+      await sleep(1500);
+    }
+    n = Math.max(n, fallidas.length);
+  }
   if (n) console.log(`[${cat.id}] actas leídas: ${Object.keys(act).length} de ${n}`);
   return act;
 }

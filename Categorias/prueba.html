@@ -781,18 +781,22 @@ const bd=id=>{if(!id||!T[id]||/^descansa/i.test(T[id][0]))return`<span class="b 
 const nm=id=>!id||!T[id]||/^descansa/i.test(T[id][0])?"Descansa":id==ME&&CAT.nombre?CAT.nombre:T[id][0];
 function save(t){if(t){render();lvPub();return}S.u=Date.now();try{localStorage.setItem("juncal_"+CAT.node,JSON.stringify(S))}catch(e){}if((API||FB)&&(PW||RT))push();render();lvPub()}
 /* Marcador en directo para app.html: publica en Firebase (nodo «live», pequeño) el partido en curso o recién acabado; el partido de prueba va a live/pruebas */
-let lvLast="",lvOn2=false;
+let lvLast="",lvOn2=false,lvBusy=false,lvAgain=false;
 async function lvPub(force){
+ if(lvBusy){lvAgain=true;return}
+ lvBusy=true;
  try{
   if(!FB||!E())return;
   const test=!!TS.on,x=test?TX():liveM(true),key=test?"pruebas":CATK;
-  if(!x){if(lvOn2){lvOn2=false;lvLast="";const t=await fbTok();await fetch(FB+"/live/"+key+".json?auth="+t,{method:"DELETE"})}return}
+  if(!x){if(lvOn2){const t=await fbTok(),r=await fetch(FB+"/live/"+key+".json?auth="+t,{method:"DELETE"});if(r.ok){lvOn2=false;lvLast=""}}return}
   const m=M(x.r.n,x.h),c=m.c||{},o=done(m),pl={cat:CATK,n:CAT_NAME,l:nm(x.h),v:nm(x.a),gl:o?+m.h:0,gv:o?+m.a:0,ph:c.ph||0,run:c.run?1:0,base:c.base||0,since:c.since||0,fin:c.fin||0,j:x.r.n,p:test?1:0},raw=JSON.stringify(pl);
   if(raw===lvLast&&!force)return;
-  lvLast=raw;lvOn2=true;pl.t=Date.now();
-  const t=await fbTok();await fetch(FB+"/live/"+key+".json?auth="+t,{method:"PUT",body:JSON.stringify(pl)});
- }catch(e){}
+  pl.t=Date.now();
+  const t=await fbTok(),r=await fetch(FB+"/live/"+key+".json?auth="+t,{method:"PUT",body:JSON.stringify(pl)});
+  if(r.ok){lvLast=raw;lvOn2=true}   /* solo se da por publicado si Firebase lo aceptó; si falla, se reintenta */
+ }catch(e){}finally{lvBusy=false;if(lvAgain){lvAgain=false;lvPub()}}
 }
+setInterval(()=>lvPub(),30000);
 setInterval(()=>{if(lvOn2)lvPub(true)},120000);
 async function lvOff(){try{if(!FB||!E())return;const t=await fbTok();await fetch(FB+"/live/pruebas.json?auth="+t,{method:"DELETE"});lvLast="";lvOn2=false}catch(e){}}
 

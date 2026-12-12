@@ -193,9 +193,10 @@ async function leerActa(cod, grupo) {
   for (const q of [`temporada=22&grupo=${grupo}`, `grupo=${grupo}`, ""]) {
     try {
       const r = await fetch(`https://www.rffm.es/acta-partido/${cod}${q ? "?" + q : ""}`, { headers: { "User-Agent": UA_WEB, Accept: "text/html,*/*", "Accept-Language": "es-ES,es;q=0.9", Referer: "https://www.rffm.es/" }, signal: AbortSignal.timeout(30000) });
-      if (!r.ok) continue;
-      const g = extraeGame(await r.text());
+      if (!r.ok) { console.warn(`[acta ${cod}] HTTP ${r.status} (${q || "sin parámetros"})`); continue; }
+      const html = await r.text(), g = extraeGame(html);
       if (g) return procesaActa(cod, g);
+      console.warn(`[acta ${cod}] sin datos del partido en la página (${html.length} bytes, "game":${html.includes('"game"')}) (${q || "sin parámetros"})`);
     } catch (e) { console.warn(`[${grupo}] acta ${cod}:`, String(e).slice(0, 80)); }
     await sleep(1000);
   }

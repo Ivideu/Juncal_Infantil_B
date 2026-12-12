@@ -192,7 +192,9 @@ function ultDom(){const n=new Date(),f=hoyISO(),h=n.toLocaleTimeString("en-GB",{
   if(dw===0&&h>="23:50")return f;const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-(dw===0?7:dw));return d.toISOString().slice(0,10)}
 /* Marcador en directo que publica el panel del entrenador (nodo «live») */
 let LV={},lvRaw="";
-const lvAct=l=>!l.fin&&Date.now()-l.t<6*36e5;
+/* En directo solo si el panel del entrenador sigue «vivo» (se refresca cada 2 min) y el cronómetro es razonable (una parte son 25 min):
+   si a alguien se le olvida pulsar «Final», pasados ~40 min de reloj se descarta y se vuelve al resultado oficial / próximo partido */
+const lvAct=l=>{if(l.fin||Date.now()-l.t>15*6e4)return false;const el=(l.base||0)+(l.run?Date.now()-l.since:0);return(l.ph!=1&&l.ph!=2)||el<=40*6e4};
 const lvSem=l=>l.fin&&isoDe(l.fin)>ultDom();
 const lvFor=(id,p)=>{const l=LV[id];if(!l||l.p)return null;if(p&&p.jornada!=null&&l.j!=null&&+l.j!==+p.jornada)return null;return lvAct(l)||lvSem(l)?l:null};
 function lvBadge(l){if(l.fin)return"";const ph=l.ph,t={0:"A punto de empezar",1:"1ª parte",HT:"Descanso",2:"2ª parte"}[ph]||"",mn=(ph==1||ph==2)?(ph==2?25:0)+Math.floor(((l.base||0)+(l.run?Date.now()-l.since:0))/6e4)+1:0;

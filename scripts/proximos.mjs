@@ -136,6 +136,41 @@ async function siguiente(c, previo) {
     ...(pj && pj < r ? { pj } : {}) } };
 }
 
+
+// ---------- Respaldo: lo ya guardado en el nodo de la categoría (calendario, horarios y resultados, incluidos los apuntados a mano por el entrenador) ----------
+async function leerNodo(c, tok) {
+  try {
+    const g = await fetch(`${FB}/${c.node || "cat-" + c.id}.json?auth=${tok}`);
+    if (!g.ok) return null;
+    const raw = await g.json();
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+const numOk = v => v !== undefined && v !== null && v !== "" && Number.isFinite(+v);
+// Partido pendiente más próximo según el nodo (o null). Si hoy no hay RFFM, la ficha sigue mostrando fecha, hora y resultado guardados.
+function desdeNodo(c, N) {
+  const cfg = N && N.cfg; if (!cfg || !Array.isArray(cfg.R) || !cfg.COD) return null;
+  const propio = Object.keys(cfg.COD).find(i => String(cfg.COD[i]) === String(cfg.equipo)); if (!propio) return null;
+  const nom = id => (cfg.T && cfg.T[id] && cfg.T[id][0]) || "Rival";
+  let mejor = null;
+  cfg.R.forEach((rs, i) => {
+    const [fj, pares = ""] = String(rs).split("|");
+    const par = pares.split(",").map(x => x.split("-")).find(([h, a]) => h && a && +h && +a && (h === propio || a === propio)); if (!par) return;
+    const [h, a] = par, m = (N.m || {})[`${i + 1}_${h}`] || {};
+    const fecha = m.d || iso(fj); if (!fecha) return;
+    const hora = m.t || "", cuando = madrid(fecha, hora || "23:59");
+    if (cuando <= CORTE) return;
+    if (!mejor || cuando < mejor.cuando) mejor = { cuando, r: i + 1, h, a, m, fecha, hora };
+  });
+  if (!mejor) return null;
+  const { r, h, a, m, fecha, hora } = mejor, casa = h === propio, jugado = madrid(fecha, hora || "00:00") < AHORA;
+  const resultado = jugado && numOk(m.h) && numOk(m.a) ? { gl: +m.h, gv: +m.a } : null;
+  return { id: c.id, categoria: c.nombre, liga: limpiaLiga(c.liga), jornada: r, fecha, hora,
+    local: casa && c.nombreEquipo ? c.nombreEquipo : nom(h), visitante: !casa && c.nombreEquipo ? c.nombreEquipo : nom(a),
+    codLocal: String(cfg.COD[h]), codVisitante: String(cfg.COD[a]), casa, campo: limpiaCampo(m.p || (cfg.T[h] && cfg.T[h][1]) || ""),
+    ...(resultado ? { resultado } : {}) };
+}
+
 async function login() {
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FBKEY}`,
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: FBMAIL, password: FBPASS, returnSecureToken: true }) });
@@ -158,8 +193,16 @@ for (const c of conf.categorias) {
   if (!c.grupo) continue;
   const ant = previos.find(p => p.id === c.id);
   const r = await siguiente(c, ant);
-  if (r && r.partido) lista.push(r.partido);
-  else if (r && r.error) { console.warn(`  ${c.nombre}: la RFFM no responde, se mantiene el dato anterior`); if (ant) lista.push(ant); }
+  const N = (r && (r.error || (r.partido && !r.partido.resultado))) ? await leerNodo(c, tok) : null;
+  if (r && r.partido) {
+    // Si la RFFM aún no da resultado pero el entrenador lo apuntó a mano, se usa ese hasta que llegue el oficial
+    if (!r.partido.resultado && N) { const x = desdeNodo(c, N); if (x && x.jornada === r.partido.jornada && x.resultado) { r.partido.resultado = x.resultado; console.log(`    · resultado apuntado a mano: ${x.resultado.gl}-${x.resultado.gv}`); } }
+    lista.push(r.partido);
+  } else if (r && r.error) {
+    const x = N && desdeNodo(c, N);
+    if (x) { console.warn(`  ${c.nombre}: la RFFM no responde, se usa lo guardado (jornada ${x.jornada}, ${x.fecha} ${x.hora}${x.resultado ? ", resultado " + x.resultado.gl + "-" + x.resultado.gv : ""})`); lista.push({ ...x, ultimo: ant?.ultimo || null }); }
+    else { console.warn(`  ${c.nombre}: la RFFM no responde, se mantiene el dato anterior`); if (ant) lista.push(ant); }
+  }
   else console.log(`  ${c.nombre}: no quedan partidos por jugar`);
 }
 

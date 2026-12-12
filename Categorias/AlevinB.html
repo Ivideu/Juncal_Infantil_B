@@ -132,6 +132,7 @@ select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--
 .pb{display:flex;gap:8px;max-width:420px;margin:14px auto 0}.pb div{flex:1;height:8px;background:#0a1f5a66;border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ye);width:0;transition:width 1s linear}
 .lg{margin-top:14px}.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .g2 button{font-size:1.05rem;font-weight:700;padding:12px 16px;flex:1;min-width:140px}.g2 button:first-child{background:var(--ac);border-color:var(--ac)}
+.pv{margin:12px 0 0;font-size:.8rem;color:var(--mu);text-align:center}
 .adt{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:700 .95rem 'Barlow',system-ui,sans-serif;color:#1d5fe0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;cursor:pointer}
 .adt:active{background:#e3ebff}.adt .n{color:var(--mu);font-weight:600;font-size:.85rem}
 .aov{position:fixed;inset:0;background:#0a1f5acc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:60;backdrop-filter:blur(4px)}.aov[hidden]{display:none}
@@ -959,15 +960,19 @@ async function shareWA(j,h){
   q("waX").onclick=waClose;
  }catch(e){waClose();toast("No se pudieron crear las imágenes")}}
 /* Goles y tarjetas del acta de la RFFM (solo federados): botón en la ficha y capa con el detalle. «Nombre + inicial del apellido» */
-function actaH(m,h,a,j){const c=m.ac;if(!c)return"";const ng=(c.g||[]).length,nt=(c.t||[]).length;if(!ng&&!nt)return"";
- return`<button class="adt" onclick="actaVer(${j},${h})">⚽ Goles y tarjetas <span class="n">· ${ng} gol${ng==1?"":"es"} · ${nt} tarjeta${nt==1?"":"s"}</span> ›</button>`}
-function actaVer(j,h){const m=M(j,h),c=m.ac;if(!c)return;const r=(typeof J!=="undefined"?J:[]).find(x=>x.n==j),p=r&&r.p.find(q=>q[0]==h),a=p?p[1]:0;
+/* Mientras no llega el acta oficial, los goles que apuntó el entrenador (solo de nuestro equipo) se muestran como PROVISIONALES */
+function acOf(m,h){if(m.ac)return m.ac;const e=typeof evs==="function"?evs(m):[];if(!e.length)return null;const own=h==ME?"l":"v",opp=own==="l"?"v":"l";
+ const sh=n=>{const w=pn(n).name.split(/\s+/).filter(Boolean);return w.length>1?w[0]+" "+w[1][0].toUpperCase()+".":(w[0]||n)};
+ return{prov:1,g:e.map(x=>/^Propia/.test(x.n)?[opp,"Rival (en propia puerta)",x.t||0,1]:[own,sh(x.n),x.t||0,0]),t:[]}}
+function actaH(m,h,a,j){const c=acOf(m,h);if(!c)return"";const ng=(c.g||[]).length,nt=(c.t||[]).length;if(!ng&&!nt)return"";
+ return`<button class="adt" onclick="actaVer(${j},${h})">⚽ Goles y tarjetas <span class="n">· ${ng} gol${ng==1?"":"es"}${c.prov?" · provisional":` · ${nt} tarjeta${nt==1?"":"s"}`}</span> ›</button>`}
+function actaVer(j,h){const m=M(j,h),c=acOf(m,h);if(!c)return;const r=(typeof J!=="undefined"?J:[]).find(x=>x.n==j),p=r&&r.p.find(q=>q[0]==h),a=p?p[1]:0;
  const mn=t=>t?t+"'":"–";
  const f=(l,t,ic,n,x)=>l==="l"?`<div class="ev"><span class="el">${ic} ${esc(n)}${x||""}</span><span class="m">${mn(t)}</span><span></span></div>`:`<div class="ev"><span></span><span class="m">${mn(t)}</span><span class="er">${esc(n)}${x||""} ${ic}</span></div>`;
  const gl=(c.g||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],"⚽",x[1],x[3]?' <span class="q">(p.p.)</span>':"")).join("");
  const tj=(c.t||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999)).map(x=>f(x[0],x[2],x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`,x[1],x[3]==="d"?' <span class="q">(2ª)</span>':"")).join("");
  let o=document.getElementById("mAC");if(!o){o=document.createElement("div");o.id="mAC";o.className="aov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.addEventListener("click",e=>{if(e.target===o)o.hidden=true});document.addEventListener("keydown",e=>{if(e.key==="Escape")o.hidden=true});document.body.appendChild(o)}
- o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${j} · Goles y tarjetas</h2><div class="res"><div>${esc(nm(h))}</div><div class="s">${m.h} - ${m.a}</div><div class="r">${esc(nm(a))}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}</div>`}
+ o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${j} · Goles y tarjetas</h2><div class="res"><div>${esc(nm(h))}</div><div class="s">${m.h} - ${m.a}</div><div class="r">${esc(nm(a))}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}${c.prov?'<p class="pv">Provisional: goles anotados por el entrenador. Los goles del rival y las tarjetas llegarán con el acta oficial de la RFFM.</p>':""}</div>`}
 function card(r,h,a,i){
  const m=M(r.n,h),d=m.d||r.d,me=h==ME||a==ME,pl=done(m);
  if(!h||!a){const id=h||a;return`<div class="card rest ${id==ME?'me':''}" style="--i:${i}"><div class="top"><span>${id==ME?`<b>Jornada ${r.n}</b> · <span class="dt">${fmt(r.d)}</span>`:nm(id)}</span></div><div class="tm">${bd(0)} Descansa esta jornada</div></div>`}

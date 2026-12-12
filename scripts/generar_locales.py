@@ -21,13 +21,6 @@ src = PLANTILLA.read_text(encoding="utf-8").replace("\r\n", "\n")
 L = src.split("\n")
 
 
-BACKAPP = r"""<a id="backApp" href="../app.html" hidden aria-label="Volver a la app con todos los resultados">🏠 App</a>
-<style>#backApp{position:fixed;left:12px;bottom:66px;z-index:70;background:#ffd23f;color:#0a1f55;font:700 .9rem Barlow,system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:9px 15px;box-shadow:0 4px 14px rgba(8,18,53,.45)}#backApp[hidden]{display:none}</style>
-<script>(function(){try{var a=document.getElementById("backApp"),ua=navigator.userAgent||"",sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-if(sa||/Android|iPhone|iPod|Mobile/i.test(ua)){a.href=(location.pathname.indexOf("/Locales/")>-1?"../../":"../")+"app.html";a.hidden=false}}catch(e){}})()</script>
-"""
-
-
 def linea(txt, desde=0):
     for i in range(desde, len(L)):
         if txt in L[i]:
@@ -179,7 +172,9 @@ PIE_MENU = menu
 L_LIST = "[" + ",".join('["%s","%s"]' % (f, n) for _, f, n in CATS) + "]"
 PIE_MENU = re.sub(r"const L=\[.*?\];", "const L=" + L_LIST + ";", PIE_MENU, count=1, flags=re.S)
 ESMOVIL = 'const esMovil=()=>{try{const u=navigator.userAgentData;if(u&&typeof u.mobile==="boolean")return u.mobile}catch(e){}return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)};\n'
-PIE_MENU = ESMOVIL + PIE_MENU.replace("volverTop()", 'location.href=(esMovil()||localStorage.getItem("jb_app")==="1")?"../../app.html":"../../index.html"')
+ENAPP = r'''const jbFrom=(()=>{try{const r=document.referrer||"",o=location.origin;if(r.indexOf(o)===0){const p=r.slice(o.length).split(/[?#]/)[0];if(p==="/app.html")sessionStorage.setItem("jb_from","app");else if(p==="/"||p==="/index.html")sessionStorage.setItem("jb_from","index")}return sessionStorage.getItem("jb_from")||""}catch(e){return ""}})();
+const enApp=()=>{try{if(jbFrom)return jbFrom==="app";return !!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.Plugins&&Capacitor.Plugins.FirebaseMessaging)))||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}catch(e){return false}};''' + "\n"
+PIE_MENU = ESMOVIL + ENAPP + PIE_MENU.replace("volverTop()", 'location.href=enApp()?"../../app.html":"../../index.html"')
 PIE_MENU = PIE_MENU.replace('"Cambiar de categoría"', '"Cambiar de categoría local"')
 
 SALIDA.mkdir(parents=True, exist_ok=True)
@@ -200,6 +195,6 @@ for cid, fichero, nombre in CATS:
     html = "\n".join(head) + "\n</head>\n<body>\n" + topbar + '\n<div class="wrap">\n<div id="tbsp"></div>\n<main id="app"></main>\n</div>\n' + \
         MLOG + "\n<script>\n" + bg + "\n</script>\n" + \
         '<script src="../../scripts/local-manual.js"></script>\n<script>' + \
-        JS.replace("__CATL__", '{"id":"%s","nombre":"%s"}' % (cid, nombre)) + "\n" + PIE_MENU + "\n</script>\n" + BACKAPP + "</body>\n</html>\n"
+        JS.replace("__CATL__", '{"id":"%s","nombre":"%s"}' % (cid, nombre)) + "\n" + PIE_MENU + "\n</script>\n</body>\n</html>\n"
     (SALIDA / (fichero + ".html")).write_text(html, encoding="utf-8")
     print("OK", SALIDA / (fichero + ".html"), len(html))

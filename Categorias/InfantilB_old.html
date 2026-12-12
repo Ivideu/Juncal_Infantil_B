@@ -1569,16 +1569,13 @@ if(API||FB)document.querySelector("#adm .on").remove();
 /* Volver al inicio: en la app Android va a app.html y en la web a index.html */
 /* Móvil (aunque sea navegador o app instalada) → app.html; ordenador o «modo escritorio» del móvil → index.html */
 const esMovil=()=>{try{const u=navigator.userAgentData;if(u&&typeof u.mobile==="boolean")return u.mobile}catch(e){}return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)};
-const enApp=()=>{try{return !!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.Plugins&&Capacitor.Plugins.FirebaseMessaging)))||localStorage.getItem("jb_app")==="1"||esMovil()}catch(e){return false}};
+const jbFrom=(()=>{try{const r=document.referrer||"",o=location.origin;if(r.indexOf(o)===0){const p=r.slice(o.length).split(/[?#]/)[0];if(p==="/app.html")sessionStorage.setItem("jb_from","app");else if(p==="/"||p==="/index.html")sessionStorage.setItem("jb_from","index")}return sessionStorage.getItem("jb_from")||""}catch(e){return ""}})();
+const enApp=()=>{try{if(jbFrom)return jbFrom==="app";return !!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.Plugins&&Capacitor.Plugins.FirebaseMessaging)))||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}catch(e){return false}};
 function volver(){location.href=enApp()?"../app.html":"../index.html"}
 function volverTop(){if(E())setEdit(false);volver()}
 render();setInterval(tick,1000);
 try{new ResizeObserver(setTb).observe(document.getElementById("topbar"))}catch(e){}
 let pc=0;setInterval(()=>{pc++;if(API&&!FB&&!E()&&(liveM()||pc%12==0))fetch(API+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{if(JSON.stringify(d)!==JSON.stringify(S)){S=d;fix();render()}}).catch(()=>{})},5000);
 </script>
-<a id="backApp" href="../app.html" hidden aria-label="Volver a la app con todos los resultados">🏠 App</a>
-<style>#backApp{position:fixed;left:12px;bottom:66px;z-index:70;background:#ffd23f;color:#0a1f55;font:700 .9rem Barlow,system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:9px 15px;box-shadow:0 4px 14px rgba(8,18,53,.45)}#backApp[hidden]{display:none}</style>
-<script>(function(){try{var a=document.getElementById("backApp"),ua=navigator.userAgent||"",sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-if(sa||/Android|iPhone|iPod|Mobile/i.test(ua)){a.href=(location.pathname.indexOf("/Locales/")>-1?"../../":"../")+"app.html";a.hidden=false}}catch(e){}})()</script>
 </body>
 </html>

@@ -187,9 +187,9 @@ const campoTxt=c=>{const m=String(c||"").match(/nuria[^\d]*(\d)/i);return /nuria
 const campoUrl=c=>/nuria/i.test(c||"")?mapa("TORREJON DE ARDOZ - P.M. NURIA FERNANDEZ"):mapa(c);
 const hoyISO=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
 const isoDe=ms=>new Date(ms).toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
-/* Último domingo ya cerrado (a las 23:50, hora de Madrid): los partidos de la semana en curso se mantienen en la ficha, jugados o no, hasta entonces */
+/* Último domingo ya cerrado: la semana en curso se mantiene en la ficha, jugada o no, hasta el lunes a las 08:00 (hora de Madrid) */
 function ultDom(){const n=new Date(),f=hoyISO(),h=n.toLocaleTimeString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"}),dw=new Date(f+"T12:00:00Z").getUTCDay();
-  if(dw===0&&h>="23:50")return f;const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-(dw===0?7:dw));return d.toISOString().slice(0,10)}
+  const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-((dw+6)%7)-(dw===1&&h<"08:00"?7:0)-1);return d.toISOString().slice(0,10)}
 /* Marcador en directo que publica el panel del entrenador (nodo «live») */
 let LV={},lvRaw="";
 /* En directo solo si el panel del entrenador sigue «vivo» (se refresca cada 2 min) y el cronómetro es razonable (una parte son 25 min):

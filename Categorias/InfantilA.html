@@ -1076,7 +1076,7 @@ function trimMin(m,k){if(!m.gm||!m.gm[k])return;if(!m.g||!m.g[k])delete m.gm[k];
 const mn=(m,n,g)=>{const t=(m.gm&&m.gm[n])||[];return t.length?t.map(x=>x+"'").join(", ")+(g>t.length?` +${g-t.length}`:""):"×"+g};let lvOn=false,lastP="";
 /* Tras "Final" el partido queda cerrado en portada (resultado, goles y FIN PARTIDO) hasta las 6:00 (Madrid) del lunes.
    Si acaba de lunes a viernes, hasta las 6:00 del día siguiente. */
-function holdEnd(fin){const d=new Date(fin).toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"}),t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+(7-t.getUTCDay())%7);return Math.max(madrid(t.toISOString().slice(0,10),"23:00"),+fin+36e5)}
+function holdEnd(fin){const d=new Date(fin).toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"}),t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+(7-t.getUTCDay())%7+1);return Math.max(madrid(t.toISOString().slice(0,10),"08:00"),+fin+36e5)}
 function liveM(real){if(!real&&TS.on)return TX();const now=Date.now(),hoyM=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"}),all=myM().filter(x=>x.h&&x.a);
  const ok=(x,fin)=>{const m=M(x.r.n,x.h),c=m.c;if(!!(c&&c.fin)!==fin)return false;const k=when(x).getTime(),st=c?Math.min(k-9e5,c.s||k):(m.t?k-9e5:1e18),en=fin?holdEnd(c.fin):(m.t?Math.max(k,c&&c.s||0):(c&&c.s)||k)+144e5;if(!m.t&&(m.d||x.r.d)>hoyM)return false;return now>=st&&now<en};
  return all.find(x=>ok(x,false))||all.slice().reverse().find(x=>ok(x,true))||null}
@@ -1183,9 +1183,9 @@ function hero(){const lv=liveM();lvOn=!!lv;if(lv)return liveHero(lv);const nx=ne
  <p class="hn-loc">${loc(nx.h,m)}</p>
  ${m.t&&fut&&!dn?`<div class="cd" id="cd" data-t="${when(nx).getTime()}"></div>`:""}${!dn&&!fut?`<p style="text-align:center;margin-top:12px">⏳ Resultado pendiente</p>`:""}${E()&&!dn?`<p style="text-align:center;margin-top:14px"><button onclick="startLive(${nx.r.n},${nx.h})">📡 Iniciar directo ahora</button></p>`:""}</div>`}
 function tick(){tickLive();const e=document.getElementById("cd");if(!e)return;let s=Math.max(0,(+e.dataset.t-Date.now())/1e3|0);const v=[[86400,"días"],[3600,"horas"],[60,"min"],[1,"seg"]];e.innerHTML=v.map(([k,l])=>{const n=s/k|0;s%=k;return`<div><b>${String(n).padStart(2,"0")}</b><span>${l}</span></div>`}).join("")}
-/* Jornada de la semana: hasta el domingo a las 23:00 (Madrid) de la semana de su fecha */
-function wkJ(){const mad=(y,m,d)=>{for(const o of [1,2]){const t=Date.UTC(y,m-1,d,23-o,0);if(+new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"numeric",hourCycle:"h23"}).format(t)===23)return t}return Date.UTC(y,m-1,d,22,0)};
- const fin=iso=>{const t=new Date(iso+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+(7-t.getUTCDay())%7);return mad(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate())};
+/* Jornada de la semana: hasta el lunes a las 08:00 (Madrid) de la semana de su fecha */
+function wkJ(){const mad=(y,m,d)=>{for(const o of [1,2]){const t=Date.UTC(y,m-1,d,8-o,0);if(+new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"numeric",hourCycle:"h23"}).format(t)===8)return t}return Date.UTC(y,m-1,d,7,0)};
+ const fin=iso=>{const t=new Date(iso+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+(7-t.getUTCDay())%7+1);return mad(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate())};
  const r=J.find(x=>x.d&&fin(x.d)>Date.now());return r?r.n:J.length}
 function jsel(){const c=wkJ();
  return`<div class="jsel"><button aria-label="Jornada anterior" ${jn<=1?"disabled":""} onclick="jn=${jn-1};jnAuto=false;render()">‹</button><select aria-label="Elegir jornada" onchange="jn=+this.value;jnAuto=false;render()">${J.map(r=>`<option value="${r.n}" ${jn==r.n?"selected":""}>Jornada ${r.n} · ${r.d.slice(8)}/${r.d.slice(5,7)}${r.n==c?" · actual":""}</option>`).join("")}</select><button aria-label="Jornada siguiente" ${jn>=J.length?"disabled":""} onclick="jn=${jn+1};jnAuto=false;render()">›</button></div>`}

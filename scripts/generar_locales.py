@@ -96,7 +96,7 @@ function descanso(j){
 
 function jsel(J,k){const j=J[k];
  return`<div class="jsel"><button aria-label="Jornada anterior" ${k<=0?"disabled":""} onclick="jn=${k>0?J[k-1].n:j.n};jnAuto=false;render()">‹</button><select aria-label="Elegir jornada" onchange="jn=+this.value;jnAuto=false;render()">${J.map(x=>{const f=x.partidos[0]?x.partidos[0].fecha:"";return`<option value="${x.n}" ${x.n===j.n?"selected":""}>Jornada ${x.n}${f?" · "+f.slice(8)+"/"+f.slice(5,7):""}${x.n===actual()?" · actual":""}</option>`}).join("")}</select><button aria-label="Jornada siguiente" ${k>=J.length-1?"disabled":""} onclick="jn=${k<J.length-1?J[k+1].n:j.n};jnAuto=false;render()">›</button></div>`}
-function actual(){const t=hoy(),p=D.jornadas.find(j=>j.partidos.some(x=>x.fecha>=t));return(p||D.jornadas[D.jornadas.length-1]||{n:1}).n}
+function actual(){const t=hoy(),h=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"}).format(new Date()),w=new Date(t+"T12:00:00Z"),dw=w.getUTCDay();w.setUTCDate(w.getUTCDate()-((dw+6)%7)-(dw===1&&h<"08:00"?7:0));const c=w.toISOString().slice(0,10),p=D.jornadas.find(j=>j.partidos.some(x=>x.fecha>=c));return(p||D.jornadas[D.jornadas.length-1]||{n:1}).n}
 
 function vistaJor(){
  const J=D.jornadas;if(!J.length)return`<div class="empty">Todavía no hay jornadas publicadas para esta categoría.</div>`;

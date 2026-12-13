@@ -70,13 +70,13 @@ async function rffm(grupo, n) {
 const esLocal = (c, p) => c.equipo ? String(p.CodEquipo_local) === String(c.equipo) : /JUNCAL/.test(norm(p.Nombre_equipo_local));
 const esVisit = (c, p) => c.equipo ? String(p.CodEquipo_visitante) === String(c.equipo) : /JUNCAL/.test(norm(p.Nombre_equipo_visitante));
 
-// Los partidos de la semana en curso se mantienen hasta el domingo a las 23:50 (hora de Madrid), ya jugados o no:
-// CORTE = el último domingo 23:50 ya pasado. Lo que empezó antes de ese momento ya no cuenta como "este fin de semana".
+// Los partidos de la semana en curso se mantienen hasta el lunes a las 08:00 (hora de Madrid), ya jugados o no:
+// CORTE = el último lunes 08:00 ya pasado. Lo que empezó antes de ese momento ya no cuenta como "este fin de semana".
 const isoMadrid = ms => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(ms);
 const CORTE = (() => {
   for (let k = 0; k <= 8; k++) {
     const f = isoMadrid(AHORA - k * 864e5);
-    if (new Date(f + "T12:00:00Z").getUTCDay() === 0 && madrid(f, "23:50") <= AHORA) return madrid(f, "23:50");
+    if (new Date(f + "T12:00:00Z").getUTCDay() === 1 && madrid(f, "08:00") <= AHORA) return madrid(f, "08:00");
   }
   return 0;
 })();

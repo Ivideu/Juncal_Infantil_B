@@ -53,7 +53,7 @@ function madrid(d, t) {
 
 async function rffm(grupo, n) {
   const url = `https://www.rffm.es/api/results?idGroup=${grupo}&round=${n}`;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
       const r = await fetch(url, { headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
@@ -87,10 +87,11 @@ async function siguiente(c, previo) {
   const base = previo && previo.jornada ? Math.min(previo.jornada, previo.pj || previo.jornada) : 1;
   const ini = Math.max(1, base - 1);
   let seguidos = 0, leidas = 0, ult = null, mejor = null, pj = 0, fallo = false;
+  const huecos = [];   // jornadas que la RFFM no devolvió: si el candidato es posterior a un hueco, no se fía (podría estar ahí el partido más próximo)
   const ent = v => /^\d+$/.test(String(v ?? "").trim()) ? +v : null;
   for (let r = ini; r < ini + 45; r++) {
     const d = await rffm(c.grupo, r);
-    if (!d) { if (++seguidos >= 2) { fallo = true; break; } continue; }   // la RFFM no responde: NO es «no quedan partidos»
+    if (!d) { huecos.push(r); if (++seguidos >= 2) { fallo = true; break; } continue; }   // la RFFM no responde: NO es «no quedan partidos»
     seguidos = 0;
     if (!d.partidos.length) break;
     leidas++;
@@ -123,6 +124,7 @@ async function siguiente(c, previo) {
     if (fechas.length && fechas[0] > mejor.fecha) break;
     await sleep(1200);
   }
+  if (mejor && huecos.some(h => h < mejor.r)) { console.warn(`  ${c.nombre}: jornada ${huecos.find(h => h < mejor.r)} sin leer antes de la ${mejor.r}, se descarta y se conserva lo guardado`); return { error: true }; }
   if (!mejor) return fallo ? { error: true } : null;   // con la RFFM caída se conserva el dato anterior (antes la ficha quedaba vacía)
   const { r, p, fecha, hora, res } = mejor, casa = esLocal(c, p);
   console.log(`  ${c.nombre}: jornada ${r}, ${p.Nombre_equipo_local} - ${p.Nombre_equipo_visitante}, ${fecha} ${hora}`);

@@ -23,10 +23,11 @@ const prev = hayEstado ? JSON.parse(fs.readFileSync(ESTADO, "utf8")) : {};
 const nuevo = {}, avisos = [];
 for (const [cat, nombreCat] of CATS) {
   let d; try { d = JSON.parse(fs.readFileSync(`datos-local/${cat}.json`, "utf8")); } catch { continue; }
+  const catK = cat + (d.fase_anteriores ? "~f" + (+d.fase_anteriores + 1) : "");   // la fase vigente guarda aparte los resultados del entrenador
   for (const j of d.jornadas || []) for (const p of j.partidos || []) {
     const eqs = [p.local, p.visitante].filter(ESJ); if (!eqs.length) continue;
-    const k = [cat, j.n, nrm(p.local), nrm(p.visitante)].join("|");
-    const man = (manual[cat] || {})[j.n + "_" + nrm(p.local) + "_" + nrm(p.visitante)];
+    const k = [catK, j.n, nrm(p.local), nrm(p.visitante)].join("|");
+    const man = (manual[catK] || {})[j.n + "_" + nrm(p.local) + "_" + nrm(p.visitante)];
     const usaMan = man && Number.isInteger(man.ga) && Number.isInteger(man.gb) && (p.ga == null || p.ini);
     const ga = usaMan ? man.ga : (p.ga ?? null), gb = usaMan ? man.gb : (p.gb ?? null);
     const completo = !!(p.fecha && p.hora && p.campo);

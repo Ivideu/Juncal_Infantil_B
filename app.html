@@ -208,7 +208,7 @@ function cardT(){const l=LV.pruebas;if(!LS.get("jb_test")||!l||(!lvAct(l)&&!lvSe
   <div class="bd">${l.fin?`<div class="when"><span class="pill d" style="font-size:.95rem;padding:3px 14px">Finalizado</span></div>`:lvBadge(l)}</div><div style="height:14px"></div></section>`}
 // Resultado manual de entrenadores (solo si el Ayuntamiento no lo ha publicado)
 function jornadasL(cat){
-  const d=LD[cat];if(!d)return null;const m=LR[cat]||{};
+  const d=LD[cat];if(!d)return null;const m=LR[cat+(d.fase_anteriores?"~f"+(+d.fase_anteriores+1):"")]||{};
   return (d.jornadas||[]).map(j=>({...j,partidos:(j.partidos||[]).map(p=>{
     if((p.ga==null&&p.gb==null)||p.ini){const r=m[j.n+"_"+nrm(p.local)+"_"+nrm(p.visitante)];if(r&&Number.isInteger(r.ga)&&Number.isInteger(r.gb))return {...p,ga:r.ga,gb:r.gb,man:1}}
     return p})}));

@@ -722,7 +722,12 @@ const NURIA="https://www.google.com/maps/search/?api=1&query="+encodeURIComponen
 const esNuria=c=>/nuria/i.test(c||"");
 const campoTxt=c=>{const m=String(c||"").match(/nuria[^\d]*(\d)/i);return esNuria(c)?"Nuria Fernández"+(m?" · Pab. "+m[1]:""):String(c||"")};
 const campoUrl=c=>esNuria(c)?NURIA:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c);
-let D=null,tab="jor",jn=1,jnAuto=true;
+let D=null,tab="jor",jn=1,jnAuto=true,PH=[],pi=0;
+/* Fases del campeonato (p. ej. «Campeón de invierno» y «Liga de campeón»): la última es la vigente; las anteriores están en <id>-fase<k>.json.
+   Los resultados del entrenador de la fase vigente se guardan aparte (<id>~f<n>) para no mezclarlos con los mismos cruces de la fase anterior. */
+function CK(){return PH.length>1&&pi===PH.length-1?CATL.id+"~f"+PH.length:CATL.id}
+function selFase(k){pi=k;D=PH[k];jnAuto=true;tab="jor";try{LM.apply(CK(),D.jornadas)}catch(e){}render()}
+function fasesHtml(){if(PH.length<2)return"";return`<div style="display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap">${PH.map((x,k)=>`<button onclick="selFase(${k})" style="flex:1;min-width:130px;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);font:700 13px inherit;cursor:pointer;${k===pi?"background:#f7c600;color:#0b2a6b;border-color:#f7c600":"background:rgba(255,255,255,.12);color:#fff"}">${k===PH.length-1?"▶ ":""}${esc(x.fase_nombre||("Fase "+(k+1)))}</button>`).join("")}</div>`}
 const E=()=>!!(window.LM&&LM.canEdit());
 
 const ZZ=`<span class="b zz" title="Descansa"><svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>`;
@@ -771,7 +776,7 @@ function vistaCla(){
 function setTb(){const tb=document.getElementById("topbar"),sp=document.getElementById("tbsp");if(tb&&sp&&tb.offsetHeight>0)sp.style.height=(tb.offsetHeight+4)+"px"}
 function render(){
  document.body.classList.toggle("edit",E());
- const tabs=[["jor","🗓 Jornadas"]];if(D&&(D.clasificacion||[]).length)tabs.push(["cla","🏆 Clasificación"]);
+ const tabs=[["jor","🗓 Jornadas"]];if(D&&((D.clasificacion||[]).length||PH.length>1))tabs.push(["cla","🏆 Clasificación"]);
  if(!tabs.some(t=>t[0]===tab))tab="jor";
  tabs.push(E()?["out","🔓 Salir"]:["log","🔒 Entrenadores"]);
  const SH={jor:"Jornadas",cla:"Clasif.",log:"Entrenadores",out:"Salir"};
@@ -780,7 +785,7 @@ function render(){
   return`<button class="${tab==k?"on":""}${k=="out"?" out":""}" onclick="${oc}"><span>${ic}</span><span>${SH[k]}</span></button>`}).join("");
  const app=document.getElementById("app");
  if(!D){app.innerHTML=`<div class="empty">${esc(MSG||"Cargando…")}</div>`}
- else app.innerHTML=(tab=="cla"?vistaCla():vistaJor())+`<p class="gap" style="text-align:center;margin:18px 0">Datos del <a href="https://deportes.ayto-torrejon.es/campeonatos-locales" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Ayuntamiento de Torrejón de Ardoz</a>${D.actualizado?" · actualizado "+esc(new Date(D.actualizado).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"})):""}</p>`;
+ else app.innerHTML=fasesHtml()+(tab=="cla"?vistaCla():vistaJor())+`<p class="gap" style="text-align:center;margin:18px 0">Datos del <a href="https://deportes.ayto-torrejon.es/campeonatos-locales" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Ayuntamiento de Torrejón de Ardoz</a>${D.actualizado?" · actualizado "+esc(new Date(D.actualizado).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"})):""}</p>`;
  setTb()}
 let MSG="";
 addEventListener("resize",setTb);
@@ -808,7 +813,7 @@ document.getElementById("app").addEventListener("click",e=>{
  const f=r.querySelector("form"),er=r.querySelector(".er"),ins=f.querySelectorAll("input");ins[0].focus();
  const guardar=async(ga,gb)=>{try{
    if(of&&ga!==null&&ga===of[0]&&gb===of[1]){ga=null;gb=null}   // igual que el oficial: no hay nada que corregir
-   await LM.save(CATL.id,+b.dataset.n,b.dataset.l,b.dataset.v,ga,gb,of);LM.apply(CATL.id,D.jornadas);render()}
+   await LM.save(CK(),+b.dataset.n,b.dataset.l,b.dataset.v,ga,gb,of);LM.apply(CK(),D.jornadas);render()}
   catch(x){er.hidden=false;er.textContent=x.message==="permiso"?"No se pudo guardar: la cuenta no tiene permiso (reglas de Firebase).":x.message==="sesión"?"La sesión ha caducado: vuelve a entrar.":"No se pudo guardar. Revisa la conexión."}};
  f.onsubmit=ev=>{ev.preventDefault();guardar(parseInt(ins[0].value,10),parseInt(ins[1].value,10))};
  const q=f.querySelector(".q");if(q)q.onclick=()=>guardar(null,null);
@@ -818,8 +823,9 @@ document.getElementById("app").addEventListener("click",e=>{
 render();
 const listo=new Promise(r=>document.readyState==="complete"?r():addEventListener("load",r,{once:true}));
 fetch("../../datos-local/"+CATL.id+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>listo.then(()=>d)).then(d=>{
- D=d;render();
- try{LM.onchange=()=>render();LM.load().then(()=>{LM.apply(CATL.id,D.jornadas);render()}).catch(()=>{});LM.restore().then(()=>render()).catch(()=>{})}catch(e){}
+ const n=+d.fase_anteriores||0;
+ return Promise.all(Array.from({length:n},(_,i)=>fetch("../../datos-local/"+CATL.id+"-fase"+(i+1)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null))).then(ar=>{PH=[...ar.filter(Boolean),d];pi=PH.length-1;D=d;render();
+ try{LM.onchange=()=>render();LM.load().then(()=>{LM.apply(CK(),D.jornadas);render()}).catch(()=>{});LM.restore().then(()=>render()).catch(()=>{})}catch(e){}})
 }).catch(()=>{MSG="Los datos de esta categoría todavía no se han cargado.";render()});
 
 const esMovil=()=>{try{const u=navigator.userAgentData;if(u&&typeof u.mobile==="boolean")return u.mobile}catch(e){}return /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)};

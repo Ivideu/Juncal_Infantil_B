@@ -574,6 +574,10 @@ def main():
                 clave_f = " ".join(sorted(f)) if f else ""
                 o = out if k == len(grupos) else {"id": cid, "nombre": nombre, "actualizado": ahora, "fuente": out["fuente"], "jornadas": [], "clasificacion": [], "avisos": []}
                 o["fase"] = clave_f
+                mn = next((re.search(r"Competici[oó]n:\s*(.+)", x) for x in tc if re.search(r"Competici[oó]n:\s*(.+)", x)), None) or next((re.search(r"CAMPEONATO:\s*\n\s*(.+)", x) for x in tj if re.search(r"CAMPEONATO:\s*\n\s*(.+)", x)), None)
+                if mn:
+                    nm = re.sub(r"(?i)\b(1ª|1º|2ª|fase)\b|\b(cadete|infantil|alevin|alevín|benjamin|benjamín|prebenjamin|prebenjamín)\b", "", mn.group(1)).strip()
+                    o["fase_nombre"] = re.sub(r"\s+", " ", nm).capitalize()
                 ruta_k = os.path.join(SALIDA, f"{cid}-fase{k}.json")
                 prev = cargar(ruta_k if k < len(grupos) else os.path.join(SALIDA, cid + ".json"))
                 if not prev and k == 1:
@@ -585,9 +589,6 @@ def main():
                         prev = {}
                     o["v_fase"] = 2
                 construir(o, tc, tj, pj, prev)
-                if k == len(grupos) and not o["clasificacion"] and o_prev and o_prev["clasificacion"]:
-                    # Es el mismo campeonato aunque el PDF lo llame distinto: la clasificación sigue acumulando los partidos anteriores
-                    o["clasificacion"] = o_prev["clasificacion"]; o["clasif_acumulada"] = True
                 o_prev = o
                 if k < len(grupos):
                     guardar(ruta_k, o)

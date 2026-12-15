@@ -452,6 +452,53 @@ def guardar(ruta, obj):
     return True
 
 
+def construir(out, textos_cal, textos_jor, pdfs_jor, anterior):
+    """Rellena out (jornadas, resultados y clasificación) con los textos de un mismo campeonato/fase."""
+    for t in textos_cal:
+        out["jornadas"], av = parse_calendario(t)
+        out["avisos"] += av
+    sp = lambda x: re.sub(r"\.\s+(?=\S)", ".", x) if x else x      # «Ciud. Torrejon» y «Ciud.Torrejon» son el mismo equipo
+    for j in out["jornadas"]:
+        j["descansa"] = sp(j.get("descansa"))
+        for q in j["partidos"]:
+            q["local"], q["visitante"] = sp(q["local"]), sp(q["visitante"])
+    conservar_resultados(out["jornadas"], anterior)
+    for t, dat in zip(textos_jor, pdfs_jor):
+        cl = parse_clasificacion(t)
+        if cl:
+            out["clasificacion"] = cl      # vale la ÚLTIMA clasificación leída (la más reciente), no la primera
+        if "nfrentamientos" in t:        # PDF «Jornada y Clasificación»: nombres y marcadores son imágenes -> OCR
+            try:
+                with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
+                    f.write(dat); ruta = f.name
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import ocr_jornada
+                res = ocr_jornada.leer(ruta)
+                aplicar_jornada_ocr(out["jornadas"], res["prev"], True, out["avisos"])
+                aplicar_jornada_ocr(out["jornadas"], res["next"], False, out["avisos"])
+            except Exception as e:
+                out["avisos"].append(f"No he podido leer las imágenes del PDF de jornada: {e}")
+            finally:
+                try: os.unlink(ruta)
+                except Exception: pass
+        else:                             # PDF de horarios con texto normal
+            js, av = parse_calendario(t)
+            aplicar_jornada_texto(out["jornadas"], js)
+    completar_nombres(out["clasificacion"], out["jornadas"], out["avisos"])
+
+STOP_FASE = {"DE", "LA", "EL", "1", "2", "3", "1A", "2A", "3A", "FASE", "CADETE", "INFANTIL", "ALEVIN", "BENJAMIN", "PREBENJAMIN", "CAMPEONATO", "COMPETICION"}
+def fase_de(t):
+    """Clave del campeonato/fase que nombra un PDF («Competición: …» en calendarios, «CAMPEONATO: …» en los de jornada)."""
+    m = re.search(r"Competici[oó]n:\s*(.+)", t) or re.search(r"CAMPEONATO:\s*\n\s*(.+)", t)
+    if not m:
+        return None
+    k = frozenset(w for w in re.findall(r"[A-Z0-9]+", fold(m.group(1))) if w not in STOP_FASE)
+    return k or None
+def es_calendario(t):
+    return "JORNADAS DEL CAMPEONATO" in t
+
+
+
 def main():
     solo = sys.argv[1] if len(sys.argv) > 1 else ""
     os.makedirs(os.path.join(SALIDA, "raw"), exist_ok=True)
@@ -489,31 +536,37 @@ def main():
         except Exception as e:      # un PDF caído no debe tumbar las demás categorías
             out["avisos"].append(f"Error al leer los PDF: {e}")
             fallos += 1
-        for t in textos_cal:
-            out["jornadas"], av = parse_calendario(t)
-            out["avisos"] += av
-        conservar_resultados(out["jornadas"], anterior)
+        # Fases: el Ayuntamiento cambia de campeonato (p. ej. «Campeón de invierno» → «Liga de campeón») y su calendario nuevo
+        # llega con jornada 1 otra vez. Cada fase se lee por separado: las anteriores se archivan en <id>-fase<k>.json y la última es la vigente.
+        fcal = fase_de(textos_cal[0]) if textos_cal else None
+        grupos = [[fcal, list(textos_cal[:1]), [], []]]
         for t, dat in zip(textos_jor, pdfs_jor):
-            if not out["clasificacion"]:
-                out["clasificacion"] = parse_clasificacion(t)
-            if "nfrentamientos" in t:        # PDF «Jornada y Clasificación»: nombres y marcadores son imágenes -> OCR
-                try:
-                    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
-                        f.write(dat); ruta = f.name
-                    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-                    import ocr_jornada
-                    res = ocr_jornada.leer(ruta)
-                    aplicar_jornada_ocr(out["jornadas"], res["prev"], True, out["avisos"])
-                    aplicar_jornada_ocr(out["jornadas"], res["next"], False, out["avisos"])
-                except Exception as e:
-                    out["avisos"].append(f"No he podido leer las imágenes del PDF de jornada: {e}")
-                finally:
-                    try: os.unlink(ruta)
-                    except Exception: pass
-            else:                             # PDF de horarios con texto normal
-                js, av = parse_calendario(t)
-                aplicar_jornada_texto(out["jornadas"], js)
-        completar_nombres(out["clasificacion"], out["jornadas"], out["avisos"])
+            f = fase_de(t)
+            if es_calendario(t) and f and fcal and f != fcal and all(g[0] != f for g in grupos):
+                grupos.append([f, [t], [], []]); continue
+            g = next((g for g in grupos if f and g[0] == f), grupos[-1] if f else grupos[0])
+            g[2].append(t); g[3].append(dat)
+        def cargar(ruta):
+            try: return json.load(open(ruta, encoding="utf-8"))
+            except (OSError, ValueError): return {}
+        if len(grupos) == 1:
+            construir(out, textos_cal, textos_jor, pdfs_jor, anterior)
+        else:
+            for k, (f, tc, tj, pj) in enumerate(grupos, 1):
+                clave_f = " ".join(sorted(f)) if f else ""
+                o = out if k == len(grupos) else {"id": cid, "nombre": nombre, "actualizado": ahora, "fuente": out["fuente"], "jornadas": [], "clasificacion": [], "avisos": []}
+                o["fase"] = clave_f
+                ruta_k = os.path.join(SALIDA, f"{cid}-fase{k}.json")
+                prev = cargar(ruta_k if k < len(grupos) else os.path.join(SALIDA, cid + ".json"))
+                if not prev and k == 1:
+                    prev = anterior if not anterior.get("fase") else {}
+                if prev.get("fase", clave_f) != clave_f:
+                    prev = {}
+                construir(o, tc, tj, pj, prev)
+                if k < len(grupos):
+                    guardar(ruta_k, o)
+                    print(f"  {nombre}: fase archivada {k} ({clave_f}) → {os.path.basename(ruta_k)}")
+            out["fase_anteriores"] = len(grupos) - 1
         equipos = sorted({p[k] for j in out["jornadas"] for p in j["partidos"] for k in ("local", "visitante")})
         n_part = sum(len(j["partidos"]) for j in out["jornadas"])
         jug = sum(1 for j in out["jornadas"] for p in j["partidos"] if "ga" in p)

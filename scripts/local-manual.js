@@ -20,7 +20,7 @@
       const m = (LM.data || {})[cat] || {};
       (jornadas || []).forEach(j => (j.partidos || []).forEach(p => {
         if (p.man) { if (p.ig) { p.ga = p.ig[0]; p.gb = p.ig[1]; delete p.ig; } else { delete p.ga; delete p.gb; } delete p.man; }
-        const r = m[LM.key(j.n, p.local, p.visitante)], ok = r && Number.isInteger(r.ga) && Number.isInteger(r.gb);
+        const r = m[LM.key(j.n, p.local, p.visitante)], ok = r && Number.isInteger(r.ga) && Number.isInteger(r.gb) && !(p.fecha && r.t && String(r.t).slice(0, 10) < p.fecha);   // un resultado apuntado ANTES del partido es de otra fase (mismo cruce, jornada con el mismo número)
         if ((p.ga == null && p.gb == null) || p.ini) {   // p.ini: resultado inicial cargado por el club; un resultado manual lo sustituye
           if (ok) { if (p.ga != null) p.ig = [p.ga, p.gb]; p.ga = r.ga; p.gb = r.gb; p.man = 1; }
         } else if (ok && r.of && r.of.a === p.ga && r.of.b === p.gb && (r.ga !== p.ga || r.gb !== p.gb)) {

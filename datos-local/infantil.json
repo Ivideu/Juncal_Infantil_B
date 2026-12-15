@@ -1,13 +1,14 @@
 {
  "id": "infantil",
  "nombre": "Infantil",
- "actualizado": "2026-12-01T17:01:24Z",
+ "actualizado": "2026-12-15T18:15:22Z",
  "fuente": {
   "calendario": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20INFANTI%20LIGA%20DE%20CAMPE%C3%93N%202627.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO INFANTI LIGA DE CAMPEÓN 2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20INFANTIL%2012%20DE%20DICIEMBRE.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS INFANTIL 12 DE DICIEMBRE.pdf",
+   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO INFANTIL 20 DE DICIEMBRE.pdf"
   ]
  },
  "jornadas": [
@@ -370,7 +371,9 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 0,
+     "gb": 13
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
@@ -378,7 +381,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "9:00"
+     "hora": "9:00",
+     "ga": 1,
+     "gb": 3
     },
     {
      "local": "Torrijas FC",
@@ -386,7 +391,9 @@
      "campo": "NURIA FDEZ 3",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "15:00"
+     "hora": "15:00",
+     "ga": 2,
+     "gb": 3
     },
     {
      "local": "Veredillas",
@@ -394,7 +401,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "16:00"
+     "hora": "16:00",
+     "ga": 0,
+     "gb": 2
     },
     {
      "local": "Ciud.Torrejon \"B\"",
@@ -402,7 +411,9 @@
      "campo": "NURIA FDEZ 3",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "14:00"
+     "hora": "14:00",
+     "ga": 0,
+     "gb": 5
     }
    ]
   },
@@ -413,42 +424,42 @@
     {
      "local": "Severo Torrejon",
      "visitante": "Ciud.Torrejon \"B\"",
-     "campo": "",
-     "fecha": "2026-12-19",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 2",
+     "fecha": "2026-12-20",
+     "dia": "D",
+     "hora": "11:00"
     },
     {
      "local": "Torrejon Sala",
      "visitante": "Rivillos Limones 5 \"B\"",
-     "campo": "",
-     "fecha": "2026-12-19",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 1",
+     "fecha": "2026-12-20",
+     "dia": "D",
+     "hora": "10:00"
     },
     {
      "local": "Ciud.Torrejon \"A\"",
      "visitante": "Rivillos Limones 5 \"A\"",
-     "campo": "",
-     "fecha": "2026-12-19",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 2",
+     "fecha": "2026-12-20",
+     "dia": "D",
+     "hora": "13:00"
     },
     {
      "local": "Torrejon Juncal \"A\"",
      "visitante": "Torrijas FC",
-     "campo": "",
-     "fecha": "2026-12-19",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 2",
+     "fecha": "2026-12-20",
+     "dia": "D",
+     "hora": "12:00"
     },
     {
      "local": "Leon Felipe",
      "visitante": "Veredillas",
-     "campo": "",
-     "fecha": "2026-12-19",
-     "dia": "S",
-     "hora": ""
+     "campo": "NURIA FDEZ 1",
+     "fecha": "2026-12-20",
+     "dia": "D",
+     "hora": "11:00"
     }
    ]
   },
@@ -1184,7 +1195,7 @@
   },
   {
    "pos": 8,
-   "equipo": "Rivillos Limones 5 \"A\"",
+   "equipo": "Rivillos Limones 5 \"B\"",
    "pj": 5,
    "g": 1,
    "e": 2,
@@ -1208,7 +1219,7 @@
   },
   {
    "pos": 10,
-   "equipo": "Rivillos Limones 5 \"B\"",
+   "equipo": "Rivillos Limones 5 \"A\"",
    "pj": 5,
    "g": 0,
    "e": 1,

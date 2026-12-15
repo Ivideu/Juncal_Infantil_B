@@ -1,13 +1,14 @@
 {
  "id": "alevin",
  "nombre": "Alevín",
- "actualizado": "2026-12-01T17:01:24Z",
+ "actualizado": "2026-12-15T18:15:22Z",
  "fuente": {
   "calendario": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20FASE%20DE%20CAMPE%C3%93N%20ALEVIN%20.2627.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO FASE DE CAMPEÓN ALEVIN .2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20ALEVIN%2012%20DE%20DICIEMBRE.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS ALEVIN 12 DE DICIEMBRE.pdf",
+   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO ALEVIN  19 DE DICIEMBRE.pdf"
   ]
  },
  "jornadas": [
@@ -309,7 +310,9 @@
      "campo": "J.A.PARAISO",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "15:00"
+     "hora": "15:00",
+     "ga": 5,
+     "gb": 5
     },
     {
      "local": "Rivillos Limones 5 \"B\"",
@@ -317,7 +320,9 @@
      "campo": "NURIA FDEZ 3",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "16:00"
+     "hora": "16:00",
+     "ga": 2,
+     "gb": 6
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
@@ -325,7 +330,9 @@
      "campo": "J.A.PARAISO",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "16:00"
+     "hora": "16:00",
+     "ga": 11,
+     "gb": 0
     },
     {
      "local": "Ciudad de Torrejon",
@@ -333,7 +340,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-12",
      "dia": "S",
-     "hora": "15:00"
+     "hora": "15:00",
+     "ga": 8,
+     "gb": 4
     }
    ]
   },
@@ -344,34 +353,34 @@
     {
      "local": "Severo T.Amarillo",
      "visitante": "Ciudad de Torrejon",
-     "campo": "",
+     "campo": "J.A.PARAISO",
      "fecha": "2026-12-19",
      "dia": "S",
-     "hora": ""
+     "hora": "15:00"
     },
     {
      "local": "Torrejon Sala",
      "visitante": "Severo T.Rojo",
-     "campo": "",
+     "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-19",
      "dia": "S",
-     "hora": ""
+     "hora": "15:00"
     },
     {
      "local": "Humanitas",
      "visitante": "Rivillos Limones 5 \"B\"",
-     "campo": "",
+     "campo": "NURIA FDEZ 3",
      "fecha": "2026-12-19",
      "dia": "S",
-     "hora": ""
+     "hora": "15:00"
     },
     {
      "local": "Torrejon Juncal",
      "visitante": "Rivillos Limones 5 \"A\"",
-     "campo": "",
+     "campo": "NURIA FDEZ 1",
      "fecha": "2026-12-19",
      "dia": "S",
-     "hora": ""
+     "hora": "15:00"
     }
    ]
   },
@@ -759,7 +768,7 @@
  "clasificacion": [
   {
    "pos": 1,
-   "equipo": "Rivillos Limones 5 \"A\"",
+   "equipo": "Rivillos Limones 5 \"B\"",
    "pj": 5,
    "g": 4,
    "e": 0,
@@ -855,7 +864,7 @@
   },
   {
    "pos": 9,
-   "equipo": "Rivillos Limones 5 \"B\"",
+   "equipo": "Rivillos Limones 5 \"A\"",
    "pj": 5,
    "g": 0,
    "e": 0,

@@ -1,13 +1,15 @@
 {
  "id": "cadete",
  "nombre": "Cadete",
- "actualizado": "2026-12-01T16:02:03Z",
+ "actualizado": "2026-12-15T18:15:22Z",
  "fuente": {
   "calendario": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20CADETE%20CAMPEON%20DE%20INVIERNO%20.2627.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO CADETE CAMPEON DE INVIERNO .2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20CADETE%20%2013%20DICIEMBRE.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS CADETE  13 DICIEMBRE.pdf",
+   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/CLASIFICACION FINAL 1º FASE DE INVIERNO CADETE.pdf",
+   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO CADETE LIGA DE CAMPEON 19 DICIEMBRE.pdf"
   ]
  },
  "jornadas": [
@@ -18,8 +20,8 @@
     {
      "local": "Leon Felipe",
      "visitante": "Rivillos Limones 5 \"B\"",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-10-17",
+     "campo": "NURIA FDEZ 2",
+     "fecha": "2026-12-19",
      "dia": "S",
      "hora": "9:00",
      "ga": 11,
@@ -29,8 +31,8 @@
     {
      "local": "Torrejon Juncal",
      "visitante": "Severo Torrejon",
-     "campo": "NURIA FDEZ 2",
-     "fecha": "2026-10-17",
+     "campo": "J.GARBAJOSA",
+     "fecha": "2026-12-19",
      "dia": "S",
      "hora": "9:00",
      "ga": 1,
@@ -40,8 +42,8 @@
     {
      "local": "Ciud.Torrejon \"B\"",
      "visitante": "Ciud.Torrejon \"A\"",
-     "campo": "NURIA FDEZ 3",
-     "fecha": "2026-10-17",
+     "campo": "NURIA FDEZ 1",
+     "fecha": "2026-12-19",
      "dia": "S",
      "hora": "9:00",
      "ga": 4,
@@ -246,7 +248,9 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-12-13",
      "dia": "D",
-     "hora": "11:00"
+     "hora": "11:00",
+     "ga": 2,
+     "gb": 2
     },
     {
      "local": "Rivillos Limones 5 \"B\"",
@@ -254,7 +258,9 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-12-13",
      "dia": "D",
-     "hora": "10:00"
+     "hora": "10:00",
+     "ga": 1,
+     "gb": 3
     },
     {
      "local": "Rivillos Limones 5 \"A\"",
@@ -262,7 +268,9 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-13",
      "dia": "D",
-     "hora": "10:00"
+     "hora": "10:00",
+     "ga": 0,
+     "gb": 4
     }
    ]
   }
@@ -318,7 +326,7 @@
   },
   {
    "pos": 5,
-   "equipo": "Rivillos Limones 5 \"A\"",
+   "equipo": "Rivillos Limones",
    "pj": 5,
    "g": 2,
    "e": 1,
@@ -342,7 +350,7 @@
   },
   {
    "pos": 7,
-   "equipo": "Rivillos Limones 5 \"B\"",
+   "equipo": "Rivillos Limones",
    "pj": 5,
    "g": 0,
    "e": 0,
@@ -353,7 +361,10 @@
    "pts": 0
   }
  ],
- "avisos": [],
+ "avisos": [
+  "El PDF de jornada habla de la jornada 8, que no está en el calendario",
+  "Clasificación: no puedo distinguir entre Rivillos Limones 5 \"A\", Rivillos Limones 5 \"B\" con los resultados conocidos"
+ ],
  "equipos": [
   "Ciud.Torrejon \"A\"",
   "Ciud.Torrejon \"B\"",

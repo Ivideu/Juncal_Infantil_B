@@ -1,6 +1,6 @@
 {
  "cadete|1|torrejonjuncal|severotorrejon": {
-  "f": "2026-10-17|9:00|NURIA FDEZ 2",
+  "f": "2026-12-19|9:00|J.GARBAJOSA",
   "r": "1-4",
   "c": true
  },
@@ -26,7 +26,7 @@
  },
  "cadete|7|rivilloslimones5b|torrejonjuncal": {
   "f": "2026-12-13|10:00|NURIA FDEZ 1",
-  "r": "",
+  "r": "1-3",
   "c": true
  },
  "infantil|1|torrejonjuncalb|severotorrejon": {
@@ -86,13 +86,13 @@
  },
  "infantil|7|veredillas|torrejonjuncalb": {
   "f": "2026-12-12|16:00|NURIA FDEZ 2",
-  "r": "",
+  "r": "0-2",
   "c": true
  },
  "infantil|8|torrejonjuncala|torrijasfc": {
-  "f": "2026-12-19||",
+  "f": "2026-12-20|12:00|NURIA FDEZ 2",
   "r": "",
-  "c": false
+  "c": true
  },
  "infantil|9|rivilloslimones5a|torrejonjuncala": {
   "f": "2027-01-16||",
@@ -276,13 +276,13 @@
  },
  "alevin|7|ciudaddetorrejon|zarzuelatjuncal": {
   "f": "2026-12-12|15:00|NURIA FDEZ 2",
-  "r": "",
+  "r": "8-4",
   "c": true
  },
  "alevin|8|torrejonjuncal|rivilloslimones5a": {
-  "f": "2026-12-19||",
+  "f": "2026-12-19|15:00|NURIA FDEZ 1",
   "r": "",
-  "c": false
+  "c": true
  },
  "alevin|9|rivilloslimones5b|torrejonjuncal": {
   "f": "2027-01-16||",
@@ -431,18 +431,18 @@
  },
  "benjamin|7|zarzuelatjuncal|humanitas": {
   "f": "2026-12-12|14:00|NURIA FDEZ 1",
-  "r": "",
+  "r": "8-1",
   "c": true
  },
  "benjamin|7|ciudtorrejona|torrejonjuncal": {
   "f": "2026-12-12|9:00|J.GARBAJOSA",
-  "r": "",
+  "r": "9-0",
   "c": true
  },
  "benjamin|8|torrejonjuncal|zarzuelatjuncal": {
-  "f": "2026-12-19||",
+  "f": "2026-12-19|10:00|NURIA FDEZ 2",
   "r": "",
-  "c": false
+  "c": true
  },
  "benjamin|9|rivilloslimones5a|torrejonjuncal": {
   "f": "2027-01-16||",
@@ -620,14 +620,14 @@
   "c": true
  },
  "prebenjamin|8|torrjuncalsevero|cfsbarriodel": {
-  "f": "2026-12-19||",
+  "f": "2026-12-19|10:00|NURIA FDEZ 1",
   "r": "",
-  "c": false
+  "c": true
  },
  "prebenjamin|8|torrjucalzarzuela|rivilloslimones5": {
-  "f": "2026-12-19||",
+  "f": "2026-12-19|12:00|NURIA FDEZ 1",
   "r": "",
-  "c": false
+  "c": true
  },
  "prebenjamin|9|torrejonsalaa|torrjuncalsevero": {
   "f": "2027-01-16||",

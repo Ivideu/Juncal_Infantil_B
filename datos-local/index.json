@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T17:01:24Z",
+ "actualizado": "2026-12-15T18:15:22Z",
  "categorias": [
   {
    "id": "cadete",
@@ -7,10 +7,10 @@
    "equipos": 7,
    "jornadas": 7,
    "partidos": 21,
-   "jugados": 18,
+   "jugados": 21,
    "juncal": true,
-   "avisos": 0,
-   "actualizado": "2026-12-01T17:01:24Z"
+   "avisos": 2,
+   "actualizado": "2026-12-15T18:15:22Z"
   },
   {
    "id": "infantil",
@@ -18,10 +18,10 @@
    "equipos": 11,
    "jornadas": 22,
    "partidos": 110,
-   "jugados": 29,
+   "jugados": 34,
    "juncal": true,
    "avisos": 0,
-   "actualizado": "2026-12-01T17:01:24Z"
+   "actualizado": "2026-12-15T18:15:22Z"
   },
   {
    "id": "alevin",
@@ -29,10 +29,10 @@
    "equipos": 9,
    "jornadas": 18,
    "partidos": 72,
-   "jugados": 24,
+   "jugados": 28,
    "juncal": true,
    "avisos": 0,
-   "actualizado": "2026-12-01T17:01:24Z"
+   "actualizado": "2026-12-15T18:15:22Z"
   },
   {
    "id": "benjamin",
@@ -40,10 +40,10 @@
    "equipos": 10,
    "jornadas": 18,
    "partidos": 90,
-   "jugados": 30,
+   "jugados": 35,
    "juncal": true,
    "avisos": 0,
-   "actualizado": "2026-12-01T17:01:24Z"
+   "actualizado": "2026-12-15T18:15:22Z"
   },
   {
    "id": "prebenjamin",
@@ -54,7 +54,7 @@
    "jugados": 0,
    "juncal": true,
    "avisos": 0,
-   "actualizado": "2026-12-01T17:01:24Z"
+   "actualizado": "2026-12-15T18:15:22Z"
   }
  ]
 }

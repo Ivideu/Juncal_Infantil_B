@@ -83,13 +83,31 @@ def diagnostico(cid, i, datos):
 
 
 def descubrir_enlaces():
-    # Con parámetro cambiante y sin caché: la web del Ayuntamiento puede servir a GitHub una copia antigua de la página
-    pagina = descargar(PAGINA + "?nocache=" + str(int(time.time()))).decode("utf-8", "replace")
+    # Con parámetro cambiante y sin caché: la web del Ayuntamiento puede servir a GitHub una copia antigua de la página.
+    # Si la web falla (503, bloqueo...), se reintenta y, como último recurso, se reutilizan los enlaces de la última ejecución.
+    pagina = None
+    for intento in range(3):
+        for url in (PAGINA + "?nocache=" + str(int(time.time())), PAGINA):
+            try:
+                pagina = descargar(url).decode("utf-8", "replace")
+                break
+            except Exception as e:
+                print(f"Aviso: no se pudo leer {url}: {e}")
+        if pagina:
+            break
+        time.sleep(5 * (intento + 1))
     enlaces = []
-    for h in re.findall(r"""href\s*=\s*["']([^"']+?\.pdf)["']""", pagina, flags=re.I):
-        enlaces.append(urljoin(PAGINA, html.unescape(h)))
-    if not enlaces:
-        raise SystemExit("No encuentro ningún PDF en la página de Campeonatos Locales: ¿ha cambiado su estructura?")
+    if pagina:
+        for h in re.findall(r"""href\s*=\s*["']([^"']+?\.pdf)["']""", pagina, flags=re.I):
+            enlaces.append(urljoin(PAGINA, html.unescape(h)))
+        if not enlaces:
+            raise SystemExit("No encuentro ningún PDF en la página de Campeonatos Locales: ¿ha cambiado su estructura?")
+    else:
+        ruta = os.path.join(SALIDA, "raw", "enlaces.txt")
+        if not os.path.isfile(ruta):
+            raise SystemExit("La web del Ayuntamiento no responde y no hay enlaces guardados de otra ejecución")
+        print("Web caída: uso los enlaces de la última ejecución")
+        enlaces = [l.strip() for l in open(ruta, encoding="utf-8") if l.strip()]
     enlaces = list(dict.fromkeys(enlaces))
     return enlaces + pdfs_manuales()
 

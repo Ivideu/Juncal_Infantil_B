@@ -1,14 +1,13 @@
 {
  "id": "alevin",
  "nombre": "Alevín",
- "actualizado": "2026-12-15T19:02:02Z",
+ "actualizado": "2026-12-15T22:18:23Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO FASE DE CAMPEÓN ALEVIN .2627.pdf"
   ],
   "jornada": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS ALEVIN 12 DE DICIEMBRE.pdf",
-   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO ALEVIN  19 DE DICIEMBRE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO ALEVIN  19 DE DICIEMBRE.pdf"
   ]
  },
@@ -769,86 +768,86 @@
  "clasificacion": [
   {
    "pos": 1,
-   "equipo": "Rivillos Limones 5 \"B\"",
-   "pj": 5,
-   "g": 4,
+   "equipo": "Rivillos Limones 5 \"A\"",
+   "pj": 6,
+   "g": 5,
    "e": 0,
    "p": 1,
-   "gf": 28,
+   "gf": 39,
    "gc": 8,
-   "dg": 20,
-   "pts": 12
+   "dg": 31,
+   "pts": 15
   },
   {
    "pos": 2,
    "equipo": "Torrejon Sala",
-   "pj": 5,
-   "g": 4,
+   "pj": 6,
+   "g": 5,
    "e": 0,
    "p": 1,
-   "gf": 28,
-   "gc": 17,
-   "dg": 11,
-   "pts": 12
+   "gf": 34,
+   "gc": 19,
+   "dg": 15,
+   "pts": 15
   },
   {
    "pos": 3,
    "equipo": "Ciudad de Torrejon",
-   "pj": 6,
-   "g": 4,
+   "pj": 7,
+   "g": 5,
    "e": 0,
    "p": 2,
-   "gf": 29,
-   "gc": 12,
-   "dg": 17,
-   "pts": 12
+   "gf": 37,
+   "gc": 16,
+   "dg": 21,
+   "pts": 15
   },
   {
    "pos": 4,
-   "equipo": "Humanitas",
-   "pj": 5,
+   "equipo": "Severo T.Rojo",
+   "pj": 6,
    "g": 3,
-   "e": 0,
+   "e": 1,
    "p": 2,
-   "gf": 22,
+   "gf": 14,
    "gc": 16,
-   "dg": 6,
-   "pts": 9
+   "dg": -2,
+   "pts": 10
   },
   {
    "pos": 5,
-   "equipo": "Severo T.Rojo",
-   "pj": 5,
+   "equipo": "Severo T.Amarillo",
+   "pj": 6,
    "g": 3,
-   "e": 0,
+   "e": 1,
    "p": 2,
-   "gf": 9,
-   "gc": 11,
-   "dg": -2,
-   "pts": 9
+   "gf": 25,
+   "gc": 31,
+   "dg": -6,
+   "pts": 10
   },
   {
    "pos": 6,
    "equipo": "Zarzuela T.Juncal",
-   "pj": 6,
+   "pj": 7,
    "g": 3,
    "e": 0,
-   "p": 3,
-   "gf": 16,
-   "gc": 16,
-   "dg": 0,
+   "p": 4,
+   "gf": 20,
+   "gc": 24,
+   "dg": -4,
    "pts": 9
   },
   {
    "pos": 7,
-   "equipo": "Severo T.Amarillo",
-   "pj": 5,
+   "equipo": "Humanitas",
+   "pj": 6,
    "g": 3,
    "e": 0,
-   "p": 2,
-   "gf": 20,
-   "gc": 26,
-   "dg": -6,
+   "p": 3,
+   "gf": 22,
+   "gc": 27,
+   "dg": -5,
    "pts": 9
   },
   {
@@ -865,14 +864,14 @@
   },
   {
    "pos": 9,
-   "equipo": "Rivillos Limones 5 \"A\"",
-   "pj": 5,
+   "equipo": "Rivillos Limones 5 \"B\"",
+   "pj": 6,
    "g": 0,
    "e": 0,
-   "p": 5,
-   "gf": 6,
-   "gc": 33,
-   "dg": -27,
+   "p": 6,
+   "gf": 8,
+   "gc": 39,
+   "dg": -31,
    "pts": 0
   }
  ],

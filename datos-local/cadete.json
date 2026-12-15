@@ -1,7 +1,7 @@
 {
  "id": "cadete",
  "nombre": "Cadete",
- "actualizado": "2026-12-15T22:18:23Z",
+ "actualizado": "2026-12-15T22:25:43Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO CADETE CAMPEON DE INVIERNO .2627.pdf"
@@ -23,10 +23,7 @@
      "campo": "NURIA FDEZ 2",
      "fecha": "2026-12-19",
      "dia": "S",
-     "hora": "9:00",
-     "ga": 11,
-     "gb": 0,
-     "ini": true
+     "hora": "9:00"
     },
     {
      "local": "Torrejon Juncal",
@@ -34,10 +31,7 @@
      "campo": "J.GARBAJOSA",
      "fecha": "2026-12-19",
      "dia": "S",
-     "hora": "9:00",
-     "ga": 1,
-     "gb": 4,
-     "ini": true
+     "hora": "9:00"
     },
     {
      "local": "Ciud.Torrejon \"B\"",
@@ -45,10 +39,7 @@
      "campo": "NURIA FDEZ 1",
      "fecha": "2026-12-19",
      "dia": "S",
-     "hora": "9:00",
-     "ga": 4,
-     "gb": 2,
-     "ini": true
+     "hora": "9:00"
     }
    ]
   }
@@ -56,6 +47,7 @@
  "clasificacion": [],
  "avisos": [],
  "fase": "CAMPEON LIGA",
+ "v_fase": 2,
  "fase_anteriores": 1,
  "equipos": [
   "Ciud.Torrejon \"A\"",

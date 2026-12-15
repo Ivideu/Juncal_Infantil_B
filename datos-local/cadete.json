@@ -1,13 +1,15 @@
 {
  "id": "cadete",
  "nombre": "Cadete",
- "actualizado": "2026-12-15T18:15:22Z",
+ "actualizado": "2026-12-15T19:02:02Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO CADETE CAMPEON DE INVIERNO .2627.pdf"
   ],
   "jornada": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS CADETE  13 DICIEMBRE.pdf",
+   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/CLASIFICACION FINAL 1º FASE DE INVIERNO CADETE.pdf",
+   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO CADETE LIGA DE CAMPEON 19 DICIEMBRE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/CLASIFICACION FINAL 1º FASE DE INVIERNO CADETE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO CADETE LIGA DE CAMPEON 19 DICIEMBRE.pdf"
   ]
@@ -362,6 +364,7 @@
   }
  ],
  "avisos": [
+  "El PDF de jornada habla de la jornada 8, que no está en el calendario",
   "El PDF de jornada habla de la jornada 8, que no está en el calendario",
   "Clasificación: no puedo distinguir entre Rivillos Limones 5 \"A\", Rivillos Limones 5 \"B\" con los resultados conocidos"
  ],

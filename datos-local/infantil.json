@@ -1,13 +1,14 @@
 {
  "id": "infantil",
  "nombre": "Infantil",
- "actualizado": "2026-12-15T18:15:22Z",
+ "actualizado": "2026-12-15T19:02:02Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO INFANTI LIGA DE CAMPEÓN 2627.pdf"
   ],
   "jornada": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS INFANTIL 12 DE DICIEMBRE.pdf",
+   "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO INFANTIL 20 DE DICIEMBRE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO INFANTIL 20 DE DICIEMBRE.pdf"
   ]
  },

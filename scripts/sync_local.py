@@ -569,6 +569,7 @@ def main():
         if len(grupos) == 1:
             construir(out, textos_cal, textos_jor, pdfs_jor, anterior)
         else:
+            o_prev = None
             for k, (f, tc, tj, pj) in enumerate(grupos, 1):
                 clave_f = " ".join(sorted(f)) if f else ""
                 o = out if k == len(grupos) else {"id": cid, "nombre": nombre, "actualizado": ahora, "fuente": out["fuente"], "jornadas": [], "clasificacion": [], "avisos": []}
@@ -584,6 +585,10 @@ def main():
                         prev = {}
                     o["v_fase"] = 2
                 construir(o, tc, tj, pj, prev)
+                if k == len(grupos) and not o["clasificacion"] and o_prev and o_prev["clasificacion"]:
+                    # Es el mismo campeonato aunque el PDF lo llame distinto: la clasificación sigue acumulando los partidos anteriores
+                    o["clasificacion"] = o_prev["clasificacion"]; o["clasif_acumulada"] = True
+                o_prev = o
                 if k < len(grupos):
                     guardar(ruta_k, o)
                     print(f"  {nombre}: fase archivada {k} ({clave_f}) → {os.path.basename(ruta_k)}")

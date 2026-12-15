@@ -6,7 +6,7 @@ name: Sincronizar competición local
 # Manual: Actions → «Sincronizar competición local» → Run workflow (opcional: id de una sola categoría, ej. infantil).
 on:
   push:
-    paths: ["scripts/sync_local.py", ".github/workflows/sync-local.yml"]
+    paths: ["scripts/sync_local.py", ".github/workflows/sync-local.yml", "pdf-local/**"]
     branches: [main]
   workflow_dispatch:
     inputs:

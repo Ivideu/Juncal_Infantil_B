@@ -46,6 +46,8 @@ def bonito(s):
 
 
 def descargar(url):
+    if os.path.isfile(url):
+        return open(url, "rb").read()
     req = Request(quote(url, safe=":/%?=&+"), headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
                                                       "Cache-Control": "no-cache", "Pragma": "no-cache", "Accept-Language": "es-ES,es;q=0.9"})
     with urlopen(req, timeout=60) as r:
@@ -89,7 +91,21 @@ def descubrir_enlaces():
     if not enlaces:
         raise SystemExit("No encuentro ningún PDF en la página de Campeonatos Locales: ¿ha cambiado su estructura?")
     enlaces = list(dict.fromkeys(enlaces))
-    return enlaces + [u for u in sondear(enlaces) if u not in enlaces]
+    return enlaces + pdfs_manuales()
+
+
+def pdfs_manuales():
+    """PDF que llegan por WhatsApp (el Ayuntamiento tarda en subirlos): se dejan en la carpeta pdf-local/ y se leen como los de la web, después de ellos y por orden de día."""
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pdf-local")
+    if not os.path.isdir(d):
+        return []
+    fs = [os.path.join(d, f) for f in os.listdir(d) if f.lower().endswith(".pdf")]
+    def dia(f):
+        m = re.search(r"(\d{1,2})\s*(?:DE\s+)?(?:Y\s*\d+\s*)?(?:DE\s+)?[A-ZÁÉÍÓÚ]{5,}", fold(os.path.basename(f)))
+        return (int(m.group(1)) if m else 0, os.path.basename(f))
+    fs.sort(key=dia)
+    print(f"{len(fs)} PDF manuales en pdf-local/")
+    return fs
 
 
 def sondear(enlaces):
@@ -139,7 +155,7 @@ def elegir(enlaces, palabras):
             continue
         if n.startswith("CALENDARIO"):
             cal.append(u)
-        elif n.startswith("HORARIOS"):
+        elif n.startswith("HORARIO"):
             jor.append(u)
     return cal, jor
 

@@ -1,4 +1,4 @@
 PDF de horarios/resultados que llegan por WhatsApp antes de que los suba el Ayuntamiento.
 Subir aquí el PDF con su nombre original (ej. "HORARIO INFANTIL 20 DE DICIEMBRE.pdf"): al guardarlo se lanza solo la sincronización de la competición local.
-El nombre debe llevar la categoría (CADETE, INFANTIL, ALEVIN, BENJAMIN, PREBENJAMIN) y empezar por HORARIO o HORARIOS.
+El nombre debe llevar la categoría (CADETE, INFANTIL, ALEVIN, BENJAMIN, PREBENJAMIN) y empezar por HORARIO, HORARIOS o CLASIFICACION.
 Los PDF de la web del Ayuntamiento se leen primero; estos se aplican después y mandan sobre ellos.

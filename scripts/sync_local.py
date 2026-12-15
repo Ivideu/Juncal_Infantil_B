@@ -147,6 +147,10 @@ def elegir(enlaces, palabras):
     cal, jor = [], []
     for u in enlaces:
         n = fold(unquote(u.rsplit("/", 1)[-1]))
+        manual = os.path.isfile(u)
+        if manual and n.startswith("CLASIFICACION") and all(p in n for p in palabras):
+            jor.append(u)      # PDF «Clasificación final» de WhatsApp: trae la jornada con marcadores y la clasificación
+            continue
         if any(x in n for x in EXCLUIR):
             continue
         if not all(p in n for p in palabras):

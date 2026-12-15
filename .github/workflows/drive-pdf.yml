@@ -1,0 +1,40 @@
+name: PDF desde Google Drive
+
+# Copia los PDF de la carpeta de Google Drive (la que se llena desde el móvil con los PDF de WhatsApp) a pdf-local/
+# y lanza la sincronización de la competición local. Requiere el secreto GOOGLE_API_KEY y la variable DRIVE_FOLDER_ID.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: drive-pdf
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar PDF nuevos de Drive
+        env:
+          DRIVE_FOLDER_ID: ${{ vars.DRIVE_FOLDER_ID }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          if [ -z "$DRIVE_FOLDER_ID" ] || [ -z "$GOOGLE_API_KEY" ]; then echo "Drive sin configurar todavía"; exit 0; fi
+          python3 scripts/drive_a_pdflocal.py
+      - name: Guardar y sincronizar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf-local
+          if git diff --cached --quiet -- pdf-local; then echo "Sin PDF nuevos"; exit 0; fi
+          git commit -m "PDF locales nuevos desde Google Drive"
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
+          gh workflow run sync-local.yml --ref "${GITHUB_REF_NAME}"

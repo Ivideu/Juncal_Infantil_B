@@ -9,7 +9,7 @@ Salida:
 
 Solo usa la librería estándar y `pdftotext` (poppler-utils). Uso:  python3 scripts/sync_local.py [id-de-categoria]
 """
-import html, json, os, re, subprocess, sys, tempfile, unicodedata
+import time, html, json, os, re, subprocess, sys, tempfile, unicodedata
 from datetime import datetime, timezone
 from urllib.parse import unquote, urljoin, quote
 from urllib.request import Request, urlopen
@@ -46,7 +46,8 @@ def bonito(s):
 
 
 def descargar(url):
-    req = Request(quote(url, safe=":/%?=&+"), headers={"User-Agent": "Mozilla/5.0 (JuncalSync)"})
+    req = Request(quote(url, safe=":/%?=&+"), headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                                                      "Cache-Control": "no-cache", "Pragma": "no-cache", "Accept-Language": "es-ES,es;q=0.9"})
     with urlopen(req, timeout=60) as r:
         return r.read()
 
@@ -80,7 +81,8 @@ def diagnostico(cid, i, datos):
 
 
 def descubrir_enlaces():
-    pagina = descargar(PAGINA).decode("utf-8", "replace")
+    # Con parámetro cambiante y sin caché: la web del Ayuntamiento puede servir a GitHub una copia antigua de la página
+    pagina = descargar(PAGINA + "?nocache=" + str(int(time.time()))).decode("utf-8", "replace")
     enlaces = []
     for h in re.findall(r"""href\s*=\s*["']([^"']+?\.pdf)["']""", pagina, flags=re.I):
         enlaces.append(urljoin(PAGINA, html.unescape(h)))
@@ -382,6 +384,10 @@ def main():
     os.makedirs(os.path.join(SALIDA, "raw"), exist_ok=True)
     enlaces = descubrir_enlaces()
     print(f"{len(enlaces)} PDF en la página")
+    for e in enlaces:
+        n = unquote(e.rsplit("/", 1)[-1])
+        if any(k in fold(n) for k in ("CADETE", "INFANTI", "ALEVIN", "BENJAMIN")) and not any(x in fold(n) for x in EXCLUIR):
+            print("   ·", n)
     open(os.path.join(SALIDA, "raw", "enlaces.txt"), "w", encoding="utf-8").write("\n".join(unquote(e) for e in enlaces))
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     indice, fallos = [], 0

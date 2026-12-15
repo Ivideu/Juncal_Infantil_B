@@ -108,7 +108,7 @@ def descubrir_enlaces():
             raise SystemExit("La web del Ayuntamiento no responde y no hay enlaces guardados de otra ejecución")
         print("Web caída: uso los enlaces de la última ejecución")
         enlaces = [l.strip() for l in open(ruta, encoding="utf-8") if l.strip()]
-    enlaces = list(dict.fromkeys(enlaces))
+    enlaces = [e for e in dict.fromkeys(enlaces) if e.startswith("http")]
     return enlaces + pdfs_manuales()
 
 
@@ -468,6 +468,8 @@ def construir(out, textos_cal, textos_jor, pdfs_jor, anterior):
         if cl:
             out["clasificacion"] = cl      # vale la ÚLTIMA clasificación leída (la más reciente), no la primera
         if "nfrentamientos" in t:        # PDF «Jornada y Clasificación»: nombres y marcadores son imágenes -> OCR
+            if not dat:
+                continue                 # texto guardado de otra ejecución: sin imagen no hay OCR (los resultados ya leídos se conservan)
             try:
                 with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
                     f.write(dat); ruta = f.name
@@ -508,7 +510,7 @@ def main():
         n = unquote(e.rsplit("/", 1)[-1])
         if any(k in fold(n) for k in ("CADETE", "INFANTI", "ALEVIN", "BENJAMIN")) and not any(x in fold(n) for x in EXCLUIR):
             print("   ·", n)
-    open(os.path.join(SALIDA, "raw", "enlaces.txt"), "w", encoding="utf-8").write("\n".join(unquote(e) for e in enlaces))
+    open(os.path.join(SALIDA, "raw", "enlaces.txt"), "w", encoding="utf-8").write("\n".join(unquote(e) for e in enlaces if e.startswith("http")))
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     indice, fallos = [], 0
     for cid, nombre, palabras in CATEGORIAS:
@@ -524,18 +526,33 @@ def main():
         except (OSError, ValueError):
             anterior = {}
         textos_cal, textos_jor, pdfs_jor = [], [], []
-        try:
-            for i, u in enumerate(cal_u[:1]):
-                t = pdf_a_texto(descargar(u)); textos_cal.append(t)
-                open(os.path.join(SALIDA, "raw", f"{cid}-calendario.txt"), "w", encoding="utf-8").write(t)
-            for i, u in enumerate(jor_u):
+        # Cada PDF por separado: si uno de la web del Ayuntamiento no se puede bajar (timeout), se usa el texto guardado en la última
+        # ejecución (sin las imágenes) y los PDF de pdf-local/ se leen igualmente.
+        raw = lambda nom: os.path.join(SALIDA, "raw", nom)
+        for i, u in enumerate(cal_u[:1]):
+            try:
+                t = pdf_a_texto(descargar(u)); open(raw(f"{cid}-calendario.txt"), "w", encoding="utf-8").write(t)
+            except Exception as e:
+                out["avisos"].append(f"No he podido bajar el calendario ({e}); uso el guardado")
+                try: t = open(raw(f"{cid}-calendario.txt"), encoding="utf-8").read()
+                except OSError: fallos += 1; continue
+            textos_cal.append(t)
+        nsitio = 0
+        for i, u in enumerate(jor_u):
+            es_man = os.path.isfile(u)
+            try:
                 dat = descargar(u)
-                if os.environ.get("DIAG"): diagnostico(cid, i, dat)
-                t = pdf_a_texto(dat); textos_jor.append(t); pdfs_jor.append(dat)
-                open(os.path.join(SALIDA, "raw", f"{cid}-jornada{i or ''}.txt"), "w", encoding="utf-8").write(t)
-        except Exception as e:      # un PDF caído no debe tumbar las demás categorías
-            out["avisos"].append(f"Error al leer los PDF: {e}")
-            fallos += 1
+                if os.environ.get("DIAG") and not es_man: diagnostico(cid, i, dat)
+                t = pdf_a_texto(dat)
+                if not es_man: open(raw(f"{cid}-jornada{nsitio or ''}.txt"), "w", encoding="utf-8").write(t)
+            except Exception as e:
+                if es_man:
+                    out["avisos"].append(f"No he podido leer {os.path.basename(u)}: {e}"); continue
+                out["avisos"].append(f"No he podido bajar un PDF de jornada ({e}); uso el guardado")
+                try: t = open(raw(f"{cid}-jornada{nsitio or ''}.txt"), encoding="utf-8").read(); dat = b""
+                except OSError: nsitio += 1; continue
+            if not es_man: nsitio += 1
+            textos_jor.append(t); pdfs_jor.append(dat)
         # Fases: el Ayuntamiento cambia de campeonato (p. ej. «Campeón de invierno» → «Liga de campeón») y su calendario nuevo
         # llega con jornada 1 otra vez. Cada fase se lee por separado: las anteriores se archivan en <id>-fase<k>.json y la última es la vigente.
         fcal = fase_de(textos_cal[0]) if textos_cal else None

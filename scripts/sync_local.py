@@ -579,6 +579,10 @@ def main():
                     prev = anterior if not anterior.get("fase") else {}
                 if prev.get("fase", clave_f) != clave_f:
                     prev = {}
+                if k == len(grupos):
+                    if prev.get("v_fase") != 2:      # json anterior de antes de separar fases: sus resultados eran de la fase vieja
+                        prev = {}
+                    o["v_fase"] = 2
                 construir(o, tc, tj, pj, prev)
                 if k < len(grupos):
                     guardar(ruta_k, o)

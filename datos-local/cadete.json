@@ -1,7 +1,7 @@
 {
  "id": "cadete",
  "nombre": "Cadete",
- "actualizado": "2026-12-15T22:25:43Z",
+ "actualizado": "2026-12-15T22:42:24Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO CADETE CAMPEON DE INVIERNO .2627.pdf"
@@ -44,10 +44,96 @@
    ]
   }
  ],
- "clasificacion": [],
+ "clasificacion": [
+  {
+   "pos": 1,
+   "equipo": "Leon Felipe",
+   "pj": 6,
+   "g": 5,
+   "e": 0,
+   "p": 1,
+   "gf": 31,
+   "gc": 8,
+   "dg": 23,
+   "pts": 15
+  },
+  {
+   "pos": 2,
+   "equipo": "Ciud.Torrejon \"B\"",
+   "pj": 6,
+   "g": 4,
+   "e": 2,
+   "p": 0,
+   "gf": 21,
+   "gc": 9,
+   "dg": 12,
+   "pts": 14
+  },
+  {
+   "pos": 3,
+   "equipo": "Severo Torrejon",
+   "pj": 6,
+   "g": 3,
+   "e": 2,
+   "p": 1,
+   "gf": 18,
+   "gc": 14,
+   "dg": 4,
+   "pts": 11
+  },
+  {
+   "pos": 4,
+   "equipo": "Ciud.Torrejon \"A\"",
+   "pj": 6,
+   "g": 3,
+   "e": 1,
+   "p": 2,
+   "gf": 14,
+   "gc": 12,
+   "dg": 2,
+   "pts": 10
+  },
+  {
+   "pos": 5,
+   "equipo": "Torrejon Juncal",
+   "pj": 6,
+   "g": 2,
+   "e": 0,
+   "p": 4,
+   "gf": 12,
+   "gc": 24,
+   "dg": -12,
+   "pts": 6
+  },
+  {
+   "pos": 6,
+   "equipo": "Rivillos Limones 5 \"A\"",
+   "pj": 6,
+   "g": 1,
+   "e": 1,
+   "p": 4,
+   "gf": 9,
+   "gc": 11,
+   "dg": -2,
+   "pts": 4
+  },
+  {
+   "pos": 7,
+   "equipo": "Rivillos Limones 5 \"B\"",
+   "pj": 6,
+   "g": 0,
+   "e": 0,
+   "p": 6,
+   "gf": 4,
+   "gc": 31,
+   "dg": -27,
+   "pts": 0
+  }
+ ],
  "avisos": [],
  "fase": "CAMPEON LIGA",
  "v_fase": 2,
+ "clasif_acumulada": true,
  "fase_anteriores": 1,
  "equipos": [
   "Ciud.Torrejon \"A\"",

@@ -88,7 +88,42 @@ def descubrir_enlaces():
         enlaces.append(urljoin(PAGINA, html.unescape(h)))
     if not enlaces:
         raise SystemExit("No encuentro ningún PDF en la página de Campeonatos Locales: ¿ha cambiado su estructura?")
-    return list(dict.fromkeys(enlaces))
+    enlaces = list(dict.fromkeys(enlaces))
+    return enlaces + [u for u in sondear(enlaces) if u not in enlaces]
+
+
+def sondear(enlaces):
+    """La web a veces tarda en enlazar los PDF nuevos (o los sirve en caché): se prueban los nombres habituales de los de horarios de los próximos y últimos fines de semana."""
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import date, timedelta
+    base = next((e.rsplit("/", 1)[0] + "/" for e in enlaces if "HORARIOS" in e.upper() and "user355" in e), None)
+    if not base:
+        return []
+    hoy = date.today()
+    meses = ["", "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"]
+    cand = []
+    for k in range(-3, 12):
+        d = hoy + timedelta(days=k)
+        if d.weekday() not in (5, 6):      # solo sábados y domingos
+            continue
+        m = meses[d.month]
+        for cat in ("CADETE", "INFANTIL", "ALEVIN", "BENJAMIN", "PREBENJAMIN"):
+            for f in (f"{d.day} DE {m}", f"{d.day} {m}", f" {d.day} {m}", f" {d.day} DE {m}", f"{d.day} Y {d.day + 1} {m}", f"{d.day} Y {d.day + 1} DE {m}"):
+                cand.append(f"{base}{quote('HORARIOS ' + cat + ' ' + f + '.pdf')}")
+    def ok(u):
+        try:
+            req = Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0", "Cache-Control": "no-cache"}, method="HEAD")
+            with urlopen(req, timeout=20) as r:
+                return u if r.status == 200 and "pdf" in (r.headers.get("Content-Type") or "").lower() else None
+        except Exception:
+            return None
+    with ThreadPoolExecutor(8) as ex:
+        res = [u for u in ex.map(ok, cand) if u]
+    res.sort(key=lambda u: unquote(u))
+    print(f"Sondeo de nombres: {len(cand)} probados, {len(res)} encontrados")
+    for u in res:
+        print("   + sondeo:", unquote(u.rsplit("/", 1)[-1]))
+    return res
 
 
 def elegir(enlaces, palabras):

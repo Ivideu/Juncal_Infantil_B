@@ -1,13 +1,13 @@
 {
  "id": "alevin",
  "nombre": "Alevín",
- "actualizado": "2026-12-15T22:18:23Z",
+ "actualizado": "2026-12-16T06:34:07Z",
  "fuente": {
   "calendario": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO FASE DE CAMPEÓN ALEVIN .2627.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20FASE%20DE%20CAMPE%C3%93N%20ALEVIN%20.2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS ALEVIN 12 DE DICIEMBRE.pdf",
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20ALEVIN%2012%20DE%20DICIEMBRE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO ALEVIN  19 DE DICIEMBRE.pdf"
   ]
  },

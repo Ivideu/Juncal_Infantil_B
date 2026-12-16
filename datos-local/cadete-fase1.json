@@ -1,13 +1,13 @@
 {
  "id": "cadete",
  "nombre": "Cadete",
- "actualizado": "2026-12-15T22:47:13Z",
+ "actualizado": "2026-12-16T06:34:07Z",
  "fuente": {
   "calendario": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO CADETE CAMPEON DE INVIERNO .2627.pdf"
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20CADETE%20CAMPEON%20DE%20INVIERNO%20.2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS CADETE  13 DICIEMBRE.pdf",
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20CADETE%20%2013%20DICIEMBRE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/CLASIFICACION FINAL 1º FASE DE INVIERNO CADETE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO CADETE LIGA DE CAMPEON 19 DICIEMBRE.pdf"
   ]
@@ -233,8 +233,8 @@
      "fecha": "2026-11-29",
      "dia": "D",
      "hora": "9:00",
-     "ga": 3,
-     "gb": 0
+     "ga": 1,
+     "gb": 2
     }
    ]
   },

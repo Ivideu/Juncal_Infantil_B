@@ -1302,6 +1302,7 @@ let entMesOpen={};
 const entMesN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 function entTog(k,o){entMesOpen[k]=o}
 function renderEntGrid(){
+ try{if(E())setTimeout(()=>pdfCarga().catch(()=>{}),1500)}catch(e){}
  const dates=entDates(),jug=jugList();
  if(!dates.length)return`<div class="cvhd"><h2>Resumen desde el día uno</h2></div><div class="empty">Aún no hay entrenos registrados.</div>`;
  const per=window.innerWidth<700?4:window.innerWidth<1100?10:16,meses={};
@@ -1312,8 +1313,56 @@ function renderEntGrid(){
   const p=t?Math.round(a/t*100):null,open=k in entMesOpen?entMesOpen[k]:i===0,parts=[];
   for(let j=0;j<ds.length;j+=per)parts.push(ds.slice(j,j+per));
   return`<details class="entm" ${open?"open":""} ontoggle="entTog('${k}',this.open)"><summary><b>${entMesN[+k.slice(5)-1]} ${k.slice(0,4)}</b><span>${ds.length} entrenos${p==null?"":` · <i class="${p>=75?"ok":p<50?"ko":""}">${p}% asistencia</i>`}</span></summary>${parts.map(x=>`<div class="entx">${entGridHTML(x,jug,true,true)}</div>`).join("")}</details>`}).join("");
- return`<div class="cvhd"><h2>Resumen desde el día uno</h2><span class="cvl">${dates.length} ENTRENOS · ${new Set(dates.map(entMon)).size} SEMANAS</span></div>
+ return`<div class="cvhd" style="flex-wrap:wrap;gap:8px"><h2>Resumen desde el día uno</h2><span class="cvl">${dates.length} ENTRENOS · ${new Set(dates.map(entMon)).size} SEMANAS</span><button class="pdfb" onclick="entPdf()" style="margin-left:auto;padding:8px 13px;border-radius:10px;border:0;background:#25d366;color:#fff;font:700 13px/1 inherit;cursor:pointer">📤 PDF · WhatsApp</button></div>
  <small class="gap" style="display:block;margin:4px 0 8px">V = fue · X = no fue · – = sin marcar. Pulsa un mes para abrirlo o cerrarlo. Fue y % son el total de todos los entrenos.</small>`+html}
+
+
+/* ===== Exportar la tabla de entrenos a PDF y compartirla (WhatsApp) =====
+   jsPDF solo se descarga al abrir Entrenos (solo entrenadores), no pesa en el resto de la web. */
+let pdfLib=null;
+function pdfCarga(){if(pdfLib)return pdfLib;
+ const sc=u=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>ko(new Error("No se pudo cargar "+u));document.head.appendChild(s)});
+ return pdfLib=sc("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js").then(()=>sc("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js")).catch(e=>{pdfLib=null;throw e})}
+async function entPdf(){
+ const dates=entDates(),jug=jugList();if(!dates.length){toast("Aún no hay entrenos registrados");return}
+ toast("Preparando el PDF…");
+ try{await pdfCarga();
+  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),azul=[15,42,107];
+  const hoy=new Date().toLocaleDateString("es-ES",{timeZone:"Europe/Madrid",day:"2-digit",month:"long",year:"numeric"});
+  let y=0;
+  const cab=()=>{doc.setFillColor(...azul);doc.rect(0,0,W,20,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(15);
+   doc.text("Asistencia a entrenos · "+(CAT.corto||CAT.nombre),10,9);doc.setFont("helvetica","normal");doc.setFontSize(9);
+   doc.text((CAT.nombre||"")+" · Actualizado el "+hoy,10,15.5);doc.setTextColor(0)};
+  cab();y=26;
+  doc.setFontSize(8);doc.setTextColor(90);doc.text("V = fue · X = no fue · – = sin marcar · Fue y % son el total de todos los entrenos registrados",10,y);doc.setTextColor(0);y+=3;
+  const meses={};dates.forEach(d=>(meses[d.slice(0,7)]=meses[d.slice(0,7)]||[]).push(d));
+  const mk=v=>v===1?"V":v===0?"X":"–",PER=14;
+  Object.keys(meses).sort().forEach(k=>{const ds=meses[k];
+   for(let i=0;i<ds.length;i+=PER){const part=ds.slice(i,i+PER),first=i===0;
+    let a=0,t=0;ds.forEach(d=>jug.forEach(c=>{const v=(S.ent[d]||{})[c.key];if(v===1||v===0){t++;if(v===1)a++}}));
+    if(y+(jug.length+3)*5.4+12>200){doc.addPage();cab();y=26}
+    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...azul);
+    doc.text(entMesN[+k.slice(5)-1]+" "+k.slice(0,4)+(first?" · "+ds.length+" entrenos"+(t?" · "+Math.round(a/t*100)+"% asistencia":""):" (continuación)"),10,y+4);doc.setTextColor(0);doc.setFont("helvetica","normal");y+=3;
+    const head=[["Nº","Jugador",...part.map(d=>entDia(d)+"\n"+fd(d)),"Fue","%"]];
+    const body=jug.map(c=>{const s=entStats(c.key);return[c.num||"–",c.name,...part.map(d=>mk((S.ent[d]||{})[c.key])),s.t?s.a+"/"+s.t:"–",s.p==null?"–":s.p+"%"]});
+    body.push(["","Asistentes",...part.map(d=>String(jug.filter(c=>(S.ent[d]||{})[c.key]===1).length)),"",""]);
+    doc.autoTable({startY:y+3,head,body,theme:"grid",margin:{left:10,right:10,top:24},
+     styles:{fontSize:8.5,cellPadding:1.4,halign:"center",valign:"middle",lineColor:[200,205,215],lineWidth:.1},
+     headStyles:{fillColor:azul,textColor:255,fontSize:8},columnStyles:{0:{cellWidth:9},1:{halign:"left",cellWidth:46}},
+     didParseCell:h=>{if(h.section==="body"){const v=h.cell.raw;
+       if(h.row.index===jug.length){h.cell.styles.fontStyle="bold";h.cell.styles.fillColor=[235,240,250]}
+       else if(h.column.index>1&&h.column.index<2+part.length){if(v==="V"){h.cell.styles.textColor=[20,130,60];h.cell.styles.fontStyle="bold"}else if(v==="X"){h.cell.styles.textColor=[200,40,40];h.cell.styles.fontStyle="bold"}else h.cell.styles.textColor=[150,150,150]}
+       else if(h.column.index===3+part.length&&h.row.index<jug.length){const p=parseInt(v);if(p>=75)h.cell.styles.textColor=[20,130,60];else if(p<50)h.cell.styles.textColor=[200,40,40]}}},
+     didDrawPage:d=>{if(d.pageNumber>1)cab()},
+     });
+    y=doc.lastAutoTable.finalY;
+    y+=6;if(y>180){doc.addPage();cab();y=26}}
+  });
+  const blob=doc.output("blob"),nom="Entrenos "+(CAT.corto||"equipo").replace(/[^\w\- ]+/g,"")+" "+hoyE()+".pdf",file=new File([blob],nom,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"Asistencia a entrenos · "+(CAT.corto||"")});toast("PDF listo para compartir");return}catch(e){if(e&&e.name==="AbortError")return}}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e4);toast("PDF descargado: ya puedes enviarlo por WhatsApp")
+ }catch(e){toast("No se pudo crear el PDF: "+(e.message||e))}}
 
 /* ===== Cromos y convocatoria ===== */
 const CROMOS_DIR="../Cromos/";

@@ -452,6 +452,24 @@ def guardar(ruta, obj):
     return True
 
 
+def aplicar_correcciones(cid, k, o):
+    """datos-local/correcciones.json: resultados definitivos que el Ayuntamiento corrigió por su cuenta (p. ej. 3-0 por incomparecencia) pero que los PDF
+    antiguos siguen mostrando con el marcador de campo. Se aplican siempre al final, sobre la fase k (1 = primera)."""
+    try:
+        cor = json.load(open(os.path.join(SALIDA, "correcciones.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    for c in cor:
+        if c.get("cat") != cid or int(c.get("fase", 1)) != k:
+            continue
+        for j in o.get("jornadas", []):
+            if j["n"] != c["n"]:
+                continue
+            for q in j["partidos"]:
+                if fold(c["local"]) in fold(q["local"]) and fold(c["visitante"]) in fold(q["visitante"]):
+                    q["ga"], q["gb"] = c["ga"], c["gb"]; q.pop("ini", None); q["corregido"] = True
+
+
 def construir(out, textos_cal, textos_jor, pdfs_jor, anterior):
     """Rellena out (jornadas, resultados y clasificación) con los textos de un mismo campeonato/fase."""
     for t in textos_cal:
@@ -568,6 +586,7 @@ def main():
             except (OSError, ValueError): return {}
         if len(grupos) == 1:
             construir(out, textos_cal, textos_jor, pdfs_jor, anterior)
+            aplicar_correcciones(cid, 1, out)
         else:
             o_prev = None
             for k, (f, tc, tj, pj) in enumerate(grupos, 1):
@@ -589,6 +608,7 @@ def main():
                         prev = {}
                     o["v_fase"] = 2
                 construir(o, tc, tj, pj, prev)
+                aplicar_correcciones(cid, k, o)
                 o_prev = o
                 if k < len(grupos):
                     guardar(ruta_k, o)

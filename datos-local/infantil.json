@@ -1,13 +1,13 @@
 {
  "id": "infantil",
  "nombre": "Infantil",
- "actualizado": "2026-12-16T06:34:07Z",
+ "actualizado": "2026-12-17T17:01:29Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20INFANTI%20LIGA%20DE%20CAMPE%C3%93N%202627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20INFANTIL%2012%20DE%20DICIEMBRE.pdf",
+   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIO%20INFANTIL%2020%20DE%20DICIEMBRE_0.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO INFANTIL 20 DE DICIEMBRE.pdf"
   ]
  },
@@ -312,50 +312,50 @@
     {
      "local": "Rivillos Limones 5 \"B\"",
      "visitante": "Ciud.Torrejon \"B\"",
-     "campo": "NURIA FDEZ 1",
+     "campo": "",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 0,
      "gb": 8
     },
     {
      "local": "Severo Torrejon",
      "visitante": "Rivillos Limones 5 \"A\"",
-     "campo": "J.GARBAJOSA",
+     "campo": "",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 3,
      "gb": 0
     },
     {
      "local": "Torrejon Sala",
      "visitante": "Torrijas FC",
-     "campo": "NURIA FDEZ 2",
+     "campo": "",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 2,
      "gb": 6
     },
     {
      "local": "Torrejon Juncal \"A\"",
      "visitante": "Veredillas",
-     "campo": "NURIA FDEZ 2",
+     "campo": "",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "14:00",
+     "hora": "",
      "ga": 2,
      "gb": 3
     },
     {
      "local": "Torrejon Juncal \"B\"",
      "visitante": "Leon Felipe",
-     "campo": "J.A.PARAISO",
+     "campo": "",
      "fecha": "2026-11-28",
      "dia": "S",
-     "hora": "9:00",
+     "hora": "",
      "ga": 1,
      "gb": 3
     }

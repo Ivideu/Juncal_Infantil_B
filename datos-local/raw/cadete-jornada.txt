@@ -1,39 +1,16 @@
-                                            CAMPEONATO:
-                                 1ª FASE CAMPEÓN DE INVIERNO CADETE
-                                                   Jornada Nº 6
-                  Equipos                          Día/Mes         Campo        Hora                      Árbitros
-                                                       29/11
-                                                       29/11     JAVI LIMONES     9:00
-                                                       29/11     NURIA FDEZ 1     9:00
-                                                       29/11     NURIA FDEZ 2     9:00
-                      CLASIFICACIÓN
+                           JORNADAS DEL CAMPEONATO
+Deporte: Futbol Sala
+Categoría: CADETE
+Competición: LIGA DE CAMPEÓN
+
+     Jornada Nº1                                            Campo        Fecha        Hora
+ 1            DESCANSA           RIVILLOS LIMONES 5 "A"                  19-12-26 S
+ 1          LEON FELIPE          RIVILLOS LIMONES 5 "B"   NURIA FDEZ 2   19-12-26 S   9:00
+ 1    TORREJON JUNCAL            SEVERO TORREJON          J.GARBAJOSA    19-12-26 S   9:00
+ 1    CIUD. TORREJON "B"         CIUD.TORREJON "A"        NURIA FDEZ 1   19-12-26 S   9:00
 
 
 
 
-                                                        Sc PT      Goleadores   Porteros   Deportividad       Texto   Nada
-
-
-  Nombre                 J   G    E    P    GF GC DG
-1 CIUD.TORREJON "B"     6    4    2   0    21  9 12         14
-2 LEON FELIPE           5    4    0   1    27  8 19         12
-3 SEVERO TORREJON       5    3    1   1    16 12   4        10
-4 CIUD.TORREJON "A"     5    3    0   2    12 10   2         9
-5 RIVILLOS LIMONES      5    2    1   2    11  5   6         7
-6 TORREJON JUNCAL       5    0    0   5     7 25 -18         0
-7 RIVILLOS LIMONES      5    0    0   5     3 28 -25         0
-
-
-
-
-                                                                   Goleadores   Porteros   Deportividad       Texto   Nada
-
-
-
-
-                                       Enfrentamientos de la jornada 7
-                                                       13/12 D
-                                                       13/12 D   NURIA FDEZ 1    10:00
-                                                       13/12 D   NURIA FDEZ 2    10:00
-                                                       13/12 D   NURIA FDEZ 1    11:00
+                                                                             Página. 1
 

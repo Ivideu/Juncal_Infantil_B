@@ -1,12 +1,12 @@
                                              CAMPEONATO:
                                           FASE CAMPEÓN ALEVIN
-                                                Jornada Nº 6
+                                                Jornada Nº 7
                  Equipos                        Día/Mes         Campo        Hora                      Árbitros
-                                                    28/11          ...
-                                                    28/11     NURIA FDEZ 1    10:00
-                                                    28/11     NURIA FDEZ 2    10:00
-                                                    28/11     NURIA FDEZ 1    11:00
-                                                    28/11     NURIA FDEZ 2    13:00
+                                                    12/12
+                                                    12/12     J.A.PARAISO     15:00
+                                                    12/12     NURIA FDEZ 2    15:00
+                                                    12/12     NURIA FDEZ 3    16:00
+                                                    12/12     J.A.PARAISO     16:00
                   CLASIFICACIÓN
 
 
@@ -16,15 +16,15 @@
 
 
  Nombre                J   G   E    P    GF GC DG
-1 RIVILLOS LIMONES    5    4   0   1    28  8 20         12
-2 TORREJON SALA       5    4   0   1    28 17 11         12
-3 CIUDAD DE           6    4   0   2    29 12 17         12
-4 HUMANITAS           5    3   0   2    22 16   6         9
-5 SEVERO T.ROJO       5    3   0   2     9 11 -2          9
-6 ZARZUELA T.JUNCAL   6    3   0   3    16 16   0         9
-7 SEVERO T.AMARILLO   5    3   0   2    20 26 -6          9
+1 RIVILLOS LIMONES    6    5   0   1    39  8 31         15
+2 TORREJON SALA       6    5   0   1    34 19 15         15
+3 CIUDAD DE           7    5   0   2    37 16 21         15
+4 SEVERO T.ROJO       6    3   1   2    14 16 -2         10
+5 SEVERO T.AMARILLO   6    3   1   2    25 31 -6         10
+6 ZARZUELA T.JUNCAL   7    3   0   4    20 24 -4          9
+7 HUMANITAS           6    3   0   3    22 27 -5          9
 8 TORREJON JUNCAL     6    0   0   6    10 29 -19         0
-9 RIVILLOS LIMONES    5    0   0   5     6 33 -27         0
+9 RIVILLOS LIMONES    6    0   0   6     8 39 -31         0
 
 
 
@@ -34,10 +34,10 @@
 
 
 
-                                    Enfrentamientos de la jornada 7
-                                                    12/12 S
-                                                    12/12 S   J.A.PARAISO     15:00
-                                                    12/12 S   NURIA FDEZ 2    15:00
-                                                    12/12 S   NURIA FDEZ 3    16:00
-                                                    12/12 S   J.A.PARAISO     16:00
+                                    Enfrentamientos de la jornada 8
+                                                    19/12 S
+                                                    19/12 S   J.A.PARAISO     15:00
+                                                    19/12 S   NURIA FDEZ 2    15:00
+                                                    19/12 S   NURIA FDEZ 3    15:00
+                                                    19/12 S   NURIA FDEZ 1    15:00
 

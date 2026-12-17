@@ -1,13 +1,12 @@
 {
  "id": "benjamin",
  "nombre": "Benjamín",
- "actualizado": "2026-12-16T06:34:07Z",
+ "actualizado": "2026-12-17T17:01:29Z",
  "fuente": {
   "calendario": [
    "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/CALENDARIO%20BENJAMIN%20LIGA%20DE%20CAMPEON%20.2627.pdf"
   ],
   "jornada": [
-   "https://deportes.ayto-torrejon.es/sites/default/files/users/user355/HORARIOS%20BENJAMIN%2012%20DE%20DICIEMBRE.pdf",
    "/home/runner/work/Juncal_Infantil_B/Juncal_Infantil_B/pdf-local/HORARIO BENJAMIN 19 DE DICIEMBRE.pdf"
   ]
  },
@@ -314,50 +313,50 @@
     {
      "local": "Severo Torrejon",
      "visitante": "Ciud.Torrejon \"A\"",
-     "campo": "J.A.PARAISO",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "9:00",
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": "",
      "ga": 1,
      "gb": 8
     },
     {
      "local": "Torrejon Sala \"A\"",
      "visitante": "Rivillos Limones 5 \"B\"",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "14:00",
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": "",
      "ga": 5,
      "gb": 0
     },
     {
      "local": "Torrejon Sala \"B\"",
      "visitante": "Rivillos Limones 5 \"A\"",
-     "campo": "NURIA FDEZ 2",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "15:00",
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": "",
      "ga": 0,
      "gb": 7
     },
     {
      "local": "Ciud.Torrejon \"B\"",
      "visitante": "Zarzuela T.Juncal",
-     "campo": "NURIA FDEZ 2",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "14:00",
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": "",
      "ga": 2,
      "gb": 9
     },
     {
      "local": "Humanitas",
      "visitante": "Torrejon Juncal",
-     "campo": "NURIA FDEZ 1",
-     "fecha": "2026-11-29",
-     "dia": "D",
-     "hora": "15:00",
+     "campo": "",
+     "fecha": "2026-11-28",
+     "dia": "S",
+     "hora": "",
      "ga": 6,
      "gb": 2
     }

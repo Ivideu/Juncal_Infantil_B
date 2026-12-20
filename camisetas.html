@@ -86,7 +86,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 <script>
 const $=i=>document.getElementById(i),COL=["Blanca","Azul","Amarilla","Morada"],IMG={Blanca:"blanca",Azul:"azul",Amarilla:"amarilla",Morada:"morada"};
 const TALLAS=["6-8 años","8-10 años","10-12 años","12-14 años","S","M","L","XL"];
-const APPS="";   // URL de la aplicación web de Google Apps Script (envío a bandeja de entrada); vacío = FormSubmit
+const APPS="https://script.google.com/macros/s/AKfycbwAXfzdEOSci6W1Dc4168EzVgbde6ynqn0wBz5nD8fAv5JYm4O_Eh7Y7ZwKSt4l2w1XKw/exec";   // URL de la aplicación web de Google Apps Script (envío a bandeja de entrada); vacío = FormSubmit
 const DEST="ivanblasco81@hotmail.com";   // PRUEBA: cambiar a emtjfs@gmail.com al lanzar
 let n=0;
 function linea(){if(document.querySelectorAll(".lin").length>=6)return;n++;const d=document.createElement("div");d.className="lin";
@@ -113,7 +113,7 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();const m=$("m"),b=$
   "Camisetas":L.join("\n"),"Contacto":$("nom").value,"Teléfono":$("tel").value,"email":$("em").value,"Pago":"Transferencia bancaria (pendiente de confirmar)","Comentarios":$("com").value||"—",_honey:f.querySelector("[name=_honey]").value};
  if(d._honey)return;b.disabled=true;b.textContent="Enviando…";
  try{let j={};
-  if(APPS){const r=await fetch(APPS,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});j=await r.json();if(!j.ok)throw new Error(j.error||"error")}
+  if(APPS){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);const r=await fetch(APPS,{signal:ac.signal,method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});clearTimeout(tm);j=await r.json();if(!j.ok)throw new Error(j.error||"error")}
   else{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const r=await fetch("https://formsubmit.co/ajax/"+DEST,{signal:ac.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
    clearTimeout(tm);j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status)}
   f.reset();$("lins").innerHTML="";n=0;linea();pon(document.querySelector(".lin"));$("sel").textContent="👆 Toca una camiseta para elegirla en tu pedido.";abrirPop()}

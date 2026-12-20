@@ -187,6 +187,20 @@ async function leer(tok) {
   return { etag: g.headers.get("etag"), S: raw ? JSON.parse(raw) : { u: 0, m: {}, pl: [], dn: {} } };
 }
 
+// Goles y tarjetas del partido para la app: el acta oficial (m.ac) o, si aún no llega, los goles que apuntó el entrenador (provisionales)
+function acDeNodo(N, pt) {
+  const cfg = N && N.cfg; if (!cfg || !cfg.COD || !pt.resultado) return null;
+  const h = Object.keys(cfg.COD).find(i => String(cfg.COD[i]) === String(pt.codLocal)); if (!h) return null;
+  const m = (N.m || {})[`${pt.jornada}_${h}`]; if (!m) return null;
+  if (m.ac && (Array.isArray(m.ac.g) || Array.isArray(m.ac.t))) return { g: m.ac.g || [], t: m.ac.t || [], ...(m.ac.prov ? { prov: 1 } : {}) };
+  const g = m.g || {}, gm = m.gm || {}, ev = [];
+  Object.keys(g).forEach(n => { const t = (gm[n] || []).slice(0, g[n]); t.forEach(x => ev.push([x, n])); for (let i = t.length; i < g[n]; i++) ev.push([999, n]); });
+  if (!ev.length) return null;
+  const own = pt.casa ? "l" : "v", opp = own === "l" ? "v" : "l";
+  const sh = n => { const w = String(n).replace(/^#?\d{1,2}\s*[-–.·]\s*/, "").split(/\s+/).filter(Boolean); return w.length > 1 ? w[0] + " " + w[1][0].toUpperCase() + "." : (w[0] || n); };
+  return { prov: 1, t: [], g: ev.sort((a, b) => a[0] - b[0]).map(([t, n]) => /^Propia/.test(n) ? [opp, "Rival (en propia puerta)", t < 999 ? t : 0, 1] : [own, sh(n), t < 999 ? t : 0, 0]) };
+}
+
 // ---------- Main ----------
 const tok = await login();
 const previos = (await leer(tok)).S.px?.partidos || [];
@@ -195,13 +209,15 @@ for (const c of conf.categorias) {
   if (!c.grupo) continue;
   const ant = previos.find(p => p.id === c.id);
   const r = await siguiente(c, ant);
-  const N = (r && (r.error || (r.partido && !r.partido.resultado))) ? await leerNodo(c, tok) : null;
+  const N = r ? await leerNodo(c, tok) : null;
   if (r && r.partido) {
     // Si la RFFM aún no da resultado pero el entrenador lo apuntó a mano, se usa ese hasta que llegue el oficial
     if (!r.partido.resultado && N) { const x = desdeNodo(c, N); if (x && x.jornada === r.partido.jornada && x.resultado) { r.partido.resultado = x.resultado; console.log(`    · resultado apuntado a mano: ${x.resultado.gl}-${x.resultado.gv}`); } }
+    if (N && r.partido.resultado) { const ac = acDeNodo(N, r.partido); if (ac) r.partido.ac = ac; else delete r.partido.ac; }
     lista.push(r.partido);
   } else if (r && r.error) {
     const x = N && desdeNodo(c, N);
+    if (x && x.resultado) { const ac = acDeNodo(N, x); if (ac) x.ac = ac; }
     if (x) { console.warn(`  ${c.nombre}: la RFFM no responde, se usa lo guardado (jornada ${x.jornada}, ${x.fecha} ${x.hora}${x.resultado ? ", resultado " + x.resultado.gl + "-" + x.resultado.gv : ""})`); lista.push({ ...x, ultimo: ant?.ultimo || null }); }
     else { console.warn(`  ${c.nombre}: la RFFM no responde, se mantiene el dato anterior`); if (ant) lista.push(ant); }
   }

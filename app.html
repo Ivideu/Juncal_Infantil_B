@@ -67,6 +67,19 @@ main{max-width:720px;margin:auto;padding:14px 16px}
 .pill{flex:none;border-radius:999px;padding:1px 9px;font-weight:700;font-size:.8rem;color:#fff}
 .mid.sc{color:var(--nv)}
 .pill.w{background:var(--ok)}.pill.l{background:var(--ko)}.pill.d{background:var(--dr)}
+.ver{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;background:var(--nv);color:#fff;border-radius:999px;padding:10px 14px;font:700 1.02rem Barlow,sans-serif;border:0;cursor:pointer}
+.ver .chv{display:inline-block;transition:transform .25s}.ver[aria-expanded=true] .chv{transform:rotate(180deg)}
+.det{display:none;margin:10px 0 2px;background:#f3f6ff;border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px}.det.open{display:block;animation:dop .25s ease}
+@keyframes dop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.det .sec{font:700 .78rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:10px 0 4px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.det .ev{display:grid;grid-template-columns:1fr 38px 1fr;align-items:center;gap:6px;padding:4px 0;font-size:.95rem}.det .ev .m{color:var(--ye2);font-weight:800;text-align:center}.det .ev .q{font-size:.72rem;color:var(--mu);margin-left:4px}
+.det .ev .el{text-align:left}.det .ev .er{text-align:right}
+.det .cdr{display:inline-block;width:.7em;height:1em;border-radius:2px;vertical-align:-.12em}.det .cdr.a{background:#facc15}.det .cdr.r{background:#dc2626}
+.det .inf{text-align:center;color:var(--mu);font-size:.84rem;margin-top:8px}.det .inf a{color:var(--ac);font-weight:600;text-decoration:none;border-bottom:1px dashed currentColor}
+.det .pv{font-size:.74rem;color:var(--mu);margin-top:8px}
+.shop{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 8px 8px 12px;border-radius:12px;background:rgba(255,255,255,.93);border:1px solid var(--line);box-shadow:0 2px 6px rgba(8,18,53,.18);color:var(--nv);font-size:.92rem;text-decoration:none}
+.shop[hidden]{display:none}.shop a{flex:1;min-width:0;color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}.shop a b{font-weight:700}.shop a small{color:var(--mu);font-size:.8rem}
+.shop .go{margin-left:auto;font-weight:700;color:var(--ac);white-space:nowrap}.shop button.x{flex:none;width:28px;height:28px;padding:0;border-radius:50%;background:transparent;color:var(--mu);border:0;font-size:1rem}
 .row{display:flex;gap:8px;margin-top:12px}
 .row a{flex:1;text-align:center;text-decoration:none;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:8px;font-weight:600}
 .row a.p{background:var(--nv);color:#fff;border-color:var(--nv)}
@@ -126,6 +139,7 @@ main{max-width:720px;margin:auto;padding:14px 16px}
   <button class="gh" id="bAv">🔔 Avisos</button>
 </div></header>
 <main>
+  <div class="shop" id="shop" hidden><a href="camisetas.html"><span aria-hidden="true">👕</span><span><b>Venta de camisetas del club</b></span><span class="go">Ver ›</span></a><button type="button" class="x" id="shopX" aria-label="Ocultar aviso">✕</button></div>
   <div id="inf" class="note" hidden></div>
 
   <nav class="tabs" id="tabs" aria-label="Competición"><button data-t="fed" class="on">🏆 Federados</button><button data-t="loc">⚽ Local</button></nav>
@@ -216,6 +230,15 @@ function jornadasL(cat){
 // Marcador en el centro (partido ya jugado) + etiqueta de resultado
 const midR=(gl,gv)=>`<div class="mid sc">${gl} - ${gv}</div>`;
 const pillR=(mio,rv)=>{const k=mio>rv?"w":mio<rv?"l":"d";return `<div class="when"><span class="pill ${k}" style="font-size:.95rem;padding:3px 14px">${k==="w"?"Victoria":k==="l"?"Derrota":"Empate"} · Finalizado</span></div>`};
+/* Partido con resultado: se oculta fecha/hora/lugar y aparece «Ver resultado», que despliega goles y tarjetas (acta RFFM) */
+const abiertos=new Set(),mnT=t=>t?t+"'":"–";
+const evR=(l,t,ic,n,x)=>l==="l"?`<div class="ev"><span class="el">${ic} ${esc(n)}${x||""}</span><span class="m">${mnT(t)}</span><span></span></div>`:`<div class="ev"><span></span><span class="m">${mnT(t)}</span><span class="er">${esc(n)}${x||""} ${ic}</span></div>`;
+function detRes(key,info,ac){
+  const op=abiertos.has(key),srt=a=>(a||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999));
+  const gl=ac?srt(ac.g).map(x=>evR(x[0],x[2],"⚽",x[1],x[3]?' <span class="q">(p.p.)</span>':"")).join(""):"",
+        tj=ac?srt(ac.t).map(x=>evR(x[0],x[2],x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`,x[1],x[3]==="d"?' <span class="q">(2ª)</span>':"")).join(""):"";
+  return `<button class="ver" type="button" data-k="${key}" aria-expanded="${op}" aria-controls="d-${key}">Ver resultado <span class="chv" aria-hidden="true">▾</span></button>
+  <div class="det ${op?"open":""}" id="d-${key}">${gl?`<div class="sec">⚽ Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}${!gl&&!tj?'<p class="inf">Goles y tarjetas: se publicarán cuando llegue el acta oficial.</p>':""}${ac&&ac.prov?'<p class="pv">Provisional: goles anotados por el entrenador. Los del rival y las tarjetas llegarán con el acta oficial de la RFFM.</p>':""}<div class="inf">${info}</div></div>`}
 function cardL(c){
   const [id,nombre,cat,eq]=c,on=av.includes(id),js=jornadasL(cat),EQ=n=>n===eq;
   let body="",vs="";
@@ -231,7 +254,9 @@ function cardL(c){
     else if(prox){
       const lleno=prox.hora&&prox.campo,fin=prox.ga!=null&&prox.gb!=null;
       vs=`<div class="vs"><div>${escL(prox.local)}<div class="cn">${esc(prox.local)}</div></div>${fin?midR(prox.ga,prox.gb):'<div class="mid">VS</div>'}<div>${escL(prox.visitante)}<div class="cn">${esc(prox.visitante)}</div></div></div>`;
-      body=`${fin?pillR(EQ(prox.local)?prox.ga:prox.gb,EQ(prox.local)?prox.gb:prox.ga):""}<div class="when"><span>${esc(fecha(prox.fecha,prox.hora))}</span></div>
+      const infoL=`Jornada ${prox.n} · ${esc(fecha(prox.fecha,prox.hora))}${prox.campo?` · <a href="${campoUrl(prox.campo)}" target="_blank" rel="noopener">📍 ${esc(campoTxt(prox.campo))}</a>`:""}`;
+      body=fin?`${pillR(EQ(prox.local)?prox.ga:prox.gb,EQ(prox.local)?prox.gb:prox.ga)}${detRes("L"+id,infoL,null)}`
+      :`<div class="when"><span>${esc(fecha(prox.fecha,prox.hora))}</span></div>
       <div class="loc">Jornada ${prox.n}${prox.campo?` · <a href="${campoUrl(prox.campo)}" target="_blank" rel="noopener">📍 ${esc(campoTxt(prox.campo))}</a>`:""}</div>`
       +(lleno||fin?"":`<div class="pend">⏳ Pendiente de ${!prox.hora&&!prox.campo?"hora y pabellón":!prox.hora?"hora":"pabellón"}<small>Te avisaremos en cuanto el Ayuntamiento lo publique</small></div>`);
     }else body=`<p class="empty">Sin próximos partidos por ahora</p>`;
@@ -247,13 +272,19 @@ function card(c){
   else{
     const own=p.casa?"L":"V",lv=lvFor(id,p),lva=lv&&lvAct(lv),sc=lva?{gl:lv.gl,gv:lv.gv}:p.resultado||(lv&&lv.fin?{gl:lv.gl,gv:lv.gv}:null);
     vs=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div>${sc?midR(sc.gl,sc.gv):'<div class="mid">VS</div>'}<div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>`;
-    body=`${lva?lvBadge(lv):sc?pillR(p.casa?sc.gl:sc.gv,p.casa?sc.gv:sc.gl):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
+    const infoF=`Jornada ${p.jornada} · ${esc(fecha(p.fecha,p.hora))} · ${p.casa?"Juegas en casa":"Juegas fuera"}${p.campo?` · <a href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(p.campo)}</a>`:""}`;
+    body=sc&&!lva?`${pillR(p.casa?sc.gl:sc.gv,p.casa?sc.gv:sc.gl)}${detRes(id,infoF,p.ac||null)}`
+    :`${lva?lvBadge(lv):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
     <div class="loc">Jornada ${p.jornada} · ${p.casa?"Juegas en casa":"Juegas fuera"}${p.campo?` · <a href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(p.campo)}</a>`:""}</div>`;
   }
   return `<section class="card fed"><div class="hd"><div class="ch"><h2>${esc(nombre)}<small>${p?esc(p.liga||""):"Escuela Torrejón Juncal"}</small></h2>
    <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${vs}</div><div class="bd">${body}</div>
    <div class="row"><a class="p" href="Categorias/${file}.html">Partidos y clasificación</a></div></section>`;
 }
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ver");if(!b)return;const k=b.dataset.k,d=document.getElementById("d-"+k);if(!d)return;const o=!d.classList.contains("open");d.classList.toggle("open",o);b.setAttribute("aria-expanded",o);o?abiertos.add(k):abiertos.delete(k)});
+/* Aviso de venta de camisetas: discreto y descartable */
+(function(){const el=document.getElementById("shop");if(!el)return;let h=false;try{h=LS.get("jb_shop")==="1"}catch(e){}if(!h)el.hidden=false;
+ document.getElementById("shopX").onclick=()=>{el.hidden=true;try{LS.set("jb_shop","1")}catch(e){}}})();
 function pinta(){
   // primero los equipos con avisos activados
   const o=CATS.slice().sort((a,b)=>(av.includes(b[0])-av.includes(a[0])));

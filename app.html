@@ -68,15 +68,19 @@ main{max-width:720px;margin:auto;padding:14px 16px}
 .mid.sc{color:var(--nv)}
 .pill.w{background:var(--ok)}.pill.l{background:var(--ko)}.pill.d{background:var(--dr)}
 .ver{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;background:var(--nv);color:#fff;border-radius:999px;padding:10px 14px;font:700 1.02rem Barlow,sans-serif;border:0;cursor:pointer}
-.ver .chv{display:inline-block;transition:transform .25s}.ver[aria-expanded=true] .chv{transform:rotate(180deg)}
-.det{display:none;margin:10px 0 2px;background:#f3f6ff;border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px}.det.open{display:block;animation:dop .25s ease}
-@keyframes dop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.det .sec{font:700 .78rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:10px 0 4px;border-bottom:1px solid var(--line);padding-bottom:3px}
-.det .ev{display:grid;grid-template-columns:1fr 38px 1fr;align-items:center;gap:6px;padding:4px 0;font-size:.95rem}.det .ev .m{color:var(--ye2);font-weight:800;text-align:center}.det .ev .q{font-size:.72rem;color:var(--mu);margin-left:4px}
-.det .ev .el{text-align:left}.det .ev .er{text-align:right}
-.det .cdr{display:inline-block;width:.7em;height:1em;border-radius:2px;vertical-align:-.12em}.det .cdr.a{background:#facc15}.det .cdr.r{background:#dc2626}
-.det .inf{text-align:center;color:var(--mu);font-size:.84rem;margin-top:8px}.det .inf a{color:var(--ac);font-weight:600;text-decoration:none;border-bottom:1px dashed currentColor}
-.det .pv{font-size:.74rem;color:var(--mu);margin-top:8px}
+.ver .chv{display:inline-block;font-size:1.2em;line-height:1}
+.aov{position:fixed;inset:0;background:#0a1f5acc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:60;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.aov[hidden]{display:none}
+.apn{background:#fff;color:var(--tx);border-radius:20px;max-width:440px;width:100%;max-height:86vh;overflow:auto;padding:18px 18px 22px;position:relative;animation:dop .25s ease}
+@keyframes dop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.apn .ax{position:absolute;top:10px;right:12px;border:0;background:var(--ye);color:#0a1f5a;width:32px;height:32px;border-radius:50%;font-size:1.1rem;font-weight:800;cursor:pointer;padding:0}
+.apn h2{margin:0 40px 2px 0;font:700 .8rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.apn .res{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:8px 0 14px;font-weight:700;line-height:1.2}.apn .res .s{font:800 1.9rem 'Barlow Condensed';background:#e3ebff;border-radius:10px;padding:0 12px}.apn .res .r{text-align:right}
+.apn .sec{font:700 .75rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.apn .ev{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:6px;padding:5px 0;font-size:.98rem}.apn .ev .m{color:var(--ye2);font-weight:800;text-align:center}.apn .ev .q{font-size:.72rem;color:var(--mu);margin-left:4px}
+.apn .ev .el{text-align:left}.apn .ev .er{text-align:right}
+.apn .cdr{display:inline-block;width:.7em;height:1em;border-radius:2px;vertical-align:-.12em}.apn .cdr.a{background:#facc15}.apn .cdr.r{background:#dc2626}
+.apn .inf{text-align:center;color:var(--mu);font-size:.86rem;margin-top:12px}.apn .inf a{color:var(--ac);font-weight:600;text-decoration:none;border-bottom:1px dashed currentColor}
+.apn .pv{font-size:.74rem;color:var(--mu);margin-top:10px}
 .shop{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 8px 8px 12px;border-radius:12px;background:rgba(255,255,255,.93);border:1px solid var(--line);box-shadow:0 2px 6px rgba(8,18,53,.18);color:var(--nv);font-size:.92rem;text-decoration:none}
 .shop[hidden]{display:none}.shop a{flex:1;min-width:0;color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}.shop a b{font-weight:700}.shop a small{color:var(--mu);font-size:.8rem}
 .shop .go{margin-left:auto;font-weight:700;color:var(--ac);white-space:nowrap}.shop button.x{flex:none;width:28px;height:28px;padding:0;border-radius:50%;background:transparent;color:var(--mu);border:0;font-size:1rem}
@@ -231,14 +235,16 @@ function jornadasL(cat){
 const midR=(gl,gv)=>`<div class="mid sc">${gl} - ${gv}</div>`;
 const pillR=(mio,rv)=>{const k=mio>rv?"w":mio<rv?"l":"d";return `<div class="when"><span class="pill ${k}" style="font-size:.95rem;padding:3px 14px">${k==="w"?"Victoria":k==="l"?"Derrota":"Empate"} · Finalizado</span></div>`};
 /* Partido con resultado: se oculta fecha/hora/lugar y aparece «Ver resultado», que despliega goles y tarjetas (acta RFFM) */
-const abiertos=new Set(),mnT=t=>t?t+"'":"–";
+const DET={},mnT=t=>t?t+"'":"–";
 const evR=(l,t,ic,n,x)=>l==="l"?`<div class="ev"><span class="el">${ic} ${esc(n)}${x||""}</span><span class="m">${mnT(t)}</span><span></span></div>`:`<div class="ev"><span></span><span class="m">${mnT(t)}</span><span class="er">${esc(n)}${x||""} ${ic}</span></div>`;
-function detRes(key,info,ac){
-  const op=abiertos.has(key),srt=a=>(a||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999));
+/* d = {j,l,v,gl,gv,info,ac}: el botón abre la misma capa «Goles y tarjetas» que las páginas de cada categoría */
+function detRes(key,d){DET[key]=d;return `<button class="ver" type="button" data-k="${esc(key)}" aria-haspopup="dialog">Ver resultado <span class="chv" aria-hidden="true">›</span></button>`}
+function abreRes(k){const d=DET[k];if(!d)return;const ac=d.ac,srt=a=>(a||[]).slice().sort((x,y)=>(x[2]||999)-(y[2]||999));
   const gl=ac?srt(ac.g).map(x=>evR(x[0],x[2],"⚽",x[1],x[3]?' <span class="q">(p.p.)</span>':"")).join(""):"",
         tj=ac?srt(ac.t).map(x=>evR(x[0],x[2],x[3]==="d"?'<i class="cdr a"></i><i class="cdr r"></i>':`<i class="cdr ${x[3]==="r"?"r":"a"}"></i>`,x[1],x[3]==="d"?' <span class="q">(2ª)</span>':"")).join(""):"";
-  return `<button class="ver" type="button" data-k="${key}" aria-expanded="${op}" aria-controls="d-${key}">Ver resultado <span class="chv" aria-hidden="true">▾</span></button>
-  <div class="det ${op?"open":""}" id="d-${key}">${gl?`<div class="sec">⚽ Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}${!gl&&!tj?'<p class="inf">Goles y tarjetas: se publicarán cuando llegue el acta oficial.</p>':""}${ac&&ac.prov?'<p class="pv">Provisional: goles anotados por el entrenador. Los del rival y las tarjetas llegarán con el acta oficial de la RFFM.</p>':""}<div class="inf">${info}</div></div>`}
+  let o=document.getElementById("mAC");if(!o){o=document.createElement("div");o.id="mAC";o.className="aov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.addEventListener("click",e=>{if(e.target===o)o.hidden=true});document.addEventListener("keydown",e=>{if(e.key==="Escape")o.hidden=true});document.body.appendChild(o)}
+  o.hidden=false;o.innerHTML=`<div class="apn"><button class="ax" aria-label="Cerrar" onclick="document.getElementById('mAC').hidden=true">✕</button><h2>Jornada ${esc(d.j)} · Goles y tarjetas</h2><div class="res"><div>${esc(d.l)}</div><div class="s">${d.gl} - ${d.gv}</div><div class="r">${esc(d.v)}</div></div>${gl?`<div class="sec">Goles</div>${gl}`:""}${tj?`<div class="sec">Tarjetas</div>${tj}`:""}${!gl&&!tj?`<p class="inf">${d.sinG?"Esta competición no publica goles ni tarjetas.":"Los goles y tarjetas se publicarán cuando llegue el acta oficial."}</p>`:""}${ac&&ac.prov?'<p class="pv">Provisional: goles anotados por el entrenador. Los goles del rival y las tarjetas llegarán con el acta oficial de la RFFM.</p>':""}<div class="inf">${d.info}</div></div>`;
+  o.querySelector(".ax").focus()}
 function cardL(c){
   const [id,nombre,cat,eq]=c,on=av.includes(id),js=jornadasL(cat),EQ=n=>n===eq;
   let body="",vs="";
@@ -255,7 +261,7 @@ function cardL(c){
       const lleno=prox.hora&&prox.campo,fin=prox.ga!=null&&prox.gb!=null;
       vs=`<div class="vs"><div>${escL(prox.local)}<div class="cn">${esc(prox.local)}</div></div>${fin?midR(prox.ga,prox.gb):'<div class="mid">VS</div>'}<div>${escL(prox.visitante)}<div class="cn">${esc(prox.visitante)}</div></div></div>`;
       const infoL=`Jornada ${prox.n} · ${esc(fecha(prox.fecha,prox.hora))}${prox.campo?` · <a href="${campoUrl(prox.campo)}" target="_blank" rel="noopener">📍 ${esc(campoTxt(prox.campo))}</a>`:""}`;
-      body=fin?`${pillR(EQ(prox.local)?prox.ga:prox.gb,EQ(prox.local)?prox.gb:prox.ga)}${detRes("L"+id,infoL,null)}`
+      body=fin?`${pillR(EQ(prox.local)?prox.ga:prox.gb,EQ(prox.local)?prox.gb:prox.ga)}${detRes("L"+id,{j:prox.n,l:prox.local,v:prox.visitante,gl:prox.ga,gv:prox.gb,info:infoL,ac:null,sinG:1})}`
       :`<div class="when"><span>${esc(fecha(prox.fecha,prox.hora))}</span></div>
       <div class="loc">Jornada ${prox.n}${prox.campo?` · <a href="${campoUrl(prox.campo)}" target="_blank" rel="noopener">📍 ${esc(campoTxt(prox.campo))}</a>`:""}</div>`
       +(lleno||fin?"":`<div class="pend">⏳ Pendiente de ${!prox.hora&&!prox.campo?"hora y pabellón":!prox.hora?"hora":"pabellón"}<small>Te avisaremos en cuanto el Ayuntamiento lo publique</small></div>`);
@@ -273,7 +279,7 @@ function card(c){
     const own=p.casa?"L":"V",lv=lvFor(id,p),lva=lv&&lvAct(lv),sc=lva?{gl:lv.gl,gv:lv.gv}:p.resultado||(lv&&lv.fin?{gl:lv.gl,gv:lv.gv}:null);
     vs=`<div class="vs"><div>${escudo(p.codLocal,own==="L")}<div class="cn">${esc(p.local)}</div></div>${sc?midR(sc.gl,sc.gv):'<div class="mid">VS</div>'}<div>${escudo(p.codVisitante,own==="V")}<div class="cn">${esc(p.visitante)}</div></div></div>`;
     const infoF=`Jornada ${p.jornada} · ${esc(fecha(p.fecha,p.hora))} · ${p.casa?"Juegas en casa":"Juegas fuera"}${p.campo?` · <a href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(p.campo)}</a>`:""}`;
-    body=sc&&!lva?`${pillR(p.casa?sc.gl:sc.gv,p.casa?sc.gv:sc.gl)}${detRes(id,infoF,p.ac||null)}`
+    body=sc&&!lva?`${pillR(p.casa?sc.gl:sc.gv,p.casa?sc.gv:sc.gl)}${detRes(id,{j:p.jornada,l:p.local,v:p.visitante,gl:sc.gl,gv:sc.gv,info:infoF,ac:p.ac||null})}`
     :`${lva?lvBadge(lv):""}<div class="when"><span>${esc(fecha(p.fecha,p.hora))}</span></div>
     <div class="loc">Jornada ${p.jornada} · ${p.casa?"Juegas en casa":"Juegas fuera"}${p.campo?` · <a href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(p.campo)}</a>`:""}</div>`;
   }
@@ -281,7 +287,7 @@ function card(c){
    <button class="bell ${on?"on":""}" data-id="${id}" aria-label="Avisos de ${esc(nombre)}" aria-pressed="${on}">${on?"🔔":"🔕"}</button></div>${vs}</div><div class="bd">${body}</div>
    <div class="row"><a class="p" href="Categorias/${file}.html">Partidos y clasificación</a></div></section>`;
 }
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ver");if(!b)return;const k=b.dataset.k,d=document.getElementById("d-"+k);if(!d)return;const o=!d.classList.contains("open");d.classList.toggle("open",o);b.setAttribute("aria-expanded",o);o?abiertos.add(k):abiertos.delete(k)});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ver");if(b)abreRes(b.dataset.k)});
 /* Aviso de venta de camisetas: discreto y descartable */
 (function(){const el=document.getElementById("shop");if(!el)return;let h=false;try{h=LS.get("jb_shop")==="1"}catch(e){}if(!h)el.hidden=false;
  document.getElementById("shopX").onclick=()=>{el.hidden=true;try{LS.set("jb_shop","1")}catch(e){}}})();

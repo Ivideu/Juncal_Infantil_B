@@ -123,7 +123,23 @@ async function leerRFFM(cat, prev) {
   } else {
     // Solo la jornada de esta semana (y la anterior unas horas, para los resultados que tardan en cerrarse)
     const fechas = prev.cfg.R.map(r => { const [dd, mm, aa] = String(r).split("|")[0].split("-"); return `${aa}-${mm}-${dd}`; });
-    for (const i of indicesActuales(fechas)) {
+    const idx = new Set(indicesActuales(fechas));
+    // Partidos aplazados: jornadas anteriores en las que el equipo propio sigue sin resultado. La RFFM puede haberles cambiado la fecha
+    // (si no se releen, la web conserva la fecha vieja y puede salir un partido de más ese día)
+    try {
+      const own = Object.keys(prev.cfg.COD || {}).find(k => String(prev.cfg.COD[k]) === String(prev.cfg.equipo));
+      const hoyI = new Date().toISOString().slice(0, 10), pend = [];
+      (prev.cfg.R || []).forEach((rs, i) => {
+        if (idx.has(i) || !own) return;
+        const par = String(rs).split("|")[1] || "";
+        const mio = par.split(",").find(x => x.split("-").includes(own) && !x.split("-").some(y => +y === 0));
+        if (!mio) return;
+        const [hh] = mio.split("-"), m = (prev.m || {})[`${i + 1}_${hh}`] || {};
+        if ((m.h === undefined || m.h === "") && fechas[i] < hoyI) pend.push(i);
+      });
+      pend.slice(-4).forEach(i => idx.add(i));
+    } catch (e) { console.warn(`[${cat.id}] aplazados: ${e.message}`); }
+    for (const i of [...idx].sort((a, b) => a - b)) {
       const d = await rffm(cat.grupo, i + 1);
       if (d) {
         // Equipo que la web aún no conoce: se haría pasar por «descansa» y su resultado no se guardaría → lectura completa

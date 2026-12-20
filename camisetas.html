@@ -34,6 +34,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 .msg{margin-top:14px;padding:14px;border-radius:12px;font-weight:600;line-height:1.4;display:none}
 .ok{background:#e4f7ea;color:#14663a;display:block}.ko{background:#fde8e8;color:#9b1c1c;display:block}
 .nota{font-size:12.5px;color:#5a6788;margin-top:12px;line-height:1.45}
+.pago{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#f6f8fe;color:var(--az);font-weight:700;font-size:14.5px}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 </style></head><body>
 <header><b>🐺 Escuela Torrejón Juncal</b><a href="index.html">← Inicio</a></header>
@@ -54,11 +55,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 <div id="lins"></div>
 <button type="button" class="add" id="add">＋ Añadir otra camiseta</button>
 
-<h2 style="margin-top:22px">Datos del jugador/a</h2>
-<label for="jug">Nombre del jugador/a</label><input id="jug" name="Jugador" required autocomplete="off">
-<label for="cat">Categoría</label>
-<select id="cat" name="Categoría" required><option value="">Elige…</option><option>Prebenjamín</option><option>Benjamín</option><option>Alevín A</option><option>Alevín B</option><option>Infantil A</option><option>Infantil B</option><option>Cadete A</option><option>Cadete B</option><option>Juvenil A</option><option>Juvenil B</option><option>Aficionado</option></select>
-
 <h2 style="margin-top:22px">Datos de contacto</h2>
 <label for="nom">Nombre y apellidos de quien hace el pedido</label><input id="nom" name="Contacto" required autocomplete="name">
 <div class="row"><div><label for="tel">Teléfono</label><input id="tel" name="Teléfono" type="tel" inputmode="tel" required autocomplete="tel"></div>
@@ -69,8 +65,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 <div class="chk"><input type="checkbox" id="ok" required><label for="ok">He leído y acepto el <a href="legal.html" target="_blank" rel="noopener">aviso legal y la política de privacidad</a>. Los datos se usarán solo para gestionar este pedido.</label></div>
 <button class="send" id="s" type="submit">Enviar pedido</button>
 <div class="msg" id="m" role="status"></div>
-<div class="card" style="margin:16px 0 0;background:#f6f8fe;box-shadow:none"><h2 style="font-size:15px">🏦 Pago por transferencia bancaria</h2><div style="font-size:14px;line-height:1.55">Titular: <b>Escuela Torrejón Juncal</b><br>IBAN: <b id="iban">ES00 0000 0000 00 0000000000</b> <button type="button" id="ci" style="border:1.5px solid var(--az);background:#fff;color:var(--az);border-radius:8px;padding:3px 9px;font-weight:700;cursor:pointer">Copiar</button><br>Concepto: <b>Camiseta + nombre del jugador/a</b></div></div>
-<p class="nota">El pedido llega directamente al correo de la escuela. Cuando recibamos la transferencia, confirmaremos el pedido y te avisaremos para recogerlo en el entrenamiento.</p>
+<p class="pago">🏦 Pago por transferencia bancaria a la cuenta del club.</p>
 </form>
 </main>
 <script>
@@ -94,17 +89,16 @@ $("lins").addEventListener("click",e=>{const l=e.target.closest(".lin");if(l)pon
 $("lins").addEventListener("change",sync);
 document.querySelectorAll(".cam").forEach(b=>b.onclick=()=>{const ls=document.querySelectorAll(".lin");const l=cur&&cur.isConnected?cur:ls[ls.length-1];const s=l.querySelector(".c");s.value=b.dataset.c;s.dispatchEvent(new Event("change",{bubbles:true}));pon(l);
  $("sel").textContent="✔ Camiseta "+b.dataset.c.toLowerCase()+" elegida en la línea "+([...ls].indexOf(l)+1)+" de tu pedido."});
-$("ci").onclick=async()=>{try{await navigator.clipboard.writeText($("iban").textContent.replace(/\s/g,""));$("ci").textContent="✔ Copiado"}catch(e){}setTimeout(()=>$("ci").textContent="Copiar",2000)};
 $("add").onclick=()=>{linea();pon(document.querySelector(".lin:last-child"))};linea();pon(document.querySelector(".lin"));
 $("f").addEventListener("submit",async e=>{e.preventDefault();const m=$("m"),b=$("s");m.className="msg";m.style.display="none";
  const f=$("f");if(!f.reportValidity())return;
  const L=[...document.querySelectorAll(".lin")].map((l,i)=>`${i+1}. ${l.querySelector(".c").value} · talla ${l.querySelector(".t").value} · ${l.querySelector(".u").value} ud.`+(l.querySelector(".p").checked?` · personalizada: "${l.querySelector(".pn").value||"—"}" dorsal ${l.querySelector(".pd").value||"—"}`:""));
- const d={_subject:`Pedido camiseta Juncal · ${$("jug").value} (${$("cat").value})`,_template:"table",_captcha:"false",
-  "Camisetas":L.join("\n"),"Jugador":$("jug").value,"Categoría":$("cat").value,"Contacto":$("nom").value,"Teléfono":$("tel").value,"email":$("em").value,"Pago":"Transferencia bancaria (pendiente de confirmar)","Comentarios":$("com").value||"—",_honey:f.querySelector("[name=_honey]").value};
+ const d={_subject:`Pedido camiseta Juncal · ${$("nom").value}`,_template:"table",_captcha:"false",
+  "Camisetas":L.join("\n"),"Contacto":$("nom").value,"Teléfono":$("tel").value,"email":$("em").value,"Pago":"Transferencia bancaria (pendiente de confirmar)","Comentarios":$("com").value||"—",_honey:f.querySelector("[name=_honey]").value};
  if(d._honey)return;b.disabled=true;b.textContent="Enviando…";
  try{const r=await fetch("https://formsubmit.co/ajax/"+DEST,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status);
-  f.reset();$("lins").innerHTML="";n=0;linea();m.className="msg ok";m.textContent="✅ ¡Pedido enviado! La escuela lo ha recibido y te contactará para confirmarlo. Recuerda hacer la transferencia con el nombre del jugador/a como concepto.";}
+  f.reset();$("lins").innerHTML="";n=0;linea();m.className="msg ok";m.textContent="✅ ¡Pedido enviado! La escuela lo ha recibido y te contactará para confirmarlo.";}
  catch(err){m.className="msg ko";m.textContent="No se ha podido enviar el pedido. Inténtalo de nuevo en un momento o escríbenos a "+DEST+"."}
  b.disabled=false;b.textContent="Enviar pedido";m.scrollIntoView({behavior:"smooth",block:"center"})});
 </script></body></html>

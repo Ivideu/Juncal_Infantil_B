@@ -35,6 +35,16 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 .ok{background:#e4f7ea;color:#14663a;display:block}.ko{background:#fde8e8;color:#9b1c1c;display:block}
 .nota{font-size:12.5px;color:#5a6788;margin-top:12px;line-height:1.45}
 .pago{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#f6f8fe;color:var(--az);font-weight:700;font-size:14.5px}
+.pop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,20,60,.62)}
+.pop.on{display:flex;animation:pf .25s ease}
+.pop .box{width:100%;max-width:380px;background:#fff;border-radius:24px;padding:30px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:pu .38s cubic-bezier(.2,1.3,.4,1);position:relative;overflow:hidden}
+.pop .box:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--az),var(--am))}
+.pop .ck{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:#e4f7ea;display:grid;place-items:center}
+.pop .ck svg{width:48px;height:48px}.pop .ck path{fill:none;stroke:#1a9c55;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:pd .55s .25s ease forwards}
+.pop h3{margin:0 0 8px;font-size:23px;color:var(--az)}.pop p{margin:0 0 20px;color:#44527a;line-height:1.5;font-size:15.5px}
+.pop button{border:0;border-radius:14px;padding:14px 26px;background:var(--az);color:#fff;font:800 16px system-ui;cursor:pointer;width:100%}
+@keyframes pf{from{opacity:0}to{opacity:1}}@keyframes pu{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}@keyframes pd{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pop *,.pop{animation:none!important}.pop .ck path{stroke-dashoffset:0}}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 </style></head><body>
 <header><b>🐺 Escuela Torrejón Juncal</b><a href="index.html">← Inicio</a></header>
@@ -68,6 +78,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 <p class="pago">🏦 Pago por transferencia bancaria a la cuenta del club.</p>
 </form>
 </main>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pt" aria-hidden="true"><div class="box"><div class="ck"><svg viewBox="0 0 52 52"><path d="M13 27l9 9 17-19"/></svg></div><h3 id="pt">¡Pedido realizado!</h3><p>En breve el club se pondrá en contacto contigo por el teléfono de contacto o en el email indicado.</p><button type="button" id="pc">Entendido</button></div></div>
 <script>
 const $=i=>document.getElementById(i),COL=["Blanca","Azul","Amarilla","Morada"],IMG={Blanca:"blanca",Azul:"azul",Amarilla:"amarilla",Morada:"morada"};
 const TALLAS=["6-8 años","8-10 años","10-12 años","12-14 años","S","M","L","XL"];
@@ -98,7 +109,10 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();const m=$("m"),b=$
  if(d._honey)return;b.disabled=true;b.textContent="Enviando…";
  try{const r=await fetch("https://formsubmit.co/ajax/"+DEST,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status);
-  f.reset();$("lins").innerHTML="";n=0;linea();pon(document.querySelector(".lin"));$("sel").textContent="👆 Toca una camiseta para elegirla en tu pedido.";m.className="msg ok";m.textContent="✅ ¡Pedido enviado! La escuela lo ha recibido y te contactará para confirmarlo.";}
+  f.reset();$("lins").innerHTML="";n=0;linea();pon(document.querySelector(".lin"));$("sel").textContent="👆 Toca una camiseta para elegirla en tu pedido.";abrirPop()}
  catch(err){m.className="msg ko";m.textContent="No se ha podido enviar el pedido. Inténtalo de nuevo en un momento o escríbenos a "+DEST+"."}
- b.disabled=false;b.textContent="Enviar pedido";m.scrollIntoView({behavior:"smooth",block:"center"})});
+ b.disabled=false;b.textContent="Enviar pedido";if(m.classList.contains("ko"))m.scrollIntoView({behavior:"smooth",block:"center"})});
+function abrirPop(){const p=$("pop");p.classList.add("on");p.setAttribute("aria-hidden","false");$("pc").focus();document.body.style.overflow="hidden"}
+function cerrarPop(){const p=$("pop");p.classList.remove("on");p.setAttribute("aria-hidden","true");document.body.style.overflow="";window.scrollTo({top:0,behavior:"smooth"})}
+$("pc").onclick=cerrarPop;$("pop").addEventListener("click",e=>{if(e.target.id==="pop")cerrarPop()});document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarPop()});
 </script></body></html>

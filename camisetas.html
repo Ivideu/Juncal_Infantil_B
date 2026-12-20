@@ -6,15 +6,15 @@
 <link rel="icon" href="Images/icon-192.png">
 <style>
 :root{--az:#0f2a6b;--am:#f7c600;--bg:#eef2fb}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#16203a}
+*{box-sizing:border-box}html{background:linear-gradient(rgba(8,18,53,.22),rgba(8,18,53,.22)),linear-gradient(90deg,#f2b705 0%,#ffd23f 18%,#ffe98f 30%,#dbe8ff 42%,#5b9bff 58%,#1e4fd8 78%,#0f2a78 100%),#0f2a78}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:transparent;color:#16203a}
 header{background:var(--az);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
 header b{font-size:17px}header a{color:#fff;text-decoration:none;margin-left:auto;font-size:13px;font-weight:700;background:#ffffff22;padding:7px 12px;border-radius:999px}
 main{max-width:760px;margin:0 auto;padding:16px 16px 40px}
-h1{margin:6px 0 4px;font-size:26px;color:var(--az)}p.l{margin:0 0 12px;color:#4a587c;line-height:1.45}
+.intro{background:rgba(255,255,255,.93);border-radius:16px;padding:14px 16px 8px;margin-bottom:14px;box-shadow:0 2px 10px #0f2a6b30}h1{margin:0 0 4px;font-size:26px;color:var(--az)}p.l{margin:0 0 12px;color:#4a587c;line-height:1.45}
 .info{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.info span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--az);box-shadow:0 1px 4px #0f2a6b1a}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
-.cam{background:#fff;border:3px solid transparent;border-radius:16px;overflow:hidden;text-align:center;padding:0 0 10px;box-shadow:0 2px 8px #0f2a6b1a;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}.cam.on{border-color:var(--am);box-shadow:0 0 0 3px var(--az),0 4px 14px #0f2a6b55}.sel{font-size:12.5px;color:#5a6788;margin:8px 2px 0}
+.cam{background:#fff;border:3px solid transparent;border-radius:16px;overflow:hidden;text-align:center;padding:0 0 10px;box-shadow:0 2px 8px #0f2a6b1a;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}.cam.on{border-color:var(--am);box-shadow:0 0 0 3px var(--az),0 4px 14px #0f2a6b55}.sel{font-size:13px;color:#fff;font-weight:600;margin:10px 2px 0;text-shadow:0 1px 3px rgba(8,18,53,.8)}
 .cam img{display:block;width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;background:#0b1f52}.cam b{display:block;margin-top:8px}
 .card{background:#fff;border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 2px 8px #0f2a6b14}
 .card h2{margin:0 0 10px;font-size:18px;color:var(--az)}
@@ -49,9 +49,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 </style></head><body>
 <header><b>🐺 Escuela Torrejón Juncal</b><a href="index.html">← Inicio</a></header>
 <main>
-<h1>Camisetas del club</h1>
-<p class="l">Equipación oficial temporada 2026-27. Rellena el formulario y recibiremos tu pedido en la escuela; nos pondremos en contacto contigo para confirmarlo.</p>
-<div class="info"><span>💶 XX € cada una</span><span>🗓 Pedidos hasta el XX/XX</span><span>🏦 Pago por transferencia</span><span>🤝 Entrega en el entrenamiento</span></div>
+<div class="intro"><h1>Camisetas del club</h1>
+<p class="l">Equipación oficial temporada 2026-27. Rellena el formulario y recibiremos tu pedido en la escuela; nos pondremos en contacto contigo para confirmarlo.</p></div>
 <div class="grid">
 <button type="button" class="cam" data-c="Blanca"><img src="Images/camiseta-blanca.webp" alt="Camiseta blanca" loading="lazy"><b>Blanca</b></button>
 <button type="button" class="cam" data-c="Azul"><img src="Images/camiseta-azul.webp" alt="Camiseta azul" loading="lazy"><b>Azul</b></button>
@@ -82,6 +81,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 <script>
 const $=i=>document.getElementById(i),COL=["Blanca","Azul","Amarilla","Morada"],IMG={Blanca:"blanca",Azul:"azul",Amarilla:"amarilla",Morada:"morada"};
 const TALLAS=["6-8 años","8-10 años","10-12 años","12-14 años","S","M","L","XL"];
+const APPS="";   // URL de la aplicación web de Google Apps Script (envío a bandeja de entrada); vacío = FormSubmit
 const DEST="ivanblasco81@hotmail.com";   // PRUEBA: cambiar a emtjfs@gmail.com al lanzar
 let n=0;
 function linea(){if(document.querySelectorAll(".lin").length>=6)return;n++;const d=document.createElement("div");d.className="lin";
@@ -107,8 +107,10 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();const m=$("m"),b=$
  const d={_subject:`Pedido camiseta Juncal · ${$("nom").value}`,_template:"table",_captcha:"false",
   "Camisetas":L.join("\n"),"Contacto":$("nom").value,"Teléfono":$("tel").value,"email":$("em").value,"Pago":"Transferencia bancaria (pendiente de confirmar)","Comentarios":$("com").value||"—",_honey:f.querySelector("[name=_honey]").value};
  if(d._honey)return;b.disabled=true;b.textContent="Enviando…";
- try{const r=await fetch("https://formsubmit.co/ajax/"+DEST,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status);
+ try{let j={};
+  if(APPS){const r=await fetch(APPS,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});j=await r.json();if(!j.ok)throw new Error(j.error||"error")}
+  else{const r=await fetch("https://formsubmit.co/ajax/"+DEST,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+   j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status)}
   f.reset();$("lins").innerHTML="";n=0;linea();pon(document.querySelector(".lin"));$("sel").textContent="👆 Toca una camiseta para elegirla en tu pedido.";abrirPop()}
  catch(err){m.className="msg ko";m.textContent="No se ha podido enviar el pedido. Inténtalo de nuevo en un momento o escríbenos a "+DEST+"."}
  b.disabled=false;b.textContent="Enviar pedido";if(m.classList.contains("ko"))m.scrollIntoView({behavior:"smooth",block:"center"})});

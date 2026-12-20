@@ -51,6 +51,25 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 @keyframes pf{from{opacity:0}to{opacity:1}}@keyframes pu{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}@keyframes pd{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.pop *,.pop{animation:none!important}.pop .ck path{stroke-dashoffset:0}}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+/* CABECERA Y NAVEGACIÓN (igual que en el inicio) */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.82);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(8,18,53,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header .wrap{max-width:1280px}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--navy);font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:800;text-transform:uppercase}
+.logo b{color:var(--ye2)}
+.lg{width:44px;height:44px;border-radius:50%}
+.fl{width:64px;height:64px;margin-bottom:12px;border-radius:50%}
+.menu{display:flex;align-items:center;gap:6px;font-size:.95rem;font-weight:600}
+.menu a{white-space:nowrap}
+.menu a:not(.btn){padding:10px 16px;border-radius:10px;color:var(--tx);font-size:1rem;transition:color .2s,background-color .2s,transform .2s}
+.menu a:not(.btn):hover{color:#0a0f1e;background:var(--ye)}
+.menu a.ig{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;margin-left:8px;padding:0!important;border-radius:50%;color:#fff;background:linear-gradient(45deg,#f2b705,#e1306c 55%,#7b3fe4);box-shadow:0 3px 10px rgba(8,18,53,.35)}
+.menu a.ig:hover{color:#fff;background:linear-gradient(45deg,#ffd23f,#e1306c 55%,#7b3fe4);transform:translateY(-2px)}
+.menu a.ig span{display:none}
+#burger{display:none;padding:4px 8px;border:0;color:var(--navy);background:none;font-size:1.8rem;cursor:pointer}
+
+
+
 </style></head><body>
 <header id="hd"><nav><a href="index.html" class="logo"><img class="lg" src="Images/escudo.png" alt="Escudo Torrejón Juncal">Torrejón <b>Juncal</b></a><a href="index.html" id="vol" class="vol">← Volver</a></nav></header>
 <main>

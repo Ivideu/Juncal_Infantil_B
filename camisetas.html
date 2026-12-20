@@ -114,10 +114,10 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();const m=$("m"),b=$
  if(d._honey)return;b.disabled=true;b.textContent="Enviando…";
  try{let j={};
   if(APPS){const r=await fetch(APPS,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});j=await r.json();if(!j.ok)throw new Error(j.error||"error")}
-  else{const r=await fetch("https://formsubmit.co/ajax/"+DEST,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-   j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status)}
+  else{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const r=await fetch("https://formsubmit.co/ajax/"+DEST,{signal:ac.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+   clearTimeout(tm);j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status)}
   f.reset();$("lins").innerHTML="";n=0;linea();pon(document.querySelector(".lin"));$("sel").textContent="👆 Toca una camiseta para elegirla en tu pedido.";abrirPop()}
- catch(err){m.className="msg ko";m.textContent="No se ha podido enviar el pedido. Inténtalo de nuevo en un momento o escríbenos a "+DEST+"."}
+ catch(err){console.warn("pedido:",err);m.className="msg ko";m.textContent="No se ha podido enviar el pedido ahora mismo. Inténtalo de nuevo en unos minutos o escríbenos a emtjfs@gmail.com."}
  b.disabled=false;b.textContent="Enviar pedido";if(m.classList.contains("ko"))m.scrollIntoView({behavior:"smooth",block:"center"})});
 function abrirPop(){const p=$("pop");p.classList.add("on");p.setAttribute("aria-hidden","false");$("pc").focus();document.body.style.overflow="hidden"}
 function cerrarPop(){const p=$("pop");p.classList.remove("on");p.setAttribute("aria-hidden","true");document.body.style.overflow="";window.scrollTo({top:0,behavior:"smooth"})}

@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="Torrejón Juncal - Escuela de Fútbol Sala en Torrejón de Ardoz">
 <meta name="twitter:description" content="Partidos, resultados y clasificaciones de todos los equipos de la Escuela Torrejón Juncal.">
 <meta name="twitter:image" content="https://torrejonjuncal.es/Images/og-juncal.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://torrejonjuncal.es/#web", "url": "https://torrejonjuncal.es/", "name": "Torrejón Juncal · Escuela de Fútbol Sala", "alternateName": ["Escuela Torrejón Juncal", "Torrejón Juncal"], "inLanguage": "es-ES", "publisher": {"@id": "https://torrejonjuncal.es/#club"}}, {"@type": ["SportsOrganization", "SportsClub"], "name": "Escuela Torrejón Juncal", "alternateName": "Torrejón Juncal Fútbol Sala", "sport": "Fútbol sala", "url": "https://torrejonjuncal.es/", "logo": "https://torrejónjuncal.es/Images/escudo.png", "image": "https://torrejonjuncal.es/Images/og-juncal.jpg", "sameAs": ["https://www.instagram.com/torrejonjuncal/"], "email": "emtjfs@gmail.com", "telephone": "+34669603683", "address": {"@type": "PostalAddress", "addressLocality": "Torrejón de Ardoz", "addressRegion": "Madrid", "addressCountry": "ES"}, "location": {"@type": "Place", "name": "Pabellón Nuria Fernández", "address": {"@type": "PostalAddress", "addressLocality": "Torrejón de Ardoz", "addressCountry": "ES"}}, "@id": "https://torrejonjuncal.es/#club", "description": "Escuela de fútbol sala de Torrejón de Ardoz fundada en 2005, Escuela Deportiva reconocida por el Ayuntamiento. Equipos de prebenjamín a aficionado en competición local y federada.", "foundingDate": "2005", "areaServed": {"@type": "City", "name": "Torrejón de Ardoz"}, "knowsAbout": ["Fútbol sala", "Escuela deportiva", "Fútbol sala base"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://torrejonjuncal.es/#web", "url": "https://torrejonjuncal.es/", "name": "Torrejón Juncal · Escuela de Fútbol Sala", "alternateName": ["Escuela Torrejón Juncal", "Torrejón Juncal"], "inLanguage": "es-ES", "publisher": {"@id": "https://torrejonjuncal.es/#club"}}, {"@type": ["SportsOrganization", "SportsClub"], "name": "Escuela Torrejón Juncal", "alternateName": "Torrejón Juncal Fútbol Sala", "sport": "Fútbol sala", "url": "https://torrejonjuncal.es/", "logo": "https://torrejonjuncal.es/Images/escudo.png", "image": "https://torrejonjuncal.es/Images/og-juncal.jpg", "sameAs": ["https://www.instagram.com/torrejonjuncal/"], "email": "emtjfs@gmail.com", "telephone": "+34669603683", "address": {"@type": "PostalAddress", "addressLocality": "Torrejón de Ardoz", "addressRegion": "Madrid", "addressCountry": "ES"}, "location": {"@type": "Place", "name": "Pabellón Nuria Fernández", "address": {"@type": "PostalAddress", "addressLocality": "Torrejón de Ardoz", "addressCountry": "ES"}}, "@id": "https://torrejonjuncal.es/#club", "description": "Escuela de fútbol sala de Torrejón de Ardoz fundada en 2005, Escuela Deportiva reconocida por el Ayuntamiento. Equipos de prebenjamín a aficionado en competición local y federada.", "foundingDate": "2005", "areaServed": {"@type": "City", "name": "Torrejón de Ardoz"}, "knowsAbout": ["Fútbol sala", "Escuela deportiva", "Fútbol sala base"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://juncal-f0b64-default-rtdb.europe-west1.firebasedatabase.app" crossorigin><link rel="preload" as="image" href="Images/fondo-hero.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +94,35 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .staff-section+.staff-section{margin-top:58px}
 .staff-title{margin-bottom:10px;color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;text-shadow:var(--sh)}
 .staff-title span{color:var(--ye);text-shadow:0 2px 0 #0f2a78,0 0 3px #0f2a78,0 0 14px rgba(8,18,53,.5)}
+
+/* DIRECTIVA: BANDA HORIZONTAL ESTILIZADA (IZQUIERDA - DERECHA) */
+.dir-wrap{position:relative}
+.dir-rail{display:flex;gap:16px;padding:8px 2px 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none}
+.dir-rail.g{cursor:grabbing}
+.dir-rail::-webkit-scrollbar{display:none}
+.dir-card{flex:0 0 clamp(260px,36vw,350px);display:flex;flex-direction:column;padding:0;overflow:hidden;border:1.5px solid rgba(255,255,255,.88);border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(232,240,255,.92));box-shadow:0 10px 26px rgba(8,18,53,.32);scroll-snap-align:start;text-align:left;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.dir-card:hover{transform:translateY(-5px);border-color:var(--ye);box-shadow:0 16px 34px rgba(8,18,53,.45)}
+.dir-card:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+.dir-media{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#0f2a78,#1e4fd8)}
+.dir-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none;-webkit-user-drag:none}
+.dir-media::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(8,18,53,.55));pointer-events:none}
+.dir-bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:3px solid var(--ye);background:#0f2a6b;color:#fff}
+.dir-txt{min-width:0}
+.dir-txt strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.05;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-txt small{display:block;margin-top:2px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ye);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-go{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:999px;background:rgba(255,210,63,.16);color:var(--ye);font-weight:800;transition:transform .2s,background-color .2s}
+.dir-card:hover .dir-go{transform:translateX(3px);background:var(--ye);color:#0a0f1e}
+.dir-wrap .ar{top:42%;margin-top:-27px}
+.dir-wrap .ar.l{left:-50px}
+.dir-wrap .ar.r{right:-50px}
+@media(max-width:1040px){.dir-wrap .ar.l{left:-8px}.dir-wrap .ar.r{right:-8px}}
+@media(max-width:800px){
+  .dir-wrap{margin:0 calc(50% - 50vw);padding:0 16px}
+  .dir-card{flex-basis:78%}
+  .dir-wrap .ar{width:46px;height:46px;margin-top:-23px;font-size:1.9rem}
+  .dir-wrap .ar.l{left:8px}
+  .dir-wrap .ar.r{right:8px}
+}
 
 /* VISOR AMPLIADO DE STAFF */
 #stfOv{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,53,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:stfIn .2s both}
@@ -278,19 +307,19 @@ button.fch:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
 .fm .cartel{overflow:hidden;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .fm .x{position:absolute;top:-14px;right:-14px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;color:#0a0f1e;background:var(--ye);font-size:1.4rem;line-height:1;cursor:pointer}
 
-/* ANILLO 3D (DIRECTIVA Y ENTRENADORES) */
-.anillo3d{--w:clamp(170px,26vw,240px);position:relative}
-.anillo3d .stage{perspective:1500px;height:calc(var(--w)*1.5 + 70px);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.anillo3d .stage.g{cursor:grabbing}
-.anillo3d .ring{position:relative;width:var(--w);height:calc(var(--w)*1.5);transform-style:preserve-3d;will-change:transform}
-.anillo3d .rc{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer}
-.anillo3d .rc img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 14px rgba(8,18,53,.45))}
-.anillo3d .ar{top:50%;margin-top:-27px}
-.anillo3d .ar.l{left:-1px}
-.anillo3d .ar.r{right:-1px}
+/* ENTRENADORES: ANILLO 3D */
+#anillo{--w:clamp(170px,26vw,240px);position:relative}
+#anillo .stage{perspective:1500px;height:calc(var(--w)*1.5 + 70px);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#anillo .stage.g{cursor:grabbing}
+#anillo .ring{position:relative;width:var(--w);height:calc(var(--w)*1.5);transform-style:preserve-3d;will-change:transform}
+#anillo .rc{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer}
+#anillo .rc img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 14px rgba(8,18,53,.45))}
+#anillo .ar{top:50%;margin-top:-27px}
+#anillo .ar.l{left:-1px}
+#anillo .ar.r{right:-1px}
 @media(max-width:800px){
-  .anillo3d{--w:clamp(130px,40vw,200px)}
-  .anillo3d .ar{margin-top:-23px}
+  #anillo{--w:clamp(130px,40vw,200px)}
+  #anillo .ar{margin-top:-23px}
 }
 
 /* CROMO EN BLANCO: NUEVA INCORPORACIÓN */
@@ -487,10 +516,10 @@ body.bn-on{padding-top:38px}
       <div class="staff-section">
         <h2 class="rv">Directiva <span>Juncal</span></h2>
         <p class="sub rv">Las personas responsables de la dirección y el crecimiento de nuestro club.</p>
-        <div class="anillo3d" id="anilloDirectiva">
-          <button class="ar l" id="dirPrev" type="button" aria-label="Anterior">‹</button>
-          <div class="stage" id="dirStage" tabindex="0" aria-label="Directiva Juncal, gira el anillo"><div class="ring" id="dirRing"></div></div>
-          <button class="ar r" id="dirNext" type="button" aria-label="Siguiente">›</button>
+        <div class="dir-wrap">
+          <button class="ar l" id="dirPrev" type="button" aria-label="Anterior miembro de la directiva">‹</button>
+          <div class="dir-rail" id="directivaRail" tabindex="0" aria-label="Directiva Juncal, desliza a izquierda o derecha"></div>
+          <button class="ar r" id="dirNext" type="button" aria-label="Siguiente miembro de la directiva">›</button>
         </div>
       </div>
 
@@ -498,7 +527,7 @@ body.bn-on{padding-top:38px}
       <div class="staff-section">
         <h2 class="staff-title rv">Entrenadores <span>Juncal</span></h2>
         <p class="sub rv">El equipo técnico encargado de formar, acompañar y hacer crecer a nuestros jugadores.</p>
-        <div class="anillo3d" id="anillo">
+        <div id="anillo">
           <button class="ar l" id="ringPrev" type="button" aria-label="Anterior">‹</button>
           <div class="stage" id="ringStage" tabindex="0" aria-label="Entrenadores Juncal, gira el anillo"><div class="ring" id="ring"></div></div>
           <button class="ar r" id="ringNext" type="button" aria-label="Siguiente">›</button>
@@ -581,12 +610,12 @@ const CONFIG = {
 
   /* DIRECTIVA JUNCAL */
   DIRECTIVA: [
-    { name: "", role: "", img: "./Images/Entrenadores/AntonioPresi.jpg" },
-    { name: "", role: "", img: "./Images/Entrenadores/JaviDirector.jpg" },
-    { name: "", role: "", img: "./Images/Entrenadores/ManoloSecretario.jpg" },
-    { name: "", role: "", img: "./Images/Entrenadores/Pepe_Tesorero.jpg" },
-    { name: "", role: "", img: "./Images/Entrenadores/JoseVocal.jpg" },
-    { name: "", role: "", img: "./Images/Entrenadores/QuiqueVocal.jpg" }
+    { name: "Antonio", role: "Presidencia", img: "./Images/Entrenadores/AntonioPresi.jpg" },
+    { name: "Javi", role: "Dirección deportiva", img: "./Images/Entrenadores/JaviDirector.jpg" },
+    { name: "Manolo", role: "Secretaría", img: "./Images/Entrenadores/ManoloSecretario.jpg" },
+    { name: "Pepe", role: "Tesorería", img: "./Images/Entrenadores/Pepe_Tesorero.jpg" },
+    { name: "Jose", role: "Vocalía", img: "./Images/Entrenadores/JoseVocal.jpg" },
+    { name: "Quique", role: "Vocalía", img: "./Images/Entrenadores/QuiqueVocal.jpg" }
   ],
 
   /* ENTRENADORES JUNCAL */
@@ -654,65 +683,94 @@ $("#menu").onclick = e => {
   $("#burger").setAttribute("aria-expanded", "false");
 };
 
-/* ANILLO 3D COMPARTIDO (DIRECTIVA Y ENTRENADORES) */
-const NV = '<div class="nv"><b>Nueva incorporación</b></div>';
+/* DIRECTIVA: BANDA HORIZONTAL ESTILIZADA */
+(() => {
+  const rail = $("#directivaRail"), prev = $("#dirPrev"), next = $("#dirNext");
+  rail.innerHTML = CONFIG.DIRECTIVA.map((p, i) => {
+    const nom = p.name || "Directiva Juncal";
+    const car = p.role || "Directiva Juncal";
+    return `<button type="button" class="dir-card" data-i="${i}" aria-label="${esc(nom)}, ${esc(car)}: ver ampliado">
+      <div class="dir-media"><img loading="lazy" decoding="async" src="${esc(p.img)}" alt="${esc(nom)}" draggable="false"></div>
+      <div class="dir-bar">
+        <div class="dir-txt"><strong>${esc(nom)}</strong><small>${esc(car)}</small></div>
+        <span class="dir-go" aria-hidden="true">→</span>
+      </div>
+    </button>`;
+  }).join("");
 
-function crearAnillo3D({ rootSel, ringSel, stageSel, prevSel, nextSel, list, section, labelPrefix, compact = false }) {
-  const root = $(rootSel), trk = $(ringSel), stage = $(stageSel);
-  if (!root || !trk || !stage || !list.length) return;
+  const flechas = () => {
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+  };
+  prev.onclick = () => rail.scrollBy({ left: -rail.clientWidth * .72, behavior: "smooth" });
+  next.onclick = () => rail.scrollBy({ left: rail.clientWidth * .72, behavior: "smooth" });
+  rail.addEventListener("scroll", flechas, { passive: true });
+  addEventListener("resize", flechas);
 
-  const items = [];
-  list.forEach((p, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "rc";
-    b.dataset.i = i;
-    b.setAttribute("aria-label", `${labelPrefix} ${i + 1}: ver ampliado`);
-    b.innerHTML = p.placeholder
-      ? NV
-      : `<img loading="lazy" decoding="async" src="${esc(p.img)}" alt="${esc(p.name || labelPrefix)}" draggable="false">`;
-    trk.appendChild(b);
-    items.push(b);
+  let down = false, drag = false, x0 = 0, s0 = 0;
+  rail.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true; drag = false; x0 = e.clientX; s0 = rail.scrollLeft;
+  });
+  addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 6) { drag = true; rail.classList.add("g"); }
+    if (drag) rail.scrollLeft = s0 - dx;
+  });
+  addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false; rail.classList.remove("g");
+    if (drag) setTimeout(() => { drag = false; }, 0);
   });
 
-  const n = items.length;
+  rail.addEventListener("click", e => {
+    if (drag) return;
+    const card = e.target.closest(".dir-card");
+    if (card) openStaff("directiva", Number(card.dataset.i));
+  });
+  flechas();
+})();
+
+/* ENTRENADORES: ANILLO 3D */
+const NV = '<div class="nv"><b>Nueva incorporación</b></div>';
+(() => {
+  const trk = $("#ring"), stage = $("#ringStage"), list = CONFIG.ENTRENADORES, items = [];
+  list.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "rc"; b.dataset.i = i;
+    b.setAttribute("aria-label", "Entrenador " + (i + 1) + ": ver ampliado");
+    b.innerHTML = p.placeholder ? NV : `<img loading="lazy" decoding="async" src="${esc(p.img)}" alt="Entrenador del Torrejón Juncal" draggable="false">`;
+    trk.appendChild(b); items.push(b);
+  });
+  const n = items.length; if (!n) return;
   const step = 360 / n;
   let R = 0, cur = 0, target = 0, raf = 0, x0 = 0, c0 = 0, drag = false, mov = false;
   const norm = d => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
-
   function pinta() {
     trk.style.transform = `translateZ(${-R}px) rotateY(${-cur * step}deg)`;
     items.forEach((el, i) => {
       const d = norm(i - cur), a = Math.abs(d * step), c = (1 + Math.cos(a * Math.PI / 180)) / 2;
-      el.style.opacity = (.28 + .72 * c).toFixed(3);
+      el.style.opacity = (.3 + .7 * c).toFixed(3);
       el.style.filter = `brightness(${(.55 + .45 * c).toFixed(3)})`;
-      el.style.pointerEvents = a < 105 ? "auto" : "none";
+      el.style.pointerEvents = a < 100 ? "auto" : "none";
       el.style.zIndex = Math.round(c * 10);
     });
   }
-
   function medidas() {
-    const w = trk.offsetWidth;
-    if (!w) return;
-    const spread = compact && n <= 8 ? 0.92 : 1.18;
-    const minR = compact && n <= 8 ? w * 0.72 : w * 0.62;
-    R = n > 2 ? Math.max(minR, (w * spread / 2) / Math.tan(Math.PI / n)) : w * 0.8;
-    items.forEach((el, i) => { el.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`; });
+    const w = trk.offsetWidth; if (!w) return;
+    R = n > 2 ? Math.max(w * .62, (w * 1.18 / 2) / Math.tan(Math.PI / n)) : w * .8;
+    items.forEach((el, i) => el.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`);
     pinta();
   }
-
   function anima() {
     const d = target - cur;
     if (Math.abs(d) < .002) { cur = target; pinta(); raf = 0; return; }
-    cur += d * .14;
-    pinta();
-    raf = requestAnimationFrame(anima);
+    cur += d * .14; pinta(); raf = requestAnimationFrame(anima);
   }
-
   const ir = v => { target = v; if (!raf) raf = requestAnimationFrame(anima); };
-  $(prevSel).onclick = () => ir(Math.round(target) - 1);
-  $(nextSel).onclick = () => ir(Math.round(target) + 1);
-
+  $("#ringPrev").onclick = () => ir(Math.round(target) - 1);
+  $("#ringNext").onclick = () => ir(Math.round(target) + 1);
   stage.addEventListener("pointerdown", e => { drag = true; mov = false; x0 = e.clientX; c0 = cur; target = cur; });
   addEventListener("pointermove", e => {
     if (!drag) return;
@@ -721,51 +779,22 @@ function crearAnillo3D({ rootSel, ringSel, stageSel, prevSel, nextSel, list, sec
     if (mov) { cur = target = c0 - dx / (trk.offsetWidth * .7); pinta(); }
   });
   addEventListener("pointerup", () => { if (!drag) return; drag = false; stage.classList.remove("g"); if (mov) ir(Math.round(cur)); });
-
   stage.addEventListener("click", e => {
     if (mov) { mov = false; return; }
-    const c = e.target.closest(".rc");
-    if (!c) return;
+    const c = e.target.closest(".rc"); if (!c) return;
     const i = +c.dataset.i, d = norm(i - cur);
-    if (Math.abs(d) < .5) openStaff(section, i);
-    else ir(Math.round(cur) + Math.round(d));
+    if (Math.abs(d) < .5) openStaff("entrenadores", i); else ir(Math.round(cur) + Math.round(d));
   });
-
   stage.addEventListener("wheel", e => {
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); ir(target + Math.sign(e.deltaX) * .5); }
   }, { passive: false });
-
-  root.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") $(nextSel).click();
-    if (e.key === "ArrowLeft") $(prevSel).click();
+  $("#anillo").addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") $("#ringNext").click();
+    if (e.key === "ArrowLeft") $("#ringPrev").click();
   });
-
   new ResizeObserver(medidas).observe(trk);
   medidas();
-}
-
-crearAnillo3D({
-  rootSel: "#anilloDirectiva",
-  ringSel: "#dirRing",
-  stageSel: "#dirStage",
-  prevSel: "#dirPrev",
-  nextSel: "#dirNext",
-  list: CONFIG.DIRECTIVA,
-  section: "directiva",
-  labelPrefix: "Directivo",
-  compact: true
-});
-
-crearAnillo3D({
-  rootSel: "#anillo",
-  ringSel: "#ring",
-  stageSel: "#ringStage",
-  prevSel: "#ringPrev",
-  nextSel: "#ringNext",
-  list: CONFIG.ENTRENADORES,
-  section: "entrenadores",
-  labelPrefix: "Entrenador"
-});
+})();
 
 /* VISOR AMPLIADO DE STAFF */
 function closeStaff() {

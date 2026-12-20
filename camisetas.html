@@ -247,7 +247,7 @@ function linea() {
   const d = document.createElement("div");
   d.className = "lin";
   d.innerHTML = `<img alt="" src="Images/camiseta-blanca.webp"><div><div class="row3"><div><label>Color</label><select class="c">${COL.map(c => `<option>${c}</option>`).join("")}</select></div><div><label>Talla</label><select class="t">${TALLAS.map(c => `<option>${c}</option>`).join("")}</select></div><div><label>Uds.</label><select class="u">${[1,2,3,4,5].map(c => `<option>${c}</option>`).join("")}</select></div></div>
-  <div class="pers"><div class="pers-head"><span class="pers-tit">Personalizar con nombre y dorsal</span><span class="pers-tag">Opcional</span></div><div class="row"><div><label>Nombre</label><input class="pn" maxlength="14" placeholder="Ej. Izan"></div><div><label>Dorsal</label><input class="pd" inputmode="numeric" maxlength="2" placeholder="Ej. 7"></div></div></div></div>
+  <div class="pers"><div class="pers-head"><span class="pers-tit">Personalizar con nombre y dorsal</span><span class="pers-tag">Opcional</span></div><div class="row"><div><label>Nombre</label><input class="pn" maxlength="14" placeholder="Nombre del jugador"></div><div><label>Dorsal</label><input class="pd" inputmode="numeric" maxlength="2" placeholder="Ej. 7"></div></div></div></div>
   ${n > 1 ? '<button type="button" class="x" aria-label="Quitar">✕</button>' : ""}`;
   d.querySelector(".c").onchange = e => { d.querySelector("img").src = "Images/camiseta-" + IMG[e.target.value] + ".webp"; sync(); };
   const x = d.querySelector(".x");

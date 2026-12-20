@@ -72,6 +72,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f7c60088;border-color
 .lin select{padding:11px 4px;font-size:14.5px}
 .lin label{margin-top:0}
 .lin .x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;color:#a33;cursor:pointer}
+.pers{margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1.5px solid #dce4f7;border-left:4px solid var(--am)}
+.pers-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pers-tit{font-size:13.5px;font-weight:800;color:var(--az)}
+.pers-tag{display:inline-block;padding:2px 9px;border-radius:999px;background:#fff4c2;color:#7a4b00;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.pers .row{margin-top:4px}
+.pers input{padding:10px 11px;font-size:15px}
 .add{margin-top:10px;width:100%;padding:12px;border-radius:12px;border:2px dashed #9fb0dd;background:#fff;color:var(--az);font-weight:800;font-size:14px;cursor:pointer}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.4}
 .chk input{width:20px;height:20px;margin-top:2px;flex:none}
@@ -241,11 +247,9 @@ function linea() {
   const d = document.createElement("div");
   d.className = "lin";
   d.innerHTML = `<img alt="" src="Images/camiseta-blanca.webp"><div><div class="row3"><div><label>Color</label><select class="c">${COL.map(c => `<option>${c}</option>`).join("")}</select></div><div><label>Talla</label><select class="t">${TALLAS.map(c => `<option>${c}</option>`).join("")}</select></div><div><label>Uds.</label><select class="u">${[1,2,3,4,5].map(c => `<option>${c}</option>`).join("")}</select></div></div>
-  <label style="margin-top:10px"><input type="checkbox" class="p" style="width:auto;margin-right:6px">Personalizar con nombre y dorsal (+X €)</label>
-  <div class="row pr" style="display:none"><div><label>Nombre</label><input class="pn" maxlength="14"></div><div><label>Dorsal</label><input class="pd" inputmode="numeric" maxlength="2"></div></div></div>
+  <div class="pers"><div class="pers-head"><span class="pers-tit">Personalizar con nombre y dorsal</span><span class="pers-tag">Opcional</span></div><div class="row"><div><label>Nombre</label><input class="pn" maxlength="14" placeholder="Ej. Izan"></div><div><label>Dorsal</label><input class="pd" inputmode="numeric" maxlength="2" placeholder="Ej. 7"></div></div></div></div>
   ${n > 1 ? '<button type="button" class="x" aria-label="Quitar">✕</button>' : ""}`;
   d.querySelector(".c").onchange = e => { d.querySelector("img").src = "Images/camiseta-" + IMG[e.target.value] + ".webp"; sync(); };
-  d.querySelector(".p").onchange = e => d.querySelector(".pr").style.display = e.target.checked ? "grid" : "none";
   const x = d.querySelector(".x");
   if (x) x.onclick = () => d.remove();
   $("lins").appendChild(d);
@@ -283,7 +287,12 @@ $("f").addEventListener("submit", async e => {
   m.style.display = "none";
   const f = $("f");
   if (!f.reportValidity()) return;
-  const L = [...document.querySelectorAll(".lin")].map((l, i) => `${i + 1}. ${l.querySelector(".c").value} · talla ${l.querySelector(".t").value} · ${l.querySelector(".u").value} ud.` + (l.querySelector(".p").checked ? ` · personalizada: "${l.querySelector(".pn").value || "—"}" dorsal ${l.querySelector(".pd").value || "—"}` : ""));
+  const L = [...document.querySelectorAll(".lin")].map((l, i) => {
+    const pn = l.querySelector(".pn").value.trim();
+    const pd = l.querySelector(".pd").value.trim();
+    const pers = (pn || pd) ? ` · personalizada: "${pn || "—"}" dorsal ${pd || "—"}` : "";
+    return `${i + 1}. ${l.querySelector(".c").value} · talla ${l.querySelector(".t").value} · ${l.querySelector(".u").value} ud.` + pers;
+  });
   const d = {
     _subject: `Pedido camiseta Juncal · ${$("nom").value}`,
     _template: "table",

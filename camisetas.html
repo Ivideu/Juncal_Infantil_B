@@ -98,7 +98,7 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();const m=$("m"),b=$
  if(d._honey)return;b.disabled=true;b.textContent="Enviando…";
  try{const r=await fetch("https://formsubmit.co/ajax/"+DEST,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error(j.message||r.status);
-  f.reset();$("lins").innerHTML="";n=0;linea();m.className="msg ok";m.textContent="✅ ¡Pedido enviado! La escuela lo ha recibido y te contactará para confirmarlo.";}
+  f.reset();$("lins").innerHTML="";n=0;linea();pon(document.querySelector(".lin"));$("sel").textContent="👆 Toca una camiseta para elegirla en tu pedido.";m.className="msg ok";m.textContent="✅ ¡Pedido enviado! La escuela lo ha recibido y te contactará para confirmarlo.";}
  catch(err){m.className="msg ko";m.textContent="No se ha podido enviar el pedido. Inténtalo de nuevo en un momento o escríbenos a "+DEST+"."}
  b.disabled=false;b.textContent="Enviar pedido";m.scrollIntoView({behavior:"smooth",block:"center"})});
 </script></body></html>

@@ -1,0 +1,9 @@
+name: Diagnóstico live
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s "https://juncal-f0b64-default-rtdb.europe-west1.firebasedatabase.app/live.json" ; echo
+          date +%s%3N

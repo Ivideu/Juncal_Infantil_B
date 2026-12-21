@@ -1143,9 +1143,18 @@ function rotPanel(x,m,ph,ro){if(!E()||FS||x.r.n!==0)return"";
  <div class="rg"><i>En pista</i>${r.p.map(k=>chip(k,"on")).join("")}</div>
  <div class="rg"><i>Portero</i>${r.g?chip(r.g,"gk"):""}${bg.map(k=>chip(k,"bn")).join("")}</div>
  <div class="rg"><i>Banquillo</i>${bn.map(k=>chip(k,"bn")).join("")||"<em>—</em>"}</div>
- ${ph&&ph!=="FT"&&!ro?`<p class="rn">Toca a un jugador y luego a otro para hacer un cambio manual.</p>`:""}</div>`}
+ ${ro?"":("Notification" in window?(Notification.permission==="granted"?`<p class="rn">🔔 Avisos de cambio en este móvil y su reloj: activados · <a href="#" onclick="rNotifTest();return false">probar</a></p>`:`<p class="rn"><button class="g" onclick="rNotifPerm()">🔔 Activar aviso de cambios en móvil y reloj</button></p>`):`<p class="rn">Para recibir el aviso en el reloj abre esta página desde la app instalada en el iPhone.</p>`)}${ph&&ph!=="FT"&&!ro?`<p class="rn">Toca a un jugador y luego a otro para hacer un cambio manual.</p>`:""}</div>`}
+/* Aviso de cambio SOLO en este móvil (y en el reloj que tenga enlazado): notificación local + vibración; no se envía a nadie más */
+const rTxt=(s,r)=>{const J=rJug(),by=k=>(J.all.find(c=>c.key===k)||{}).name||k;return(s.sk?`Salen: ${s.sk.out.map(by).join(", ")} → Entran: ${s.sk.inn.map(by).join(", ")}`:"")+(s.gin?`${s.sk?" · ":""}Portero: ${by(r.g)} → ${by(s.gin)}`:"")};
+async function rNotify(tx){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+ try{if(!("Notification" in window)||Notification.permission!=="granted")return;
+  const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(),o={body:tx,tag:"juncal-cambio",renotify:true,vibrate:[300,150,300,150,300],icon:"../Images/icon-192.png",requireInteraction:false};
+  if(reg)await reg.showNotification("🔄 Cambio · Juncal",o);else new Notification("🔄 Cambio · Juncal",o)}catch(e){}}
+function rNotifPerm(){try{Notification.requestPermission().then(()=>render())}catch(e){}}
+function rNotifTest(){rNotify("Prueba: Salen Alex, Edu → Entran Gabriel, Hector")}
 function rotTick(){const el=document.getElementById("rotP"),m=(PUBT&&!TS.on)?PUBM:TS.m["0_"+ME],r=m&&m.rot;if(!el||!r||!(m.c&&m.c.ph))return false;
- const s=rSug(m,r);if((s?s.key:"")!==el.dataset.pend){render();return true}
+ const s=rSug(m,r);if(!PUBT||TS.on){if(s&&s.key!==r.nk){r.nk=s.key;rNotify(rTxt(s,r))}else if(!s)r.nk=""}
+ if((s?s.key:"")!==el.dataset.pend){render();return true}
  el.querySelectorAll(".rt").forEach(e=>{e.textContent=rFmt(rLive(m,r,e.dataset.k))});el.querySelectorAll(".rc.on").forEach(e=>{const x=rStint(m,r,e.dataset.k);e.classList.toggle("h1",x>=36e4&&x<42e4);e.classList.toggle("h2",x>=42e4)});return false}
 /* El partido de prueba lo ven en directo los demás dispositivos, solo si están en modo entrenador */
 let PUBT=null,PUBM=null;

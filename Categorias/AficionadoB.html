@@ -674,6 +674,12 @@ header.site-banner .dl {
   #hero.hl.fs .gbtn{font-size:.95rem;padding:.3em .8em .3em .35em;gap:.35em}
 }
 /* ===== /HERO_LOBO ===== */
+.rot{margin-top:14px;background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:10px 12px;text-align:left}
+.rot .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.rot .rh button{font-size:.8rem;padding:5px 10px}
+.rot .rn{margin:6px 0;font-size:.8rem;opacity:.85}.rot .rg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.rot .rg i{font-style:normal;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75;width:68px}
+.rot .rc{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1f;color:inherit;font-size:.9rem;cursor:pointer}.rot .rc b{font-variant-numeric:tabular-nums;color:var(--ye)}
+.rot .rc.on{background:#2f7bff66}.rot .rc.gk{background:#f5c40066}.rot .rc.sel{outline:2px solid var(--ye)}.rot .rc:disabled{cursor:default;opacity:.9}
+.rot .rsg{background:var(--ye);color:#0a1f5a;border-radius:12px;padding:10px 12px;margin:8px 0}.rot .rsg button{background:#0a1f5a;color:#fff}.rot .rsg button.g{background:#ffffff80;color:#0a1f5a}
 </style>
 <script>const CAT={"nombre": "Torrejón Juncal Aficionado B", "corto": "Aficionado B", "liga": "Primera Aficionado FS · Grupo 2", "node": "cat-aficionado-b", "email": "aficionado-b@torrejonjuncal.es", "grupo": "28153964", "equipo": "26753966", "me": 0};</script>
 <script src="../scripts/entrenadores-lista.js"></script>
@@ -1080,12 +1086,12 @@ function holdEnd(fin){const d=new Date(fin).toLocaleDateString("sv-SE",{timeZone
 function liveM(real){if(!real&&TS.on)return TX();const now=Date.now(),hoyM=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"}),all=myM().filter(x=>x.h&&x.a);
  const ok=(x,fin)=>{const m=M(x.r.n,x.h),c=m.c;if(!!(c&&c.fin)!==fin)return false;const k=when(x).getTime(),st=c?Math.min(k-9e5,c.s||k):(m.t?k-9e5:1e18),en=fin?holdEnd(c.fin):(m.t?Math.max(k,c&&c.s||0):(c&&c.s)||k)+144e5;if(!m.t&&(m.d||x.r.d)>hoyM)return false;return now>=st&&now<en};
  return all.find(x=>ok(x,false))||all.slice().reverse().find(x=>ok(x,true))||null}
-function clk(j,h,a){const m=MS(j)[j+"_"+h]||(MS(j)[j+"_"+h]={}),now=Date.now();if(a=="reset"){if(!confirm("¿Reiniciar el cronómetro?"))return;delete m.c;return save(j===0)}
+function clk(j,h,a){const m=MS(j)[j+"_"+h]||(MS(j)[j+"_"+h]={}),now=Date.now();if(a=="reset"){if(!confirm("¿Reiniciar el cronómetro?"))return;delete m.c;delete m.rot;return save(j===0)}
  const c=m.c||(m.c={ph:0,run:false,base:0,s:now}),el=(c.base||0)+(c.run?now-c.since:0),ph0=c.ph;
- if(a=="go1"){c.ph=1;c.run=true;c.base=0;c.since=now}
+ if(a=="go1"){c.ph=1;c.run=true;c.base=0;c.since=now;delete c.t1;delete m.rot}
  if(a=="pause"){c.base=el;c.run=false}
  if(a=="resume"){c.run=true;c.since=now}
- if(a=="ht"){c.ph="HT";c.base=el;c.run=false}
+ if(a=="ht"){c.ph="HT";c.t1=el;c.base=el;c.run=false}
  if(a=="go2"){c.ph=2;c.run=true;c.base=0;c.since=now}
  if(a=="reopen"){c.ph=2;c.run=false;delete c.fin}
  if(a=="ft"){c.ph="FT";c.base=el;c.run=false;c.fin=now}
@@ -1156,8 +1162,50 @@ function liveHero(x){const m=M(x.r.n,x.h),c=m.c||{ph:0},ph=c.ph||0,ok=done(m),ev
  <div class="pb"><div><i id="p1"></i></div><div><i id="p2"></i></div></div>
  <div class="pb pbl" style="font-size:.75rem;color:var(--mu);margin-top:4px"><span style="flex:1">1ª parte · 25'</span><span style="flex:1">2ª parte · 25'</span></div>`}
  ${ph==0&&x.r.n&&Date.now()<when(x)?`<div class="lt" style="margin:18px 0 8px">EMPIEZA EN</div><div class="cd" id="cd" data-t="${when(x).getTime()}"></div>`:""}
- ${ev.length?`<div class="lg" style="--gr:${gr[0]};--gs:${gr[1]}"><b>⚽ Goles del ${nm(ME)}</b>${ev.map(e=>`<div>${gh(e)}</div>`).join("")}</div>`:""}${FS?`<button class="xb" onclick="setFS(false)">✕ Salir</button>`:`<div class="ctl"><button class="fsb" onclick="setFS(true)">⛶ Pantalla completa</button></div>`}${ad?`<div class="admw">${ad}</div>`:""}</div>`}
-function tickLive(){const l=!!liveM();if(l!==lvOn){render();return}
+ ${ev.length?`<div class="lg" style="--gr:${gr[0]};--gs:${gr[1]}"><b>⚽ Goles del ${nm(ME)}</b>${ev.map(e=>`<div>${gh(e)}</div>`).join("")}</div>`:""}${FS?`<button class="xb" onclick="setFS(false)">✕ Salir</button>`:`<div class="ctl"><button class="fsb" onclick="setFS(true)">⛶ Pantalla completa</button></div>`}${ad?`<div class="admw">${ad}</div>`:""}${rotPanel(x,m,ph)}</div>`}
+/* ===== Amistoso: reparto del tiempo de juego (solo en el partido de prueba; no se guarda ni cuenta para goleadores o puntos) ===== */
+const RSTEP=5*6e4,RTOT=2*HALF;
+const rEl=m=>{const c=m.c||{};return(c.base||0)+(c.run?Date.now()-c.since:0)};
+const rMt=m=>{const c=m.c||{},t1=c.t1!=null?c.t1:HALF;return c.ph==1?rEl(m):c.ph==="HT"?t1:(c.ph==2||c.ph==="FT")?t1+rEl(m):0};
+const rFmt=ms=>{const s=Math.max(0,Math.round(ms/1e3));return String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function rJug(){const all=jugList().filter(c=>cEst(c)==="convocado");return{all,g:all.filter(c=>c.pos==="portero"),s:all.filter(c=>c.pos!=="portero")}}
+function rNew(m){const J=rJug(),tg=J.g.find(cTit)||J.g[0],ts=J.s.filter(cTit).slice(0,4);J.s.forEach(c=>{if(ts.length<4&&!ts.includes(c))ts.push(c)});return{p:ts.map(c=>c.key),g:tg?tg.key:null,ms:{},at:rMt(m),mk:0}}
+function rGet(m){if(!(m.c&&m.c.ph))return rNew(m);return m.rot||(m.rot=rNew(m))}
+function rSync(m,r){const t=rMt(m),dt=t-r.at;if(dt>0){r.p.forEach(k=>r.ms[k]=(r.ms[k]||0)+dt);if(r.g)r.ms[r.g]=(r.ms[r.g]||0)+dt}r.at=t}
+const rLive=(m,r,k)=>(r.ms[k]||0)+((r.p.includes(k)||r.g===k)?Math.max(0,rMt(m)-r.at):0);
+function rMark(m){const c=m.c||{},e=rEl(m);return c.ph==1?Math.min(4,Math.floor(e/RSTEP)):c.ph==="HT"?5:c.ph==2?Math.min(9,5+Math.floor(e/RSTEP)):-1}
+function rSug(m,r){const id=rMark(m);if(id<0||id<=r.mk)return null;const J=rJug(),L=k=>rLive(m,r,k);
+ const court=r.p.slice().sort((a,b)=>L(b)-L(a)),bench=J.s.map(c=>c.key).filter(k=>!r.p.includes(k)).sort((a,b)=>L(a)-L(b)),out=[],inn=[];
+ for(let i=0;i<2&&i<court.length&&i<bench.length;i++){if(L(court[i])-L(bench[i])>=(i?12e4:6e4)){out.push(court[i]);inn.push(bench[i])}else break}
+ let gin=null;const gk=J.g.map(c=>c.key);if(gk.length>1&&r.g){const T=RTOT/gk.length;if(L(r.g)>=T-3e4){const o=gk.filter(k=>k!==r.g).sort((a,b)=>L(a)-L(b))[0];if(o&&L(o)<T-3e4)gin=o}}
+ if(!out.length&&!gin){r.mk=id;return null}
+ return{id,out,inn,gin}}
+function rotDo(ok){const m=TS.m["0_"+ME],r=m&&m.rot;if(!r)return;rSync(m,r);const s=rSug(m,r);if(!s)return save(true);
+ if(ok){s.out.forEach((k,i)=>{const j=r.p.indexOf(k);if(j>-1)r.p[j]=s.inn[i]});if(s.gin)r.g=s.gin}
+ r.mk=s.id;save(true)}
+function rotTap(k){const m=TS.m["0_"+ME],r=m&&m.rot;if(!r)return;const g=rJug(),isG=x=>g.g.some(c=>c.key===x);
+ if(!r.sel||r.sel===k){r.sel=r.sel===k?null:k;render();return}
+ const a=r.sel,b=k;r.sel=null;rSync(m,r);
+ if(isG(a)&&isG(b)){if(r.g===a)r.g=b;else if(r.g===b)r.g=a}
+ else if(!isG(a)&&!isG(b)){const ia=r.p.indexOf(a),ib=r.p.indexOf(b);if(ia>-1&&ib<0)r.p[ia]=b;else if(ib>-1&&ia<0)r.p[ib]=a}
+ save(true)}
+function rival(){const n=prompt("Nombre del equipo rival:",T[99][0]);if(n&&n.trim()){T[99][0]=n.trim().slice(0,40);render();lvPub(true)}}
+function rotPanel(x,m,ph){if(!E()||FS||x.r.n!==0)return"";
+ const r=rGet(m),J=rJug(),by=k=>J.all.find(c=>c.key===k);if(ph)rSync(m,r);
+ const chip=(k,cls)=>{const c=by(k);if(!c)return"";return`<button class="rc ${cls}${r.sel===k?" sel":""}" data-k="${esc(k)}" ${ph&&ph!=="FT"?`onclick="rotTap(this.dataset.k)"`:"disabled"}><span>${esc((c.num?c.num+" ":"")+c.name)}</span><b class="rt" data-k="${esc(k)}">${rFmt(rLive(m,r,k))}</b></button>`};
+ const s=ph&&ph!=="FT"?rSug(m,r):null,bn=J.s.map(c=>c.key).filter(k=>!r.p.includes(k)),bg=J.g.map(c=>c.key).filter(k=>k!==r.g),ns=J.s.length,ng=J.g.length;
+ const aviso=!ng?"No hay ningún portero convocado.":ns<5?"Faltan jugadores de pista convocados (mínimo 5).":r.p.length<4?"Marca 4 titulares de pista en Convocatoria.":"";
+ return`<div class="rot" id="rotP" data-pend="${s?s.id:0}"><div class="rh"><b>🔄 Rotaciones · amistoso</b><button class="g" onclick="rival()">✏️ Rival: ${esc(T[99][0])}</button></div>
+ ${aviso?`<p class="rn">${aviso}</p>`:`<p class="rn">Objetivo: ~${rFmt(4*RTOT/Math.max(ns,1))} por jugador de pista${ng?` · ${rFmt(RTOT/ng)} por portero`:""}. Cambios cada 5 min (1 o 2 jugadores).</p>`}
+ ${s?`<div class="rsg"><b>⏱ Toca cambio</b><div>${s.out.length?`Salen: ${s.out.map(k=>esc(by(k).name)).join(", ")} → Entran: ${s.inn.map(k=>esc(by(k).name)).join(", ")}`:""}${s.gin?`${s.out.length?" · ":""}Portero: ${esc(by(r.g).name)} → ${esc(by(s.gin).name)}`:""}</div><div class="ctl"><button onclick="rotDo(1)">✔ Hacer cambio</button><button class="g" onclick="rotDo(0)">Ignorar</button></div></div>`:""}
+ <div class="rg"><i>En pista</i>${r.p.map(k=>chip(k,"on")).join("")}</div>
+ <div class="rg"><i>Portero</i>${r.g?chip(r.g,"gk"):""}${bg.map(k=>chip(k,"bn")).join("")}</div>
+ <div class="rg"><i>Banquillo</i>${bn.map(k=>chip(k,"bn")).join("")||"<em>—</em>"}</div>
+ ${ph&&ph!=="FT"?`<p class="rn">Toca a un jugador y luego a otro para hacer un cambio manual.</p>`:""}</div>`}
+function rotTick(){const el=document.getElementById("rotP"),m=TS.m["0_"+ME],r=m&&m.rot;if(!el||!r||!(m.c&&m.c.ph))return false;
+ const s=rSug(m,r);if((s?s.id:0)!=+el.dataset.pend){render();return true}
+ el.querySelectorAll(".rt").forEach(e=>{e.textContent=rFmt(rLive(m,r,e.dataset.k))});return false}
+function tickLive(){const l=!!liveM();if(l!==lvOn){render();return}if(rotTick())return;
  const cd=document.getElementById("cd");if(cd&&document.getElementById("lc")&&+cd.dataset.t<=Date.now()){render();return}
  const e=document.getElementById("lc");if(!e)return;const d=e.dataset,el=Math.max(0,+d.base+(d.run=="1"?Date.now()-d.since:0)),s=el/1e3|0,pc=Math.min(100,el/HALF*100);
  e.textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");

@@ -832,7 +832,7 @@ async function lvPub(force){
   if(!FB||!E())return;
   const test=!!TS.on,x=test?TX():liveM(true),key=test?"pruebas":CATK;
   if(!x){if(lvOn2){const t=await fbTok(),r=await fetch(FB+"/live/"+key+".json?auth="+t,{method:"DELETE"});if(r.ok){lvOn2=false;lvLast=""}}return}
-  const m=M(x.r.n,x.h),c=m.c||{},o=done(m),pl={cat:CATK,n:CAT_NAME,l:nm(x.h),v:nm(x.a),gl:o?+m.h:0,gv:o?+m.a:0,ph:c.ph||0,run:c.run?1:0,base:c.base||0,since:c.since||0,fin:c.fin||0,j:x.r.n,p:test?1:0},raw=JSON.stringify(pl);
+  const m=M(x.r.n,x.h),c=m.c||{},o=done(m),pl={cat:CATK,n:CAT_NAME,l:nm(x.h),v:nm(x.a),gl:o?+m.h:0,gv:o?+m.a:0,ph:c.ph||0,run:c.run?1:0,base:c.base||0,since:c.since||0,fin:c.fin||0,j:x.r.n,p:test?1:0};if(test&&c.ph&&m.rot){const q=m.rot;pl.t1=c.t1==null?0:c.t1;pl.rt={p:q.p,g:q.g||"",at:q.at||0,mk:q.mk||0,lc:q.lc||0,gs:q.gs||0,ms:Object.entries(q.ms||{})}}const raw=JSON.stringify(pl);
   if(raw===lvLast&&!force)return;
   pl.t=Date.now();
   const t=await fbTok(),r=await fetch(FB+"/live/"+key+".json?auth="+t,{method:"PUT",body:JSON.stringify(pl)});
@@ -1198,27 +1198,28 @@ function rotTap(k){const m=TS.m["0_"+ME],r=m&&m.rot;if(!r)return;const g=rJug(),
  else if(!isG(a)&&!isG(b)){const ia=r.p.indexOf(a),ib=r.p.indexOf(b);r.st=r.st||{};const t=rMt(m);if(ia>-1&&ib<0){r.p[ia]=b;r.st[b]=t}else if(ib>-1&&ia<0){r.p[ib]=a;r.st[a]=t}}
  save(true)}
 function rival(){const n=prompt("Nombre del equipo rival:",T[99][0]);if(n&&n.trim()){T[99][0]=n.trim().slice(0,40);render();lvPub(true)}}
-function rotPanel(x,m,ph){if(!E()||FS||x.r.n!==0)return"";
+function rotPanel(x,m,ph,ro){if(!E()||FS||x.r.n!==0)return"";
  const r=rGet(m),J=rJug(),by=k=>J.all.find(c=>c.key===k);if(ph)rSync(m,r);
- const chip=(k,cls)=>{const c=by(k);if(!c)return"";return`<button class="rc ${cls}${r.sel===k?" sel":""}" data-k="${esc(k)}" ${ph&&ph!=="FT"?`onclick="rotTap(this.dataset.k)"`:"disabled"}><span>${esc((c.num?c.num+" ":"")+c.name)}</span><b class="rt" data-k="${esc(k)}">${rFmt(rLive(m,r,k))}</b></button>`};
+ const chip=(k,cls)=>{const c=by(k);if(!c)return"";return`<button class="rc ${cls}${r.sel===k?" sel":""}" data-k="${esc(k)}" ${ph&&ph!=="FT"&&!ro?`onclick="rotTap(this.dataset.k)"`:"disabled"}><span>${esc((c.num?c.num+" ":"")+c.name)}</span><b class="rt" data-k="${esc(k)}">${rFmt(rLive(m,r,k))}</b></button>`};
  const s=ph&&ph!=="FT"?rSug(m,r):null,bn=J.s.map(c=>c.key).filter(k=>!r.p.includes(k)),bg=J.g.map(c=>c.key).filter(k=>k!==r.g),ns=J.s.length,ng=J.g.length;
  const aviso=!ng?"No hay ningún portero convocado.":ns<5?"Faltan jugadores de pista convocados (mínimo 5).":r.p.length<4?"Marca 4 titulares de pista en Convocatoria.":"";
- return`<div class="rot" id="rotP" data-pend="${s?s.key:""}"><div class="rh"><b>🔄 Rotaciones · amistoso</b><button class="g" onclick="rival()">✏️ Rival: ${esc(T[99][0])}</button></div>
+ return`<div class="rot" id="rotP" data-pend="${s?s.key:""}"><div class="rh"><b>🔄 Rotaciones · amistoso</b>${ro?"":`<button class="g" onclick="rival()">✏️ Rival: ${esc(T[99][0])}</button>`}</div>
  ${aviso?`<p class="rn">${aviso}</p>`:`<p class="rn">Objetivo: ~${rFmt(4*RTOT/Math.max(ns,1))} por jugador de pista${ng?` · ${rFmt(RTOT/ng)} por portero`:""}. Cambios cada ~5 min (1 o 2 jugadores)${ng>1?` · portero cada ${rFmt(RTOT/(2*ng))}`:""}.</p>`}
- ${s?`<div class="rsg"><b>⏱ Toca cambio</b><div>${s.sk?`Salen: ${s.sk.out.map(k=>esc(by(k).name)).join(", ")} → Entran: ${s.sk.inn.map(k=>esc(by(k).name)).join(", ")}`:""}${s.gin?`${s.sk?" · ":""}Portero: ${esc(by(r.g).name)} → ${esc(by(s.gin).name)}`:""}</div><div class="ctl"><button onclick="rotDo(1)">✔ Hacer cambio</button><button class="g" onclick="rotDo(0)">Ignorar</button></div></div>`:""}
+ ${s?`<div class="rsg"><b>⏱ Toca cambio</b><div>${s.sk?`Salen: ${s.sk.out.map(k=>esc(by(k).name)).join(", ")} → Entran: ${s.sk.inn.map(k=>esc(by(k).name)).join(", ")}`:""}${s.gin?`${s.sk?" · ":""}Portero: ${esc(by(r.g).name)} → ${esc(by(s.gin).name)}`:""}</div>${ro?"":`<div class="ctl"><button onclick="rotDo(1)">✔ Hacer cambio</button><button class="g" onclick="rotDo(0)">Ignorar</button></div>`}</div>`:""}
  <div class="rg"><i>En pista</i>${r.p.map(k=>chip(k,"on")).join("")}</div>
  <div class="rg"><i>Portero</i>${r.g?chip(r.g,"gk"):""}${bg.map(k=>chip(k,"bn")).join("")}</div>
  <div class="rg"><i>Banquillo</i>${bn.map(k=>chip(k,"bn")).join("")||"<em>—</em>"}</div>
- ${ph&&ph!=="FT"?`<p class="rn">Toca a un jugador y luego a otro para hacer un cambio manual.</p>`:""}</div>`}
-function rotTick(){const el=document.getElementById("rotP"),m=TS.m["0_"+ME],r=m&&m.rot;if(!el||!r||!(m.c&&m.c.ph))return false;
+ ${ph&&ph!=="FT"&&!ro?`<p class="rn">Toca a un jugador y luego a otro para hacer un cambio manual.</p>`:""}</div>`}
+function rotTick(){const el=document.getElementById("rotP"),m=(PUBT&&!TS.on)?PUBM:TS.m["0_"+ME],r=m&&m.rot;if(!el||!r||!(m.c&&m.c.ph))return false;
  const s=rSug(m,r);if((s?s.key:"")!==el.dataset.pend){render();return true}
  el.querySelectorAll(".rt").forEach(e=>{e.textContent=rFmt(rLive(m,r,e.dataset.k))});return false}
 /* El partido de prueba lo ven en directo los demás dispositivos, solo si están en modo entrenador */
-let PUBT=null;
+let PUBT=null,PUBM=null;
 function pubHero(d){const ph=d.ph||0,L={0:"A PUNTO DE EMPEZAR",1:'<span class="dot">🔴</span> EN DIRECTO · 1ª PARTE',HT:"☕ DESCANSO",2:'<span class="dot">🔴</span> EN DIRECTO · 2ª PARTE',FT:"🏁 FINAL DEL PARTIDO"}[ph];
  return`<div class="live"><div class="lt">🧪 PARTIDO DE PRUEBA · ${L}</div><div class="lb"><div class="ts"><div class="ti"><div class="cn">${esc(d.l)}</div></div></div><div class="big">${d.gl||0} - ${d.gv||0}</div><div class="ts r"><div class="ti"><div class="cn">${esc(d.v)}</div></div></div></div>
  ${ph==="FT"?`<div class="lfin">🏁 FIN PARTIDO</div>`:`<div class="lclk" id="lc" data-ph="${ph}" data-run="${d.run?1:0}" data-base="${d.base||0}" data-since="${d.since||0}">00:00</div><div class="pb"><div><i id="p1"></i></div><div><i id="p2"></i></div></div><div class="pb pbl" style="font-size:.75rem;color:var(--mu);margin-top:4px"><span style="flex:1">1ª parte · 25'</span><span style="flex:1">2ª parte · 25'</span></div>`}
- <p class="lsrc">Solo visible en modo entrenador · se actualiza en directo</p></div>`}
+ ${(()=>{const q=d.rt;PUBM=null;if(!q||!ph)return"";PUBM={c:{ph,run:d.run,base:d.base||0,since:d.since||0,t1:d.t1||null},rot:{p:q.p||[],g:q.g||null,at:q.at||0,mk:q.mk||0,lc:q.lc||0,gs:q.gs||0,st:{},ms:Object.fromEntries(q.ms||[])}};return rotPanel({r:{n:0}},PUBM,ph,1)})()}
+ <p class="lsrc">Solo visible en modo entrenador · se actualiza en directo</p>${FS?`<button class="xb" onclick="setFS(false)">✕ Salir</button>`:`<div class="ctl"><button class="fsb" onclick="setFS(true)">⛶ Pantalla completa</button></div>`}</div>`}
 async function pubPoll(){
  try{if(E()){localStorage.setItem("jb_test","1");localStorage.setItem("jb_test_auto","1")}else if(localStorage.getItem("jb_test_auto")){localStorage.removeItem("jb_test");localStorage.removeItem("jb_test_auto")}}catch(e){}
  if(!E()||TS.on||!FB){if(PUBT){PUBT=null;render()}return}

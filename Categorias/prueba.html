@@ -796,7 +796,7 @@ async function lvPub(force){
   if(!FB||!E())return;
   const test=!!TS.on,x=test?TX():liveM(true),key=test?"pruebas":CATK;
   if(!x){if(lvOn2){const t=await fbTok(),r=await fetch(FB+"/live/"+key+".json?auth="+t,{method:"DELETE"});if(r.ok){lvOn2=false;lvLast=""}}return}
-  const m=M(x.r.n,x.h),c=m.c||{},o=done(m),pl={cat:CATK,n:CAT_NAME,l:nm(x.h),v:nm(x.a),gl:o?+m.h:0,gv:o?+m.a:0,ph:c.ph||0,run:c.run?1:0,base:c.base||0,since:c.since||0,fin:c.fin||0,j:x.r.n,p:test?1:0};if(test&&c.ph&&m.rot){const q=m.rot;pl.t1=c.t1==null?0:c.t1;pl.rt={p:q.p,g:q.g||"",at:q.at||0,mk:q.mk||0,lc:q.lc||0,gs:q.gs||0,ms:Object.entries(q.ms||{})}}const raw=JSON.stringify(pl);
+  const m=M(x.r.n,x.h),c=m.c||{},o=done(m),pl={cat:CATK,n:CAT_NAME,l:nm(x.h),v:nm(x.a),gl:o?+m.h:0,gv:o?+m.a:0,ph:c.ph||0,run:c.run?1:0,base:c.base||0,since:c.since||0,fin:c.fin||0,j:x.r.n,p:test?1:0};const raw=JSON.stringify(pl);
   if(raw===lvLast&&!force)return;
   pl.t=Date.now();
   const t=await fbTok(),r=await fetch(FB+"/live/"+key+".json?auth="+t,{method:"PUT",body:JSON.stringify(pl)});
@@ -978,7 +978,7 @@ function fit(){
  if(tb)tb.style.display=FS?"none":"";
  if(sp)sp.style.display=FS?"none":"";
  if(!FS)setTb();
- if(FS&&!lvOn)leaveFS();
+ if(FS&&!lvOn&&!(PUBT&&!TS.on))leaveFS();
  h.classList.toggle("fs",FS);
  h.classList.toggle("adm",FS&&E());
  h.classList.toggle("rot",FS&&innerHeight>innerWidth);
@@ -998,7 +998,9 @@ function fit(){
  }
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
-async function setFS(on){if(!on){leaveFS()}else{FS=true;try{await document.documentElement.requestFullscreen({navigationUI:"hide"})}catch(e){}try{await screen.orientation.lock("landscape")}catch(e){}try{wl=await navigator.wakeLock.request("screen")}catch(e){}}render()}
+async function setFS(on){if(!on){leaveFS()}else{FS=true;try{await document.documentElement.requestFullscreen({navigationUI:"hide"})}catch(e){}try{await screen.orientation.lock("landscape")}catch(e){}await wlOn()}render()}
+async function wlOn(){try{if(!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&FS)wlOn()});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&FS){leaveFS();render()}if(!document.fullscreenElement&&PFS)setPzFS(false);});
 addEventListener("resize",()=>{fit()});
 const HALF=25*60000;
@@ -1029,7 +1031,7 @@ function clk(j,h,a){const m=MS(j)[j+"_"+h]||(MS(j)[j+"_"+h]={}),now=Date.now();i
  save(j===0);
  if(((a=="go1"&&ph0==0)||(a=="ht"&&ph0==1)||(a=="ft"&&ph0==2)))avisoPush(j,h,a)}
 /* Avisos de descanso y final: se piden a GitHub Actions (envía la notificación a todos los móviles) */
-async function avisoPush(j,h,a){
+async function avisoPush(j,h,a){if(j===0)return;   /* el partido amistoso/de prueba no envía avisos a los móviles */
  try{
   const m=M(j,h),as=j===0?99:j>=100?100+(S.cp.find(c=>100+c.id==j)||{id:0}).id:J[j-1].p.find(q=>q[0]==h)[1],rv=nm(h==ME?as:h),us=(h==ME?m.h:m.a)||0,th=(h==ME?m.a:m.h)||0,
    est=us>th?"ganando":us<th?"perdiendo":"empatando",
@@ -1149,7 +1151,7 @@ let PUBT=null,PUBM=null;
 function pubHero(d){const ph=d.ph||0,L={0:"A PUNTO DE EMPEZAR",1:'<span class="dot">🔴</span> EN DIRECTO · 1ª PARTE',HT:"☕ DESCANSO",2:'<span class="dot">🔴</span> EN DIRECTO · 2ª PARTE',FT:"🏁 FINAL DEL PARTIDO"}[ph];
  return`<div class="live"><div class="lt">🧪 PARTIDO DE PRUEBA · ${L}</div><div class="lb"><div class="ts"><div class="ti"><div class="cn">${esc(d.l)}</div></div></div><div class="big">${d.gl||0} - ${d.gv||0}</div><div class="ts r"><div class="ti"><div class="cn">${esc(d.v)}</div></div></div></div>
  ${ph==="FT"?`<div class="lfin">🏁 FIN PARTIDO</div>`:`<div class="lclk" id="lc" data-ph="${ph}" data-run="${d.run?1:0}" data-base="${d.base||0}" data-since="${d.since||0}">00:00</div><div class="pb"><div><i id="p1"></i></div><div><i id="p2"></i></div></div><div class="pb pbl" style="font-size:.75rem;color:var(--mu);margin-top:4px"><span style="flex:1">1ª parte · 25'</span><span style="flex:1">2ª parte · 25'</span></div>`}
- ${(()=>{const q=d.rt;PUBM=null;if(!q||!ph)return"";PUBM={c:{ph,run:d.run,base:d.base||0,since:d.since||0,t1:d.t1||null},rot:{p:q.p||[],g:q.g||null,at:q.at||0,mk:q.mk||0,lc:q.lc||0,gs:q.gs||0,st:{},ms:Object.fromEntries(q.ms||[])}};return rotPanel({r:{n:0}},PUBM,ph,1)})()}
+ 
  <p class="lsrc">Solo visible en modo entrenador · se actualiza en directo</p>${FS?`<button class="xb" onclick="setFS(false)">✕ Salir</button>`:`<div class="ctl"><button class="fsb" onclick="setFS(true)">⛶ Pantalla completa</button></div>`}</div>`}
 async function pubPoll(){
  try{if(E()){localStorage.setItem("jb_test","1");localStorage.setItem("jb_test_auto","1")}else if(localStorage.getItem("jb_test_auto")){localStorage.removeItem("jb_test");localStorage.removeItem("jb_test_auto")}}catch(e){}

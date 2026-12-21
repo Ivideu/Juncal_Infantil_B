@@ -288,6 +288,11 @@ function card(c){
    <div class="row"><a class="p" href="Categorias/${file}.html">Partidos y clasificación</a></div></section>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ver");if(b)abreRes(b.dataset.k)});
+/* Modo entrenador en la app: mantener pulsado 1,5 s el encabezado activa/desactiva el partido de prueba en directo (solo en este dispositivo) */
+(function(){const h=document.querySelector("header");if(!h)return;let t=null;
+ const ini=()=>{clearTimeout(t);t=setTimeout(()=>{const on=LS.get("jb_test")==="1";try{on?localStorage.removeItem("jb_test"):localStorage.setItem("jb_test","1")}catch(e){}
+  toast(on?"Modo entrenador desactivado.":"Modo entrenador activado: verás el partido de prueba en directo.");pinta();if(!FM())webSync(true)},1500)},fin=()=>clearTimeout(t);
+ h.addEventListener("touchstart",ini,{passive:true});h.addEventListener("mousedown",ini);["touchend","touchmove","touchcancel","mouseup","mouseleave"].forEach(e=>h.addEventListener(e,fin,{passive:true}))})();
 /* Aviso de venta de camisetas: discreto y descartable */
 (function(){const el=document.getElementById("shop");if(!el)return;let h=false;try{h=LS.get("jb_shop")==="1"}catch(e){}if(!h)el.hidden=false;
  document.getElementById("shopX").onclick=()=>{el.hidden=true;try{LS.set("jb_shop","1")}catch(e){}}})();
